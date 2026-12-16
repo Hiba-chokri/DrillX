@@ -2,6 +2,26 @@
 
 A local interface for **upload → extraction → visualization → correction → result generation**, built around the supplied spectral gamma acquisition. Python's standard library serves a plain HTML/CSS/JavaScript interface. No package installation, API key, or external service is required.
 
+## First-step workflow
+
+```mermaid
+flowchart TD
+    A["Upload a TFD or measurement CSV<br/>Optionally attach matching spectrum CSVs"]
+    B["Extract and validate information<br/>Depth, measurements, spectra and metadata"]
+    C["Visualize and review<br/>Log tracks, spectra, data table and quality flags"]
+    D["Enter and apply corrections<br/>Manual edits, smoothing, despiking and depth shift"]
+    E["Generate and download results<br/>CSV, PNG, printable PDF, ZIP and processing history"]
+    F["Export XYZ<br/>Provide collar X, Y and elevation"]
+
+    A --> B --> C
+    C -->|Optional corrections| D
+    D -->|Updated data and saved revision| C
+    C -->|Ready to export| E
+    E -->|Spatial export| F
+```
+
+Original files, readings and spectrum values remain unchanged. Corrections create a separate processed dataset with a saved history, so you can compare the result with the original acquisition.
+
 ## Run
 
 Requires Python 3.10 or newer and a modern browser.
