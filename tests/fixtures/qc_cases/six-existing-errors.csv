@@ -1,0 +1,7 @@
+sample,depth_m,field,test_value,generated_reference,default_warning,issue
+60,12.0,K_pct,-0.4,2.452776,Negative K_pct,Negative potassium reading; practise a manual replacement.
+100,10.0,U_ppm,,20.028968,Missing U_ppm,Missing uranium reading; filters must preserve this gap.
+120,9.0,GR_API,779.78745708,194.94686427,None,Isolated gamma transcription spike; detector counts remain unchanged.
+180,6.0,chi2,9.0,0.855097,High Chi²,High fit-quality statistic; expected to trigger the default Chi² flag.
+210,4.5,speed_m_min,8.0,-2.0,High speed (candidate),Erroneous speed diagnostic; expected to trigger the default speed flag.
+240,3.0,GR_API,,96.75534722,Missing GR_API,"Missing raw packet, counts, live/dead time and GR; retain the gap."

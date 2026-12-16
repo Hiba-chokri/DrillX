@@ -1,0 +1,55 @@
+# DrillX with Docker Compose. Normally used through the Makefile: `make up`.
+#
+#   docker compose up -d --build --wait      start the app (service "app" only)
+#   docker compose --profile test run --rm test   run pytest in a disposable container
+#
+# The project name defaults to the folder name ("drillx"). DRILLX_PROJECT lets
+# the Makefile run an isolated copy (for example a temporary verification run)
+# without touching the normal containers or data volume.
+name: ${DRILLX_PROJECT:-drillx}
+
+services:
+  app:
+    build:
+      context: .
+      target: app
+    image: drillx-app:local   # local only: the image contains the supplied S5 field data
+    # Host loopback only: the app has no login, so it is never published on the network.
+    ports:
+      - "127.0.0.1:${DRILLX_PORT:-8000}:8000"
+    volumes:
+      - drillx-data:/app/.drillx   # datasets/ and test-runs/ survive `make down`
+    read_only: true                # application files are immutable; only the volume and /tmp are writable
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,sys,urllib.request as u; r=u.urlopen('http://127.0.0.1:8000/api/health', timeout=3); sys.exit(0 if r.status == 200 and json.load(r) == {'status': 'ok'} else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+      start_interval: 1s
+    restart: unless-stopped
+    init: true   # forwards SIGTERM so `make down` stops the server promptly
+
+  test:
+    profiles: ["test"]   # never started by `docker compose up`
+    build:
+      context: .
+      target: test
+    image: drillx-test:local
+    # Deliberately no volumes: tests use their own temporary folders and never see app data.
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    network_mode: none   # tests only use the container's own loopback interface
+
+volumes:
+  drillx-data:

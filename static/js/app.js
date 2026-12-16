@@ -6,7 +6,9 @@ const curves = [
   {key:'U_ppm', name:'Uranium', short:'U', unit:'ppm', color:'#5a9269'},
   {key:'Th_ppm', name:'Thorium', short:'Th', unit:'ppm', color:'#c37c64'},
 ];
-const state = {data:null, selected:0, tab:'tracks', step:'upload', dirty:false, edits:[], page:0, sorted:[]};
+const state = {data:null, selected:0, tab:'tracks', step:'upload', dirty:false, edits:[], approvals:[], suggestions:[], page:0, sorted:[],
+  replay:{timeline:null, position:0, timer:null, playing:false}, testDatasetId:null};
+let testRun=0;  // increases on every test run or dataset change; older responses are ignored
 const icons = {
   upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>',
   layers:'<path d="m12 3 10 5-10 5L2 8Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
@@ -74,6 +76,10 @@ function acceptDataset(data, initial=false) {
   const selectedSample=state.data?.raw[state.selected]?.sample;
   state.data=data;
   state.edits=data.edits.map(edit=>({...edit}));
+  state.approvals=(data.approvals||[]).map(a=>({sample:a.sample,field:a.field}));
+  state.suggestions=[];
+  stopReplay(true);
+  if(data.id!==state.testDatasetId){state.testDatasetId=data.id;resetTestReport();}  // never show another dataset's score
   state.dirty=false;
   state.sorted=data.processed.map((_,i)=>i).sort((a,b)=>data.processed[a].depth_m-data.processed[b].depth_m);
   state.selected=initial ? state.sorted[0] : Math.max(0,data.raw.findIndex(r=>r.sample===selectedSample));
@@ -86,12 +92,22 @@ function acceptDataset(data, initial=false) {
   $('#despike').checked=data.options.despike;
   $('#chi2-limit').value=data.options.chi2_limit;
   $('#speed-limit').value=data.options.speed_limit;
+  $('#flat-run-min').value=data.options.flat_run_min ?? 7;
+  const factor=data.metadata.calibration?.GR_factor;
+  $('#gr-factor').value=factor ?? '';
+  $('#gr-factor').disabled=data.metadata.format==='TFD';
+  $('#gr-factor-note').textContent=data.metadata.format==='TFD'?`From the TFD header: ${factor}`:
+    factor?'Supplied for this CSV run. Confirm it matches the logger.':'Unknown: the GR consistency check is skipped.';
   $('#dataset-name').textContent=data.metadata.filename;
   $('#dataset-subtitle').textContent=`${data.metadata.hole_id} / ${data.metadata.run_id} · ${data.metadata.tool} · ${data.metadata.format}`;
+  const origin=data.metadata.data_origin||'unknown';
+  $('#data-origin').textContent=origin==='field'?'Field acquisition':origin==='unknown'?'Origin not declared':origin==='mixed'?'Mixed origin':`${origin[0].toUpperCase()}${origin.slice(1)} data — not field measurements`;
+  $('#data-origin').className='badge origin-badge '+(origin==='field'?'green':origin==='unknown'?'neutral':'amber');
+  $('#data-origin').title=`Data origin: ${origin} (${data.metadata.data_origin_source||'not declared'})`;
   $('#revision-label').textContent=`Revision ${data.history.length}`;
   $('#depth-slider').max=data.raw.length-1;
   $('#source-notes').innerHTML=data.metadata.warnings.map(w=>`<li>${esc(w)}</li>`).join('');
-  renderStats(); renderSelected(); renderCharts(); renderTable(); renderDirty();
+  renderStats(); renderSelected(); renderCharts(); renderTable(); renderReview(); renderDirty();
   $$('.step').forEach(el=>el.disabled=false);
   if(initial) switchStep('review');
 }
@@ -113,9 +129,11 @@ function renderSelected() {
   $('#selected-depth').textContent=fmt(row.depth_m);
   $('#depth-slider').value=state.sorted.indexOf(state.selected);
   $('#selected-curves').innerHTML=curves.map(c=>`<div class="selected-curve"><span><i class="curve-dot" style="background:${c.color}"></i>${esc(c.name)}</span><strong>${fmt(row[c.key])}<small>${c.unit}</small></strong></div>`).join('');
-  $('#selected-qc').textContent=row.qc_flags.length?row.qc_flags.join(' · '):'No quality flags at this depth';
-  $('#selected-qc').className='qc-status'+(row.qc_flags.length?' warning':'');
-  $('#sample-detail').textContent=`Live time: ${fmt(row.live_s,3)} s · Counts: ${fmt(row.counts,0)} · Chi²: ${fmt(row.chi2)}${row.manual?' · Manually corrected':''}`;
+  const original=row.original_flags||row.qc_flags;
+  $('#selected-qc').textContent=original.length?`Original flags: ${original.join(' · ')}`:'No quality flags at this depth';
+  $('#selected-qc').className='qc-status'+(original.length?' warning':'');
+  const status=row.status?curves.map(c=>`${c.short}: ${row.status[c.key]}`).join(' · '):'';
+  $('#sample-detail').textContent=`Live time: ${fmt(row.live_s,3)} s · Counts: ${fmt(row.counts,0)} · Chi²: ${fmt(row.chi2)}${status?` · Current status — ${status}`:''}${row.manual?` · Manually corrected: ${(row.manual_fields||[]).join(', ')}`:''}`;
   $('#viewer-foot-text').textContent=`${state.data.processed.length} measurements · ${state.data.metadata.hole_id} / ${state.data.metadata.run_id}`;
 }
 function select(index) {
@@ -222,10 +240,44 @@ function renderTable() {
   $('#table-count').textContent=`${rows.length} measurements`;
   $('#table-body').innerHTML=rows.slice(state.page*25,(state.page+1)*25).map(i=>{
     const r=state.data.processed[i];
-    return `<tr data-index="${i}" class="${i===state.selected?'selected':''}" tabindex="0" aria-label="Inspect sample ${r.sample}, depth ${fmt(r.depth_m)} metres"><td>#${r.sample}</td><td>${fmt(r.depth_m)}</td>${curves.map(c=>`<td>${fmt(r[c.key])}</td>`).join('')}<td><span class="badge ${r.qc_flags.length?'amber':r.manual?'green':'neutral'}" title="${esc(r.qc_flags.join('; '))}">${r.qc_flags.length?`${r.qc_flags.length} flag${r.qc_flags.length>1?'s':''}`:r.manual?'Edited':'Clear'}</span></td></tr>`;
-  }).join('') || '<tr><td colspan="7">No measurements match this filter.</td></tr>';
+    return `<tr data-index="${i}" class="${i===state.selected?'selected':''}" tabindex="0" aria-label="Inspect sample ${r.sample}, depth ${fmt(r.depth_m)} metres"><td>#${r.sample}</td><td>${fmt(r.depth_m)}</td>${curves.map(c=>`<td class="cell-${esc(r.status?.[c.key]||'ok')}">${fmt(r[c.key])}</td>`).join('')}<td><span class="badge ${r.qc_flags.length?'amber':r.manual?'green':'neutral'}" title="${esc(r.qc_flags.join('; '))}">${r.qc_flags.length?`${r.qc_flags.length} flag${r.qc_flags.length>1?'s':''}`:r.manual?'Edited':'Clear'}</span></td><td class="status-cell">${statusSummary(r)}</td></tr>`;
+  }).join('') || '<tr><td colspan="8">No measurements match this filter.</td></tr>';
   $('#page-label').textContent=`Page ${state.page+1} of ${pages}`;
   $('#previous-page').disabled=state.page===0;$('#next-page').disabled=state.page>=pages-1;
+}
+function statusSummary(row) {
+  if(!row.status)return '';
+  const notable=curves.filter(c=>row.status[c.key]!=='ok');
+  return notable.length?notable.map(c=>`<span class="status-tag ${esc(row.status[c.key])}">${c.short} ${esc(row.status[c.key])}</span>`).join(' '):'<span class="status-tag ok">ok</span>';
+}
+function issueValue(value) {
+  if(value===null || value===undefined)return '—';
+  return typeof value==='number'?fmt(value,4):`“${esc(value)}”`;
+}
+function renderReview() {
+  const data=state.data, checks=data.checks||{};
+  const gr=checks.gr_consistency||{status:'skipped',reason:'Not run'};
+  const totals=checks.spectrum_totals||{status:'skipped'};
+  $('#review-checks').innerHTML=`<span class="badge ${gr.status==='run'?'green':'amber'}">GR check: ${gr.status==='run'?`factor ${gr.factor}, tolerance ${esc(gr.tolerance)}`:`skipped — ${esc(gr.reason||'')}`}</span>
+    <span class="badge ${totals.status==='run'?'green':'neutral'}">Spectrum totals: ${totals.status}</span>
+    <span class="badge neutral">${(data.issues||[]).length} issue(s)</span>`;
+  $('#issues-body').innerHTML=(data.issues||[]).map(i=>`<tr data-index="${i.index??''}" class="severity-${esc(i.severity)}"><td>${esc(i.code)}</td><td>${i.sample??'run'}</td><td>${i.depth_m==null?'—':fmt(i.depth_m)}</td><td>${esc(i.field)}</td><td>${issueValue(i.original)}</td><td>${esc(i.explanation)}</td><td>${esc(i.action)}</td></tr>`).join('')
+    || '<tr><td colspan="7">No validation issues.</td></tr>';
+  const approved=new Set(state.approvals.map(a=>`${a.sample}|${a.field}`));
+  $('#suggestion-count').textContent=state.suggestions.length?`${state.suggestions.length} suggestion(s) · ${state.suggestions.filter(s=>!s.eligible).length} review-only · ${approved.size} approved`:'Run a preview to list suggestions.';
+  $('#suggestions-body').innerHTML=state.suggestions.map(s=>`<tr data-index="${s.index}"><td>${s.eligible?`<input type="checkbox" class="approve" data-sample="${s.sample}" data-field="${esc(s.field)}" ${approved.has(`${s.sample}|${s.field}`)?'checked':''} aria-label="Approve sample ${s.sample} ${esc(s.field)}">`:'<span class="badge amber" title="'+esc(s.action)+'">Review only</span>'}</td><td>${s.sample}</td><td>${fmt(s.depth_m)}</td><td>${esc(s.field)}</td><td>${fmt(s.original,4)}</td><td>${fmt(s.suggested,4)}</td><td>${fmt(s.local_mad,4)}</td><td>${esc(s.reason)}</td></tr>`).join('');
+  $('#changes-body').innerHTML=(data.changes||[]).slice(0,500).map(c=>`<tr><td>${c.sample}</td><td>${fmt(c.depth_m)}</td><td>${esc(c.field)}</td><td>${c.original==null?'—':fmt(c.original,4)}</td><td>${fmt(c.value,4)}</td><td>${esc(c.kind)}</td></tr>`).join('')
+    || '<tr><td colspan="6">No values differ from the original readings.</td></tr>';
+}
+async function previewSuggestions() {
+  const result=await busy('Preparing spike suggestions…',()=>api(`/api/datasets/${state.data.id}/preview`,{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({options:optionsFromForm(),edits:state.edits})}));
+  if(!result)return;
+  state.suggestions=result.suggestions;
+  const keys=new Set(result.suggestions.filter(s=>s.eligible).map(s=>`${s.sample}|${s.field}`));
+  state.approvals=state.approvals.filter(a=>keys.has(`${a.sample}|${a.field}`));
+  renderReview();
+  toast(`${result.suggestions.length} suggestion(s). Nothing changes until you approve and apply.`);
 }
 function markDirty() {state.dirty=true;renderDirty();}
 function renderDirty() {
@@ -238,14 +290,22 @@ function renderDirty() {
 }
 function optionsFromForm() {
   return {depth_shift:Number($('#depth-shift').value),smooth_m:Number($('#smoothing').value),despike:$('#despike').checked,
-    chi2_limit:Number($('#chi2-limit').value),speed_limit:Number($('#speed-limit').value)};
+    chi2_limit:Number($('#chi2-limit').value),speed_limit:Number($('#speed-limit').value),flat_run_min:Number($('#flat-run-min').value)};
+}
+async function saveCalibration() {
+  const value=$('#gr-factor').value.trim(),current=state.data.metadata.calibration?.GR_factor;
+  if(state.data.metadata.format==='TFD' || !value || Number(value)===current)return state.data;
+  return api(`/api/datasets/${state.data.id}/calibration`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gr_factor:Number(value)})});
 }
 async function applyCorrections(reset=false) {
   if(!reset && !$('#processing-form').reportValidity())return false;
-  const result=await busy(reset?'Restoring original readings…':'Applying corrections…',()=>api(`/api/datasets/${state.data.id}/process`,{
-    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({options:reset?{}:optionsFromForm(),edits:reset?[]:state.edits,
-      metadata:{hole_id:$('#hole-id').value,run_id:$('#run-id').value}})
-  }));
+  const result=await busy(reset?'Restoring original readings…':'Applying corrections…',async()=>{
+    if(!reset)await saveCalibration();
+    return api(`/api/datasets/${state.data.id}/process`,{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({options:reset?{}:optionsFromForm(),edits:reset?[]:state.edits,
+        approvals:reset?[]:(optionsFromForm().despike?state.approvals:[]),metadata:{hole_id:$('#hole-id').value,run_id:$('#run-id').value}})
+    });
+  });
   if(!result)return false;
   acceptDataset(result);
   toast(reset?'Original readings restored. Processing history retained.':'Corrections applied and saved.');
@@ -267,10 +327,55 @@ function updateEditField() {
 function switchTab(tab) {
   state.tab=tab;
   $$('[data-tab]').forEach(el=>{el.classList.toggle('selected',el.dataset.tab===tab);el.setAttribute('aria-selected',String(el.dataset.tab===tab));});
-  ['tracks','spectrum','table'].forEach(t=>$(`#${t}-panel`).hidden=t!==tab);
+  ['tracks','spectrum','table','review'].forEach(t=>$(`#${t}-panel`).hidden=t!==tab);
   $('#show-errors').closest('label').hidden=tab!=='tracks';
   if(tab==='spectrum')renderSpectrum();
   if(tab==='table')renderTable();
+  if(tab==='review')renderReview();
+}
+// Recorded replay: frames in acquisition order at the recorded intervals.
+function stopReplay(clear=false) {
+  clearTimeout(state.replay.timer);
+  state.replay.playing=false;
+  if(clear){state.replay.timeline=null;state.replay.position=0;}
+  if($('#replay-play'))$('#replay-play').textContent='Play';
+}
+function replayStatus(message) {
+  const t=state.replay.timeline;
+  const problems=t&&t.problems.length?` · ${t.problems.length} timing problem(s): ${t.problems.slice(0,3).map(p=>`#${p.sample} ${p.code}`).join(', ')}`:'';
+  $('#replay-status').textContent=message+problems;
+}
+function showFrame(position) {
+  const t=state.replay.timeline, frame=t.frames[position];
+  state.replay.position=position;
+  select(frame.index);
+  const pageRows=state.sorted.filter(i=>!$('#flagged-only').checked || state.data.processed[i].qc_flags.length);
+  const at=pageRows.indexOf(frame.index);
+  if(at>=0 && Math.floor(at/25)!==state.page){state.page=Math.floor(at/25);renderTable();}
+  if(state.tab==='spectrum')renderSpectrum();
+  replayStatus(`Recorded replay · sample #${frame.sample} · t = ${fmt(frame.offset_s,1)} s of ${fmt(t.duration_s,1)} s`);
+}
+function scheduleNext() {
+  const t=state.replay.timeline,next=state.replay.position+1;
+  if(next>=t.frames.length){stopReplay();replayStatus('Recorded replay finished.');return;}
+  const wait=(t.frames[next].offset_s-t.frames[state.replay.position].offset_s)*1000/Number($('#replay-speed').value);
+  state.replay.timer=setTimeout(()=>{if(!state.replay.playing)return;showFrame(next);scheduleNext();},Math.max(0,wait));
+}
+async function toggleReplay() {
+  if(state.replay.playing){stopReplay();replayStatus('Recorded replay paused.');return;}
+  if(!state.replay.timeline){
+    const timeline=await busy('Preparing recorded replay…',()=>api(`/api/datasets/${state.data.id}/replay`));
+    if(!timeline)return;
+    if(!timeline.available){toast(timeline.reason,true);return;}
+    state.replay.timeline=timeline;state.replay.position=0;
+  }
+  state.replay.playing=true;$('#replay-play').textContent='Pause';
+  showFrame(state.replay.position);scheduleNext();
+}
+function restartReplay() {
+  if(!state.replay.timeline){toggleReplay();return;}
+  const playing=state.replay.playing;stopReplay();showFrame(0);
+  if(playing){state.replay.playing=true;$('#replay-play').textContent='Pause';scheduleNext();}
 }
 async function uploadFiles(files,attachmentsOnly=false) {
   if(!files.length)return;
@@ -285,7 +390,9 @@ async function uploadFiles(files,attachmentsOnly=false) {
       else {if(measurement)throw new Error('Choose one measurement file per acquisition. Spectrum CSVs can be included.');measurement=file;}
     }
     if(!measurement && (!state.data || !attachmentsOnly))throw new Error('Upload a measurement CSV or TFD first. Then attach matching spectrum CSVs.');
-    let dataset=measurement?await api(`/api/upload?filename=${encodeURIComponent(measurement.name)}`,{method:'POST',body:measurement}):state.data;
+    const factor=$('#upload-gr-factor').value.trim();
+    const factorQuery=factor && measurement && /\.csv$/i.test(measurement.name)?`&gr_factor=${encodeURIComponent(factor)}`:'';
+    let dataset=measurement?await api(`/api/upload?filename=${encodeURIComponent(measurement.name)}${factorQuery}`,{method:'POST',body:measurement}):state.data;
     if(measurement)acceptDataset(dataset,true);
     for(const file of spectra){
       dataset=await api(`/api/datasets/${dataset.id}/spectra?filename=${encodeURIComponent(file.name)}`,{method:'POST',body:file});
@@ -312,8 +419,9 @@ function saveBlob(blob,filename) {
 function summaryPairs() {
   const d=state.data;
   return [['Hole / run',`${d.metadata.hole_id} / ${d.metadata.run_id}`],['Measurements',d.raw.length],['Depth shift',`${fmt(d.options.depth_shift)} m`],
-    ['Smoothing',d.options.smooth_m?`${fmt(d.options.smooth_m)} m`:'None'],['Despike',d.options.despike?'Hampel · 7 samples':'Off'],
-    ['Manual corrections',d.edits.length],['Saved revision',d.history.length],['Flagged samples',d.processed.filter(r=>r.qc_flags.length).length]];
+    ['Smoothing',d.options.smooth_m?`${fmt(d.options.smooth_m)} m`:'None'],['Despike',d.options.despike?`Hampel preview · ${(d.approvals||[]).length} approved`:'Off'],
+    ['Manual corrections',d.edits.length],['Changed values',(d.changes||[]).length],
+    ['GR check',d.checks?.gr_consistency?.status==='run'?`factor ${d.checks.gr_consistency.factor}`:'skipped'],['Saved revision',d.history.length],['Flagged samples',d.processed.filter(r=>r.qc_flags.length).length]];
 }
 function renderResult() {
   $('#result-subtitle').textContent=`${state.data.metadata.hole_id} / ${state.data.metadata.run_id} · ${state.data.processed.length} measurements · revision ${state.data.history.length}`;
@@ -393,6 +501,24 @@ $('#processing-form').addEventListener('input',markDirty);
 $('#processing-form').addEventListener('change',markDirty);
 $('#processing-form').addEventListener('submit',async e=>{e.preventDefault();await applyCorrections();});
 $('#reset-button').addEventListener('click',()=>applyCorrections(true));
+$('#preview-button').addEventListener('click',()=>{if(!$('#despike').checked){$('#despike').checked=true;markDirty();}previewSuggestions();});
+$('#suggestions-body').addEventListener('change',e=>{
+  const box=e.target.closest('input.approve');if(!box)return;
+  const sample=Number(box.dataset.sample),field=box.dataset.field;
+  state.approvals=state.approvals.filter(a=>!(a.sample===sample&&a.field===field));
+  if(box.checked)state.approvals.push({sample,field});
+  markDirty();renderReview();
+});
+for(const body of ['#issues-body','#suggestions-body'])$(body).addEventListener('click',e=>{
+  if(e.target.closest('input'))return;
+  const row=e.target.closest('tr[data-index]');if(row && row.dataset.index!=='')select(Number(row.dataset.index));
+});
+$('#replay-play').addEventListener('click',toggleReplay);
+$('#replay-restart').addEventListener('click',restartReplay);
+$('#replay-speed').addEventListener('change',()=>{if(state.replay.playing){clearTimeout(state.replay.timer);scheduleNext();}});
+$('#test-mode-button').addEventListener('click',openTestMode);
+$('#test-form').addEventListener('submit',runTest);
+$('#test-source').addEventListener('change',()=>resetTestReport());
 $('#edit-sample').addEventListener('click',openEdit);
 $('#edit-field').addEventListener('change',updateEditField);
 $('#edit-form').addEventListener('submit',e=>{
@@ -417,6 +543,71 @@ $$('[data-export]').forEach(el=>el.addEventListener('click',()=>{
 $('#xyz-form').addEventListener('submit',e=>{e.preventDefault();const q=new URLSearchParams({x:$('#collar-x').value,y:$('#collar-y').value,z:$('#collar-z').value});download('xyz','?'+q);});
 window.addEventListener('beforeprint',()=>{if(state.data)preparePrint();});
 window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue='';}});
+async function openTestMode() {
+  if(!$('#test-types').children.length){
+    const result=await busy('Loading error types…',()=>api('/api/test-mode/types'));
+    if(!result)return;
+    $('#test-types').innerHTML=Object.entries(result.types).map(([key,label])=>`<label class="check-label"><input type="checkbox" value="${esc(key)}" ${['spike','text_value','time_reversal','frozen_signal'].includes(key)?'checked':''}>${esc(label)}</label>`).join('');
+  }
+  syncTestSource();
+  $('#test-dialog').showModal();
+}
+// A score is only a percentage when it was measured; empty or rejected trials show "not scored".
+function pct(value){return typeof value==='number'&&Number.isFinite(value)?`${(value*100).toFixed(1)}%`:'not scored';}
+function resetTestReport(message='') {
+  testRun++;
+  $('#test-report').innerHTML=message?`<p class="test-progress">${esc(message)}</p>`:'';
+  $('#test-report').removeAttribute('aria-busy');
+  $$('#test-form button,#test-form input,#test-form select').forEach(el=>el.disabled=false);
+  syncTestSource();
+}
+function syncTestSource() {
+  const current=$('#test-source').querySelector('[value="current"]');
+  current.disabled=!state.data || state.data.metadata.format!=='CSV';
+  if(current.disabled && $('#test-source').value==='current')$('#test-source').value='synthetic';
+}
+function renderTestReport(result) {
+  const r=result.report;
+  const list=(items,fn)=>items.length?`<ul>${items.slice(0,40).map(fn).join('')}</ul>`:'<p>None.</p>';
+  const types=Object.entries(r.by_type||{}).map(([k,t])=>`<li><strong>${esc(k)}</strong>: ${t.injected} of ${t.requested} injected${t.caught!=null?`, ${t.caught} caught`:''}${t.unassessable?`, ${t.unassessable} not assessable (not scored)`:''}${t.reason?` — ${esc(t.reason)}`:''}</li>`).join('');
+  const scored=r.assessable;
+  $('#test-report').innerHTML=`<p class="badge amber">${esc(result.label)} · seed ${result.seed} · rate ${result.rate}</p>
+    ${r.message?`<p class="${scored?'':'test-error'}">${esc(r.message)}</p>`:''}
+    ${r.rejected?`<p><strong>File rejected</strong> (${r.expected_rejection?'expected':'unexpected'}): ${esc(r.rejection.message)}</p>`:''}
+    <p class="dialog-note">GR calibration: ${r.calibration?.gr_factor?`${r.calibration.gr_factor} (${esc(r.calibration.source)})`:'unknown — gamma spikes cannot be tested'}</p>
+    <h3>Requested and injected by type</h3><ul>${types}</ul>
+    <dl class="test-scores"><dt>Injected events</dt><dd>${r.injected_events} of ${r.requested_events} requested</dd><dt>Baseline warnings (excluded)</dt><dd>${r.baseline_warnings}</dd>
+    <dt>Caught</dt><dd>${scored?r.caught.length:'—'}</dd><dt>Missed</dt><dd>${scored?r.missed.length:'—'}</dd><dt>Additional new flags</dt><dd>${scored?r.additional.length:'—'}</dd>
+    <dt>Precision</dt><dd>${pct(r.precision)}</dd><dt>Recall</dt><dd>${pct(r.recall)}</dd><dt>F1</dt><dd>${pct(r.f1)}</dd></dl>
+    ${scored?`<h3>Missed</h3>${list(r.missed,m=>`<li>#${m.sample??'run'} ${esc(m.field)} · ${esc(m.type)}</li>`)}
+    <h3>Additional flags</h3><p class="dialog-note">Not linked to an injected error. These are not proven false positives.</p>${list(r.additional,a=>`<li>#${a.sample??'run'} ${esc(a.field)} · ${esc(a.code)}</li>`)}`:''}
+    <h3>Answer key</h3>${list(result.answer_key,k=>`<li>#${k.sample??'run'} ${esc(k.column||k.field)} · ${esc(k.type)}${k.injected!=null?` → “${esc(k.injected)}”`:''}</li>`)}`;
+}
+async function runTest(e) {
+  e.preventDefault();
+  const types=$$('#test-types input:checked').map(el=>el.value);
+  if(!types.length){resetTestReport();$('#test-report').innerHTML='<p class="test-error">Choose at least one error type.</p>';return;}
+  const source=$('#test-source').value==='current'&&state.data?state.data.id:'synthetic';
+  const body=JSON.stringify({source,types,rate:Number($('#test-rate').value),seed:Number($('#test-seed').value)});
+  resetTestReport('Running: injecting errors into a copy and validating…');  // clears the previous score now
+  const run=testRun, controls=$$('#test-form button,#test-form input,#test-form select');
+  controls.forEach(el=>{if(!el.classList.contains('close-dialog'))el.disabled=true;});
+  $('#test-report').setAttribute('aria-busy','true');
+  try {
+    const result=await api('/api/test-mode',{method:'POST',headers:{'Content-Type':'application/json'},body});
+    if(run!==testRun)return;  // a newer run or a dataset change superseded this response
+    renderTestReport(result);
+  } catch(error) {
+    if(run!==testRun)return;
+    $('#test-report').innerHTML=`<p class="test-error" role="alert">The test run failed: ${esc(error.message)}. No score is shown for this run.</p>`;
+  } finally {
+    if(run===testRun){
+      $('#test-report').removeAttribute('aria-busy');
+      controls.forEach(el=>el.disabled=false);
+      syncTestSource();
+    }
+  }
+}
 async function restore() {
   let id;try{id=localStorage.getItem('drillx-dataset');}catch{}
   if(!id)return;

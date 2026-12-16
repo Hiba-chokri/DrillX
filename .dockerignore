@@ -1,0 +1,49 @@
+# Build context for Dockerfile. The Dockerfile copies explicit paths; this file
+# keeps everything else (local data, environments, secrets, caches) out of the
+# context entirely.
+
+# Local DrillX data from native runs: never copied into an image.
+.drillx/
+**/.drillx/
+
+# Version control, editors and assistant rules
+.git/
+.gitignore
+**/.gitignore
+.github/
+**/.github/
+.vscode/
+.idea/
+.DS_Store
+**/.DS_Store
+
+# Virtual environments and Python caches
+.venv/
+venv/
+env/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Transient results and generated folders
+test-results/
+node_modules/
+source/examples/SYNTHETIC02_UP_example/
+*.log
+*.tmp
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+**/secrets/
+
+# Dockerfile, compose.yaml, .dockerignore and Makefile stay in the context: the
+# test stage copies them so tests/unit/test_container_files.py can check them.
+# The app stage never copies them.

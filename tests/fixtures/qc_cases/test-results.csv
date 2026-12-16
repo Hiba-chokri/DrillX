@@ -1,0 +1,28 @@
+folder,test,observed,desired
+00_control,Unchanged synthetic subset,Accepted without a flag,Accept with no warnings
+01_GR_spike,Gamma multiplied by four with counts and time unchanged,Accepted without a flag,Flag disagreement when the run conversion is known
+02_missing_U,Empty uranium,1 flag(s). First warning at sample 6 for Missing U_ppm,Flag a missing reading and preserve gap
+03_U_text,Text in uranium,1 flag(s). First warning at sample 6 for Missing U_ppm,Report invalid text separately from blank
+04_K_negative,Negative potassium,1 flag(s). First warning at sample 6 for Negative K_pct,Flag for review
+05_chi2_high,High fit statistic,1 flag(s). First warning at sample 6 for High Chi²,Flag the configured limit
+06_speed_high,High speed magnitude,1 flag(s). First warning at sample 6 for High speed (candidate),Flag the configured limit
+07_chi2_text,Nonnumeric fit statistic,Accepted without a flag,Report invalid text at sample 6
+08_counts_negative,Negative counts,Accepted without a flag,Reject invalid count or quarantine it
+09_counts_fraction,Fractional detector count,Accepted without a flag,Require integer detector counts
+10_live_zero,Zero live time,1 flag(s). First warning at sample 6 for Non-positive live time,Flag and suppress count-rate division
+11_dead_negative,Negative dead time,Accepted without a flag,Flag invalid duration
+12_sample_reused,Repeated sample ID,Rejected. Row 8: duplicate sample ID 5.,Reject duplicate sample ID
+13_depth_repeat,Repeated depth with different sample ID,Accepted without a flag,Review possible stop or repeat. Preserve both rows
+14_depth_reversal,Sudden reversal on a nominal up-run,Accepted without a flag,Review the change of direction in acquisition order
+15_time_reverse,Timestamp moves backwards,Accepted without a flag,Flag non-increasing time for this timed replay
+16_time_text,Malformed timestamp,Accepted without a flag,Mark as unavailable for timestamp replay
+17_no_Th_column,Missing whole Th column,13 flag(s). First warning at sample 0 for Missing Th_ppm,Warn once about missing channel. Preserve other curves
+18_depth_text,Invalid depth,Rejected. Row 8: depth_m must be a finite number.,Reject and identify row
+19_error_negative,Negative uncertainty,Accepted without a flag,Flag invalid uncertainty
+20_flat_signal,Exactly repeated uranium for nine readings,Accepted without a flag,Review possible sensor freeze. Avoid treating a stable layer as confirmed failure
+21_sentinel,Numeric variant of missing GR marker,1 flag(s). First warning at sample 6 for Negative GR_API,Parse the declared missing sentinel consistently
+22_missing_packet,Counts and time missing despite present gamma,Accepted without a flag,Identify unavailable packet diagnostics for a run that normally provides them
+23_total_mismatch,A raw channel gains one count,Accepted without a flag,Flag when raw sum differs from counts
+24_wrong_depth,Spectrum at wrong depth,Rejected. Depth mismatch for spectrum sample 6; use files from the same run.,Reject depth mismatch
+25_fractional_channel,Fractional raw count,Accepted without a flag,Require integers for unprocessed count channels
+26_negative_channel,Negative raw count,Rejected. Invalid spectrum value in sample 6.,Reject negative raw counts

@@ -2,22 +2,36 @@
 """Run with python3 server.py. No third-party dependencies or network services."""
 import argparse
 import csv
-import io
 import json
+import math
 import mimetypes
 import re
+import sys
 import threading
 import uuid
-import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from drillx.parser import CURVES, DataError, attach_spectra, parse_csv, parse_tfd
-from drillx.processing import apply, finite
+from drillx import exports
+from drillx.config import PROCESS_DEFAULTS
+from drillx.corrections import apply, finite, preview, run  # noqa: F401  (finite kept for existing importers)
+from drillx.errors import DataError
+from drillx.exports import audit, changes_csv, issues_csv, spectrum_csv, table_csv, xyz_bytes
+from drillx.fault_injection import ERROR_TYPES, run_trial  # noqa: F401
+from drillx.ingest import parse_measurements, set_gr_factor
+from drillx.replay import build_timeline
+from drillx.readers import CURVES, attach_spectra, parse_csv, parse_tfd  # noqa: F401
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / ".drillx" / "datasets"
+TEST_RUNS_DIR = ROOT / ".drillx" / "test-runs"  # testing mode output, kept apart from field datasets
+STATIC_DIR = ROOT / "static"
+# Public URL -> file below static/. The short legacy URLs remain available.
+STATIC_FILES = {"/": "index.html", "/index.html": "index.html",
+                "/js/app.js": "js/app.js", "/css/styles.css": "css/styles.css",
+                "/images/favicon.svg": "images/favicon.svg",
+                "/app.js": "js/app.js", "/styles.css": "css/styles.css", "/favicon.svg": "images/favicon.svg"}
 MAX_UPLOAD = 50 * 1024 * 1024
 LOCK = threading.RLock()
 
@@ -40,16 +54,81 @@ def load(dataset_id):
     path = dataset_path(dataset_id) / "dataset.json"
     if not path.is_file():
         raise DataError("This dataset was not found. Upload the file again or open the sample.")
-    return json.loads(path.read_text(encoding="utf-8"))
+    return upgrade(json.loads(path.read_text(encoding="utf-8")))
 
 
-def create(data, filename):
+def restore_origin(dataset):
+    """Provenance for datasets saved before it was read from the file.
+
+    An earlier draft labelled every upload "field". The declaration is read
+    again from the stored original file; nothing on disk is rewritten.
+    """
+    meta = dataset["metadata"]
+    if meta.get("data_origin_source"):
+        return dataset
+    if meta.get("format") == "TFD":
+        meta.update(data_origin="field", data_origin_source="TFD acquisition file")
+        return dataset
+    original = dataset_path(dataset["id"]) / "original.csv" if dataset.get("id") else None
+    if original is None or not original.is_file():
+        meta.update(data_origin="unknown", data_origin_source="not recorded when this dataset was saved")
+        return dataset
+    try:
+        parsed = parse_csv(original.read_bytes(), meta.get("filename", "original.csv"))
+    except DataError:
+        meta.update(data_origin="unknown", data_origin_source="original file could not be re-read")
+        return dataset
+    meta.update(data_origin=parsed["metadata"]["data_origin"], data_origin_source=parsed["metadata"]["data_origin_source"])
+    by_sample = {r["sample"]: r.get("data_origin") for r in parsed["raw"]}
+    for row in dataset["raw"]:
+        if by_sample.get(row["sample"]):
+            row["data_origin"] = by_sample[row["sample"]]
+    return dataset
+
+
+def upgrade(dataset):
+    """Bring a dataset saved by an earlier version up to date, in memory only.
+
+    The saved file is not rewritten until the user applies a change. The
+    processed view is recomputed from the stored source rows and settings.
+    """
+    if not dataset["metadata"].get("data_origin_source"):
+        restore_origin(dataset)
+        if "issues" in dataset and "approvals" in dataset:
+            return reapply(dataset)  # carry row origins into the processed view
+    if "issues" in dataset and "approvals" in dataset:
+        return dataset
+    # Old datasets may have despike=true, which used to replace values without
+    # review. It now only enables the preview, so nothing changes silently.
+    options = {k: v for k, v in (dataset.get("options") or {}).items() if k in PROCESS_DEFAULTS}
+    rows, options, edits, extra = run(dataset, options, dataset.get("edits"), [])
+    dataset.setdefault("history", [])
+    dataset.update(processed=rows, options=options, edits=edits, approvals=[], issues=extra["issues"],
+                   checks=extra["checks"], changes=extra["changes"])
+    return dataset
+
+
+def reapply(dataset):
+    """Recompute with the stored settings (for example after attaching spectra)."""
+    try:
+        rows, options, edits, extra = run(dataset, dataset.get("options"), dataset.get("edits"),
+                                          dataset.get("approvals"))
+    except DataError:  # an approval no longer matches: keep edits, drop stale approvals
+        rows, options, edits, extra = run(dataset, dataset.get("options"), dataset.get("edits"), [])
+    dataset.update(processed=rows, options=options, edits=edits, approvals=extra["approvals"],
+                   issues=extra["issues"], checks=extra["checks"], changes=extra["changes"])
+    return dataset
+
+
+def create(data, filename, gr_factor=None):
+    dataset = parse_measurements(data, filename)
+    set_gr_factor(dataset, gr_factor)
     suffix = Path(filename).suffix.lower()
-    if suffix not in (".tfd", ".csv"):
-        raise DataError("Choose a .tfd acquisition or a measurement .csv file.")
-    dataset = parse_tfd(data, filename) if suffix == ".tfd" else parse_csv(data, filename)
     dataset["id"] = uuid.uuid4().hex
     dataset["history"] = []
+    # Provenance comes from the file (TFD = field; CSV = its data_origin column,
+    # otherwise "unknown"). It is never assumed here.
+    dataset["metadata"].setdefault("data_origin", "unknown")
     apply(dataset)
     folder = dataset_path(dataset["id"])
     folder.mkdir(parents=True, exist_ok=True)
@@ -58,67 +137,44 @@ def create(data, filename):
     return dataset
 
 
-def table_csv(rows):
-    columns = ["sample", "depth_m", "raw_depth_m", "timestamp", *CURVES,
-               "K_pct_err", "U_ppm_err", "Th_ppm_err", "counts", "live_s", "dead_s",
-               "chi2", "speed_m_min", "voltage_V", "current_mA", "qc_flags", "manual", "despiked"]
-    stream = io.StringIO(newline="")
-    writer = csv.writer(stream)
-    writer.writerow(columns)
-    for row in rows:
-        writer.writerow(["; ".join(row[c]) if c == "qc_flags" and c in row else row.get(c, "") for c in columns])
-    return stream.getvalue().encode("utf-8")
+def test_mode(request):
+    """Run a seeded corruption trial on a copy of a dataset or the synthetic example.
 
-
-def spectrum_csv(dataset, kind):
-    spectra = dataset[kind]
-    bins = next((len(row) for row in spectra if row is not None), 0)
-    if not bins:
-        raise DataError("No spectrum is attached for this format.")
-    stream = io.StringIO(newline="")
-    writer = csv.writer(stream)
-    prefix = "ch" if kind == "spectra" else "bin"
-    writer.writerow(["sample", "depth_m", "corrected_depth_m", *[f"{prefix}_{i}" for i in range(bins)]])
-    for raw, processed, values in zip(dataset["raw"], dataset["processed"], spectra):
-        writer.writerow([raw["sample"], raw["depth_m"], processed["depth_m"], *(values if values is not None else [""] * bins)])
-    return stream.getvalue().encode("utf-8")
-
-
-def xyz_bytes(dataset, query):
-    coordinates = [finite(query.get(key, [None])[0], label, -1e10, 1e10)
-                   for key, label in (("x", "Collar X"), ("y", "Collar Y"), ("z", "Collar elevation"))]
-    x, y, elevation = coordinates
-    lines = ["# DrillX vertical-hole XYZ; confirm layout with the receiving application.",
-             "# X Y Z GR_API K_pct U_ppm Th_ppm; Z = collar elevation - corrected depth; missing = -999.25"]
-    for row in dataset["processed"]:
-        values = [x, y, elevation - row["depth_m"], *[row[c] if row[c] is not None else -999.25 for c in CURVES]]
-        lines.append(" ".join(f"{v:.8f}" for v in values))
-    return ("\n".join(lines) + "\n").encode("utf-8")
-
-
-def audit(dataset):
-    return {k: dataset[k] for k in ("metadata", "options", "edits", "history")}
+    Runs are stored under .drillx/test-runs, never with field datasets. The
+    answer key is returned for scoring display only, after detection has run.
+    """
+    source = request.get("source", "synthetic")
+    if source == "synthetic":
+        files = [(p.name, p.read_bytes()) for p in sorted((ROOT / "source" / "examples").glob("SYNTHETIC02_UP_*.csv"))]
+        factor = json.loads((ROOT / "source" / "examples" / "SYNTHETIC02_UP_manifest.json").read_text())["demo_gr_factor"]
+    else:
+        dataset = load(str(source))
+        if dataset["metadata"].get("format") != "CSV":
+            raise DataError("Testing mode corrupts CSV text. For a TFD, export the CSVs and upload them first.")
+        folder = dataset_path(dataset["id"])
+        originals = sorted(folder.glob("original.*")) + sorted(folder.glob("attachment_*.csv"))
+        files = [(p.name if p.suffix == ".csv" else p.name + ".csv", p.read_bytes()) for p in originals]
+        factor = (dataset["metadata"].get("calibration") or {}).get("GR_factor")
+    seed = request.get("seed", 0)
+    # JSON numbers only: a fraction, boolean or text is rejected rather than silently truncated.
+    if (isinstance(seed, bool) or not isinstance(seed, (int, float))
+            or (isinstance(seed, float) and not math.isfinite(seed)) or seed != int(seed)):
+        raise DataError("Random seed must be a whole number.", field="seed")
+    seed = int(seed)
+    result = run_trial(files, request.get("types"), request.get("rate", 0.02), seed, gr_factor=factor)
+    run_id = uuid.uuid4().hex
+    folder = TEST_RUNS_DIR / run_id
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, data in result.pop("files"):
+        (folder / ("corrupted_" + Path(name).name)).write_bytes(data)
+    record = {"id": run_id, "source": source, "label": "Synthetic test run — not field data", **result}
+    (folder / "report.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
+    return record
 
 
 def bundle(dataset):
-    stream = io.BytesIO()
-    with zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("corrected_measurements.csv", table_csv(dataset["processed"]))
-        archive.writestr("original_measurements.csv", table_csv(dataset["raw"]))
-        archive.writestr("processing_history.json", json.dumps(audit(dataset), indent=2))
-        for kind, filename in (("spectra", "raw_spectra.csv"), ("stabilized", "stabilized_spectra.csv")):
-            if any(row is not None for row in dataset[kind]):
-                archive.writestr(filename, spectrum_csv(dataset, kind))
-        for file in dataset_path(dataset["id"]).iterdir():
-            if file.name.startswith(("original.", "attachment_")):
-                archive.write(file, "source/" + file.name)
-        archive.writestr("README.txt", "DrillX spectral gamma first track\n"
-            "Corrected curves are derived from original readings. Spectrum values are unchanged.\n"
-            "Measurement uncertainty columns describe original acquisition uncertainties, not processed uncertainty.\n"
-            "GR and speed from TFD are prototype interpretations; validate with the acquisition software.\n"
-            "XYZ coordinates use the user's coordinate reference system and vertical-hole assumption.\n"
-            "This bundle contains measurements, spectra, processing history and original input files.\n")
-    return stream.getvalue()
+    """ZIP of results plus the stored original input files."""
+    return exports.bundle(dataset, dataset_path(dataset["id"]))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -154,7 +210,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self.get()
         except DataError as error:
-            self.send({"error": str(error)}, 400)
+            self.send({"error": str(error), **error.details()}, 400)
         except (BrokenPipeError, ConnectionResetError):
             pass
         except Exception:
@@ -166,6 +222,13 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/api/health":
             return self.send({"status": "ok"})
+        if parsed.path == "/api/test-mode/types":
+            return self.send({"types": {k: v[0] for k, v in ERROR_TYPES.items()}})
+        match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/replay", parsed.path)
+        if match:
+            with LOCK:
+                dataset = load(match[1])
+            return self.send(build_timeline(dataset))
         match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})(?:/export/([a-z]+))?", parsed.path)
         if match:
             with LOCK:
@@ -175,21 +238,24 @@ class Handler(BaseHTTPRequestHandler):
             kind = match[2]
             name = re.sub(r"[^a-zA-Z0-9_-]", "_", dataset["metadata"]["hole_id"])[:60] or "drillx"
             if kind == "csv":
-                return self.send(table_csv(dataset["processed"]), content_type="text/csv; charset=utf-8", filename=name + "_corrected.csv")
+                return self.send(table_csv(dataset["processed"], dataset["metadata"].get("data_origin")), content_type="text/csv; charset=utf-8", filename=name + "_corrected.csv")
             if kind == "xyz":
                 return self.send(xyz_bytes(dataset, parse_qs(parsed.query)), content_type="text/plain; charset=utf-8", filename=name + ".xyz")
             if kind in ("spectra", "stabilized"):
                 return self.send(spectrum_csv(dataset, kind), content_type="text/csv; charset=utf-8", filename=name + "_" + kind + ".csv")
             if kind == "json":
                 return self.send(json.dumps(audit(dataset), indent=2).encode(), filename=name + "_processing.json")
+            if kind == "changes":
+                return self.send(changes_csv(dataset), content_type="text/csv; charset=utf-8", filename=name + "_changes.csv")
+            if kind == "issues":
+                return self.send(issues_csv(dataset), content_type="text/csv; charset=utf-8", filename=name + "_issues.csv")
             if kind == "zip":
                 return self.send(bundle(dataset), content_type="application/zip", filename=name + "_results.zip")
             raise DataError("Unknown export format.")
-        paths = {"/": "index.html", "/app.js": "app.js", "/styles.css": "styles.css", "/favicon.svg": "favicon.svg"}
-        filename = paths.get(parsed.path)
+        filename = STATIC_FILES.get(parsed.path)
         if not filename:
             return self.send({"error": "Not found"}, 404)
-        path = ROOT / "static" / filename
+        path = STATIC_DIR / filename
         mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
         self.send(path.read_bytes(), content_type=mime + "; charset=utf-8")
 
@@ -201,7 +267,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send({"error": "Cross-origin requests are not allowed."}, 403)
             with LOCK:
                 self.post()
-        except (DataError, json.JSONDecodeError, UnicodeDecodeError, csv.Error) as error:
+        except DataError as error:
+            self.send({"error": str(error), **error.details()}, 400)
+        except (json.JSONDecodeError, UnicodeDecodeError, csv.Error) as error:
             self.send({"error": str(error)}, 400)
         except (BrokenPipeError, ConnectionResetError):
             pass
@@ -218,10 +286,13 @@ class Handler(BaseHTTPRequestHandler):
             if not path.is_file():
                 raise DataError("Sample file source/S5_UP.tfd was not found.")
             return self.send(create(path.read_bytes(), path.name), 201)
+        if parsed.path == "/api/test-mode":
+            return self.send(test_mode(self.json_request()), 201)
         if parsed.path == "/api/upload":
             filename = query.get("filename", ["upload"])[0]
-            return self.send(create(self.body(), filename), 201)
-        match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/(process|spectra)", parsed.path)
+            factor = query.get("gr_factor", [""])[0].strip() or None
+            return self.send(create(self.body(), filename, factor), 201)
+        match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/(process|spectra|preview|calibration)", parsed.path)
         if not match:
             return self.send({"error": "Not found"}, 404)
         dataset = load(match[1])
@@ -230,37 +301,96 @@ class Handler(BaseHTTPRequestHandler):
             data = self.body()
             attach_spectra(dataset, data, filename)
             (dataset_path(dataset["id"]) / ("attachment_" + uuid.uuid4().hex[:8] + ".csv")).write_bytes(data)
+            reapply(dataset)  # revalidate: spectrum totals can now be checked
+        elif match[2] == "calibration":
+            request = self.json_request()
+            set_gr_factor(dataset, request.get("gr_factor"))
+            reapply(dataset)
+        elif match[2] == "preview":
+            request = self.json_request()
+            if not isinstance(request.get("options", {}), dict):
+                raise DataError("Invalid processing settings.")
+            return self.send({"suggestions": preview(dataset, request.get("options"), request.get("edits"))})
         else:
-            request = json.loads(self.body(2 * 1024 * 1024))
-            if not isinstance(request, dict):
-                raise DataError("Processing request must be a JSON object.")
+            request = self.json_request()
             meta = request.get("metadata", {})
             if not isinstance(meta, dict) or not isinstance(request.get("options", {}), dict):
                 raise DataError("Invalid processing settings.")
+            names = {}
             for field in ("hole_id", "run_id"):
-                value = str(meta.get(field, dataset["metadata"][field])).strip()
-                if not value or len(value) > 100:
-                    raise DataError(f"{field} must contain 1 to 100 characters.")
-                dataset["metadata"][field] = value
-            apply(dataset, request.get("options"), request.get("edits"))
+                value = meta.get(field, dataset["metadata"][field])
+                if not isinstance(value, str) or not value.strip() or len(value.strip()) > 100:
+                    raise DataError(f"{field} must be text with 1 to 100 characters.", field=field)
+                names[field] = value.strip()
+            apply(dataset, request.get("options"), request.get("edits"), request.get("approvals"))
+            dataset["metadata"].update(names)  # only after the whole request has been validated
         save(dataset)
         self.send(dataset)
 
+    def json_request(self):
+        request = json.loads(self.body(2 * 1024 * 1024))
+        if not isinstance(request, dict):
+            raise DataError("Processing request must be a JSON object.")
+        return request
 
-def main():
+
+DEFAULT_HOST = "127.0.0.1"  # loopback only; the container passes --host 0.0.0.0 explicitly
+DEFAULT_PORT = 8000
+
+
+def _port(text):
+    try:
+        value = int(text)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(f"invalid port {text!r}") from error
+    if not 0 <= value <= 65535:
+        raise argparse.ArgumentTypeError(f"port {value} is outside 0-65535")
+    return value
+
+
+def _host(text):
+    if not text.strip():
+        raise argparse.ArgumentTypeError("host must not be empty")
+    return text.strip()
+
+
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="DrillX local spectral gamma workspace")
-    parser.add_argument("--port", type=int, default=8000)
-    args = parser.parse_args()
+    parser.add_argument("--host", type=_host, default=DEFAULT_HOST,
+                        help=f"interface to listen on (default {DEFAULT_HOST}, this computer only)")
+    parser.add_argument("--port", type=_port, default=DEFAULT_PORT, help=f"port (default {DEFAULT_PORT}; 0 picks a free port)")
+    return parser.parse_args(argv)
+
+
+def create_server(host=DEFAULT_HOST, port=DEFAULT_PORT):
+    return ThreadingHTTPServer((host, port), Handler)
+
+
+def main(argv=None):
+    args = parse_args(argv)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"DrillX is ready at http://localhost:{args.port}", flush=True)
+    TEST_RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        server = create_server(args.host, args.port)
+    except OSError as error:
+        print(f"DrillX could not listen on {args.host}:{args.port}: {error.strerror or error}. "
+              "Choose another port with --port.", file=sys.stderr, flush=True)
+        return 1
+    port = server.server_address[1]
+    if args.host in ("127.0.0.1", "localhost", "::1"):
+        print(f"DrillX is ready at http://localhost:{port}", flush=True)
+    else:
+        print(f"DrillX is listening on {args.host}:{port} (open http://localhost:{port} on this machine)", flush=True)
+        print("Warning: all interfaces are reachable and the app has no login. Use this only inside a container "
+              "or a trusted network.", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nDrillX stopped.")
+        print("\nDrillX stopped.", flush=True)
     finally:
         server.server_close()
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
