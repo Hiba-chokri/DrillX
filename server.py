@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, urlparse
 
 from drillx import exports
 from drillx.config import PROCESS_DEFAULTS
-from drillx.corrections import apply, finite, preview, run  # noqa: F401  (finite kept for existing importers)
+from drillx.corrections import apply, finite, preview, rehearse, run  # noqa: F401  (finite kept for existing importers)
 from drillx.errors import DataError
 from drillx.exports import audit, changes_csv, issues_csv, spectrum_csv, table_csv, xyz_bytes
 from drillx.fault_injection import ERROR_TYPES, run_trial  # noqa: F401
@@ -30,6 +30,14 @@ STATIC_DIR = ROOT / "static"
 # Public URL -> file below static/. The short legacy URLs remain available.
 STATIC_FILES = {"/": "index.html", "/index.html": "index.html",
                 "/js/app.js": "js/app.js", "/css/styles.css": "css/styles.css",
+                "/js/preview.js": "js/preview.js", "/js/waterfall.js": "js/waterfall.js",
+                "/css/workspace.css": "css/workspace.css",
+                "/js/log-view.js": "js/log-view.js", "/js/notice.js": "js/notice.js",
+                "/css/review.css": "css/review.css",
+                "/js/correct.js": "js/correct.js", "/css/correct.css": "css/correct.css",
+                "/js/trial.js": "js/trial.js", "/css/trial.css": "css/trial.css",
+                "/images/ridge.webp": "images/ridge.webp",
+                "/fonts/geist-latin.woff2": "fonts/geist-latin.woff2",
                 "/images/favicon.svg": "images/favicon.svg",
                 "/app.js": "js/app.js", "/styles.css": "css/styles.css", "/favicon.svg": "images/favicon.svg"}
 MAX_UPLOAD = 50 * 1024 * 1024
@@ -222,6 +230,23 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/api/health":
             return self.send({"status": "ok"})
+        if parsed.path == "/api/sample/preview":
+            # A read-only overview. Do not create a saved run on each page visit.
+            source = ROOT / "source" / "S5_measurements.csv"
+            if not source.is_file():
+                raise DataError("Sample preview unavailable.")
+            rows = parse_csv(source.read_bytes(), source.name)["raw"]
+            return self.send([{key: row[key] for key in ("sample", "depth_m", *CURVES)}
+                              for row in sorted(rows, key=lambda row: row["depth_m"])])
+        if parsed.path == "/api/sample/spectra":
+            # Read-only; raw and spectra are parallel in acquisition order. A missing packet stays null.
+            source = ROOT / "source" / "S5_UP.tfd"
+            if not source.is_file():
+                raise DataError("Sample spectra unavailable.")
+            data = parse_tfd(source.read_bytes(), source.name)
+            rows = sorted(({"sample": row["sample"], "depth_m": row["depth_m"], "spectrum": spectrum}
+                           for row, spectrum in zip(data["raw"], data["spectra"])), key=lambda row: row["depth_m"])
+            return self.send(json.dumps(rows, separators=(",", ":"), allow_nan=False).encode("utf-8"))
         if parsed.path == "/api/test-mode/types":
             return self.send({"types": {k: v[0] for k, v in ERROR_TYPES.items()}})
         match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/replay", parsed.path)
@@ -310,6 +335,8 @@ class Handler(BaseHTTPRequestHandler):
             request = self.json_request()
             if not isinstance(request.get("options", {}), dict):
                 raise DataError("Invalid processing settings.")
+            if "approvals" in request:  # the exact values this draft would save
+                return self.send(rehearse(dataset, request.get("options"), request.get("edits"), request["approvals"]))
             return self.send({"suggestions": preview(dataset, request.get("options"), request.get("edits"))})
         else:
             request = self.json_request()

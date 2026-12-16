@@ -52,7 +52,7 @@ The reader also understands earlier headers such as `GR_API_estimated` and `time
 
 1. In **Log tracks**, pick a depth. Read each curve on its own scale. In the earlier normalized S5 illustration we divided K, U and Th by 5, 170 and 60 to compare shapes. Those were display scales only. Keep the original units when checking data.
 2. In **Spectrum**, the heat map shows many depths together. A brighter region means more intensity on the displayed scale. Select a depth to see that one spectrum. A missing packet leaves a gap.
-3. In **Data table**, turn on **Only flagged measurements** to narrow the list. Use **Review issues** to read the reason and recommended action.
+3. In **Data table**, turn on **Only flagged measurements** to narrow the list. Use **Review issues** to read the reason and recommended action. **Open in Correct** takes you to the decision for that reading.
 4. Under **Recorded replay**, use **Play**, pause, change speed or restart. At 20×, 20 recorded seconds pass in roughly one second. Unreadable times are skipped, reversed times display without waiting, and delays over five times the median positive interval are reported.
 
 ## Attach spectra safely

@@ -2,62 +2,384 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142b2c"><meta name="description" content="Upload, review, correct and export spectral gamma logs in DrillX.">
+  <meta name="theme-color" content="#101113"><meta name="description" content="Upload, review, correct and export spectral gamma logs in DrillX.">
   <title>DrillX — Spectral gamma workspace</title>
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/styles.css">
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/images/ridge.webp" as="image">
+  <link rel="stylesheet" href="/css/workspace.css"><link rel="stylesheet" href="/css/review.css"><link rel="stylesheet" href="/css/correct.css"><link rel="stylesheet" href="/css/trial.css">
   <script type="module" src="/js/app.js"></script>
 </head>
-<body>
-  <aside class="sidebar">
-    <a class="brand" href="/" aria-label="DrillX home"><span class="brand-symbol">╱</span>Drill<span>X</span><small>WORKSPACE</small></a>
-    <div class="space-label">YOUR PLATFORM</div>
-    <button class="nav-item active" id="workspace-nav"><span data-icon="layers"></span>Acquisition workflow<span class="nav-dot"></span></button>
-    <div class="track-card"><span class="track-label">TRACK 01</span><strong>Spectral gamma</strong><span>From acquisition to insight</span></div>
-    <div class="sidebar-bottom"><div class="local-indicator"><i></i> Local workspace</div><p>Your files stay on this machine.</p><button class="nav-item" id="test-mode-button"><span data-icon="shield"></span>Testing mode</button><button class="nav-item" id="guide-button"><span data-icon="help"></span>Workflow guide</button><div class="version">DrillX <span>Prototype · v0.1</span></div></div>
-  </aside>
+<body data-screen="upload">
+  <header class="mast">
+    <button class="wordmark" id="home" aria-label="DrillX home"><img src="/images/favicon.svg" alt="" width="37" height="37">DrillX</button>
+    <nav class="primary-nav" aria-label="Main">
+      <button id="workspace-nav"><span data-icon="grid"></span>Workspace</button>
+      <button id="test-mode-button"><span data-icon="flask"></span>Testing mode</button>
+    </nav>
+    <div class="mast-end">
+      <span class="local"><i></i>Local session</span>
+      <button id="guide-button" aria-label="Workflow guide"><span data-icon="book"></span><span class="guide-text">Workflow guide</span></button>
+    </div>
+  </header>
   <div class="shell">
-    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Spectral gamma</strong></div><div class="top-right"><span class="prototype">FIRST TRACK</span><span class="avatar" aria-label="Local workspace">DX</span></div></header>
     <main>
-      <div class="page-heading"><div><div class="eyebrow">ACQUISITION WORKFLOW</div><h1>A clearer view of your subsurface.</h1><p>Turn your spectral gamma files into reviewed, ready-to-use data.</p></div><button class="button secondary" id="new-file"><span data-icon="upload"></span>Upload file</button></div>
+      <div class="page-heading">
+        <div><div class="eyebrow">SPECTRAL GAMMA LOGGING</div><h1 id="stage-title">Review acquisition</h1></div>
+        <button class="button secondary" id="new-file" aria-label="New acquisition"><span data-icon="plus"></span>New acquisition</button>
+      </div>
       <nav class="steps" aria-label="Workflow steps">
         <button data-step="upload" class="step active"><span class="step-number">01</span><span><strong>Upload</strong><small>Add your acquisition file</small></span><span class="step-arrow">→</span></button>
         <button data-step="review" class="step" disabled><span class="step-number">02</span><span><strong>Review</strong><small>Explore extracted information</small></span><span class="step-arrow">→</span></button>
         <button data-step="correct" class="step" disabled><span class="step-number">03</span><span><strong>Correct</strong><small>Refine your measurements</small></span><span class="step-arrow">→</span></button>
         <button data-step="export" class="step" disabled><span class="step-number">04</span><span><strong>Generate</strong><small>Get your final results</small></span></button>
       </nav>
-      <section id="upload-view" class="view">
-        <div class="section-intro"><div><h2>Start with your data</h2><p>One acquisition. A simple path from file to final result.</p></div><span class="subtle-label">01 / 04</span></div>
-        <div class="upload-layout">
-          <div class="card upload-card"><div class="card-top"><span class="mini-label">ACQUISITION FILE</span><span class="badge neutral">TFD / CSV</span></div><div id="dropzone" class="dropzone"><span class="upload-icon" data-icon="upload"></span><h3>Drop your file here</h3><p>or browse to choose an acquisition file</p><button class="button primary" id="browse-button"><span data-icon="plus"></span>Choose a file</button><small>.tfd or measurement .csv · up to 50 MB per file</small><label class="upload-factor">GR factor for CSV runs <span class="unit">optional</span><input id="upload-gr-factor" type="number" min="0" step="any" placeholder="e.g. 0.599799 for the demo"></label></div><div class="upload-foot"><span data-icon="shield"></span><span>Processed locally. Original readings are always preserved.</span></div></div>
-          <div class="card sample-card"><div class="card-top"><span class="mini-label">EXPLORE THE WORKFLOW</span><span class="badge green">Sample available</span></div><div class="sample-art" aria-hidden="true"><div class="stratum s1"></div><div class="stratum s2"></div><div class="stratum s3"></div><div class="stratum s4"></div><div class="borehole"></div><span class="art-point p1"></span><span class="art-point p2"></span><span class="art-point p3"></span><span class="art-label">S5 / UP</span><span class="art-depth">22.92 m</span></div><h3>Your first log, ready to explore.</h3><p>Try the supplied S5 acquisition with its measurements and complete available spectra.</p><div class="sample-facts"><div><strong>460</strong><span>measurements</span></div><div><strong>4</strong><span>log curves</span></div><div><strong>512</strong><span>raw channels</span></div></div><button class="button secondary full" id="load-sample">Open sample dataset<span data-icon="arrow"></span></button></div>
+      <section id="upload-view" class="view" aria-labelledby="hero-title">
+        <div class="landscape ridge" aria-hidden="true"></div>
+        <div id="dropzone">
+          <div class="intro">
+            <div class="overline"><span data-icon="pulse"></span>Spectral gamma logging</div>
+            <h1 id="hero-title">See beneath<br>the surface<span>.</span></h1>
+            <p>Visualize, check and correct borehole logs while preserving the original spectra.</p>
+            <div class="hero-actions">
+              <button id="browse-button"><span data-icon="upload"></span>Upload file</button>
+              <button id="load-sample">Open sample<span data-icon="diagonal"></span></button>
+            </div>
+            <div class="formats">Drop a TFD or CSV file here <i></i> 50 MB max
+              <button id="csv-options" aria-label="CSV calibration settings" title="CSV calibration settings"><span data-icon="sliders"></span></button>
+            </div>
+            <button id="resume" hidden>Return to open log<span data-icon="arrow"></span></button>
+          </div>
+          <div class="survey" hidden>
+            <button class="scan-pin" id="reveal-spectra" type="button" aria-expanded="false" aria-controls="cut">
+              <i class="pin-mark"></i>
+              <svg viewBox="0 0 108 68" fill="none" aria-hidden="true"><path d="M0 68L54 14H108" stroke="white" stroke-opacity=".72"/></svg>
+              <span class="pin-caption"><span>S5 / UP</span><strong id="pin-depth"></strong></span>
+              <span class="pin-action">Reveal spectra</span>
+            </button>
+            <div class="depth-ruler" aria-hidden="true"></div>
+          </div>
+          <section class="cut" id="cut" aria-label="S5 raw spectra" hidden>
+            <header class="cut-head">
+              <strong>Raw spectra</strong>
+              <span class="cut-key"><span>Selected sample</span><span>Every 7th sample <small>for context</small></span></span>
+              <button id="hide-spectra" type="button">Hide spectra<kbd aria-hidden="true">Esc</kbd></button>
+            </header>
+            <div class="waterfall" id="waterfall">
+              <canvas aria-hidden="true"></canvas>
+              <canvas role="img" aria-label="Raw S5 spectra by depth. The readings for the selected sample follow."></canvas>
+              <div class="cut-message" id="cut-message" hidden><p></p><button id="retry-spectra" type="button">Try again</button></div>
+            </div>
+            <dl class="cut-readout">
+              <div><dt>Sample</dt><dd id="cut-sample"></dd></div>
+              <div><dt>Depth</dt><dd id="cut-depth"></dd></div>
+              <div class="cut-curve"><dt id="cut-name"></dt><dd id="cut-value"></dd></div>
+              <div><dt><span>Detector </span>counts</dt><dd id="cut-counts"></dd></div>
+            </dl>
+            <div class="cut-foot">
+              <p id="cut-note"></p>
+              <div><button id="find-peak" type="button">Find peak GR</button><button id="find-gap" type="button">Find missing packet</button></div>
+            </div>
+            <div class="ridge-mask upper" aria-hidden="true"><div class="ridge"></div></div>
+            <div class="ridge-mask lower" aria-hidden="true"><div class="ridge"></div></div>
+          </section>
+          <p class="sr-only" id="cut-status" role="status"></p>
+          <div class="drop-message"><span data-icon="upload"></span>Drop files to open an acquisition</div>
         </div>
-        <div class="how-it-works"><span class="mini-label">A CONNECTED WORKFLOW</span><div><span data-icon="file"></span><p><strong>Extract the essentials</strong><small>Depth, K, U, Th, gamma and spectra.</small></p></div><div><span data-icon="sliders"></span><p><strong>Keep control of your data</strong><small>Review curves and apply your corrections.</small></p></div><div><span data-icon="download"></span><p><strong>Take the result with you</strong><small>Export corrected data, plots and history.</small></p></div></div>
+        <section id="preview" aria-label="S5 sample log preview" hidden>
+          <div class="preview-id">
+            <div class="micro"><span data-icon="pulse"></span> Recorded sample</div>
+            <strong>S5_UP.tfd</strong><small id="preview-detail"></small>
+          </div>
+          <div class="preview-graph">
+            <div class="trace">
+              <svg viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".45"/><stop offset="1" stop-color="currentColor" stop-opacity=".02"/></linearGradient></defs>
+                <path id="trace-area" fill="url(#shade)"/>
+                <path id="trace-line" vector-effect="non-scaling-stroke" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.5"/>
+              </svg>
+              <div class="trace-cursor"><i></i></div>
+              <input type="range" id="trace-range" aria-label="S5 sample depth" min="0" step="1">
+            </div>
+            <div class="trace-axis" aria-hidden="true"></div>
+          </div>
+          <div class="preview-values">
+            <div class="channel-switch" role="group" aria-label="Preview curve">
+              <button data-curve="GR_API" title="Gamma ray (candidate)">GR</button>
+              <button data-curve="K_pct" title="Potassium">K</button>
+              <button data-curve="U_ppm" title="Uranium">U</button>
+              <button data-curve="Th_ppm" title="Thorium">Th</button>
+            </div>
+            <div class="readout"><span id="trace-name"></span><span>Depth</span><strong id="trace-value"></strong><strong id="trace-depth"></strong></div>
+          </div>
+        </section>
+        <p class="preview-offline" id="preview-offline" hidden>The S5 sample preview is unavailable. You can still upload your own file. <button id="retry-preview" type="button">Try again</button></p>
+        <p class="data-note">The mountain is an illustration. S5 readings are recorded field data. GR uses the candidate calibration in the S5 file.</p>
       </section>
       <section id="workspace-view" class="view" hidden>
-        <div class="dataset-bar"><div class="dataset-file"><span class="file-icon" data-icon="file"></span><div><strong id="dataset-name"></strong><span id="dataset-subtitle"></span></div></div><div class="dataset-actions"><span class="badge neutral origin-badge" id="data-origin">Origin not declared</span><span class="badge green" id="save-status">Original data preserved</span><button class="text-button" id="attach-button"><span data-icon="plus"></span>Attach spectra</button></div></div>
-        <div class="stats" id="stats"></div>
+        <div class="log-header">
+          <div class="dataset-bar">
+            <div class="dataset-file"><span class="file-icon" data-icon="file"></span><div><strong id="dataset-name"></strong><span id="dataset-subtitle"></span></div></div>
+            <div class="dataset-actions">
+              <span class="badge neutral origin-badge" id="data-origin">Origin not declared</span><span class="badge green" id="save-status">Original data preserved</span>
+              <button class="text-button" id="apply-pending" type="submit" form="processing-form" hidden><span data-icon="check"></span>Apply corrections</button>
+              <button class="text-button" id="attach-button"><span data-icon="plus"></span>Attach spectra</button>
+            </div>
+          </div>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div class="decide" id="decide">
+          <section class="card queue" id="queue" aria-label="Readings to look at">
+            <div class="queue-kinds" role="group" aria-label="List">
+              <button type="button" data-queue="warnings" aria-pressed="true">Warnings <b id="warning-count">0</b></button>
+              <button type="button" data-queue="spikes" aria-pressed="false">Spikes <b id="spike-count">0</b></button>
+              <button type="button" class="text-button" id="queue-toggle" aria-expanded="false" aria-controls="queue-list">Full list</button>
+            </div>
+            <p class="queue-note" id="queue-note"></p>
+            <ol class="queue-list" id="queue-list"></ol>
+          </section>
+          <article class="card decision" id="decision" aria-labelledby="decision-title">
+            <header class="decision-head">
+              <div><h2 id="decision-title" tabindex="-1"></h2><p id="decision-where"></p></div>
+              <div class="decision-fields" id="decision-fields" role="group" aria-label="Curve at this depth"></div>
+              <div class="decision-steps"><span id="queue-place"></span>
+                <button type="button" id="queue-previous" aria-label="Previous in the list"><span data-icon="up"></span></button>
+                <button type="button" id="queue-next" aria-label="Next in the list"><span data-icon="down"></span></button></div>
+            </header>
+            <div class="decision-body">
+              <div class="evidence">
+                <div class="original" id="decision-original"></div>
+                <div id="decision-evidence"></div>
+                <div id="decision-nearby"></div>
+              </div>
+              <div class="choice">
+                <form id="decision-form" novalidate>
+                  <p class="proposed" id="proposed"></p>
+                  <fieldset><legend>Your decision</legend>
+                    <label class="option"><input type="radio" name="decision" value="keep" checked><span><strong>Keep original</strong><b id="keep-value"></b><small id="keep-note"></small></span></label>
+                    <label class="option"><input type="radio" name="decision" value="median" id="choose-median"><span><strong>Use the local median</strong><b id="median-value"></b><small id="median-note"></small></span></label>
+                    <label class="option"><input type="radio" name="decision" value="manual"><span><strong>Enter a value</strong><small>With a reason, kept in the history.</small></span></label>
+                  </fieldset>
+                  <div class="manual" id="manual-fields" hidden>
+                    <label for="manual-value">Value <span class="unit" id="manual-unit"></span></label>
+                    <input id="manual-value" type="number" step="any" min="-1000000000" max="1000000000" inputmode="decimal" aria-describedby="decision-error">
+                    <button type="button" class="text-button" id="use-counts" hidden></button>
+                    <label for="manual-reason">Reason</label>
+                    <textarea id="manual-reason" rows="2" maxlength="500" placeholder="Why is this value better than the original?" aria-describedby="decision-error"></textarea>
+                  </div>
+                  <div class="saved" id="saved" aria-live="polite"><span>Would be saved</span><strong id="saved-value"></strong><small id="saved-note"></small></div>
+                  <p class="form-error" id="decision-error" role="alert"></p>
+                  <button class="button primary full" type="submit" id="decide-button">Keep the original</button>
+                </form>
+                <div class="review-only" id="review-only" hidden></div>
+              </div>
+            </div>
+          </article>
+        </div>
         <div class="workspace-grid">
-          <section class="card visualization-card"><div class="viewer-heading"><div><h2>Log overview</h2><p>Click a depth to inspect a measurement.</p></div><div class="viewer-legend"><span><i class="legend-line"></i>Processed</span><span><i class="legend-line raw"></i>Original</span></div></div><div class="viewer-toolbar"><div class="tabs" role="tablist" aria-label="Data views"><button data-tab="tracks" role="tab" aria-selected="true" class="selected">Log tracks</button><button data-tab="spectrum" role="tab" aria-selected="false">Spectrum</button><button data-tab="table" role="tab" aria-selected="false">Data table</button><button data-tab="review" role="tab" aria-selected="false">Review issues</button></div><label class="check-label"><input id="show-errors" type="checkbox">Uncertainty</label></div><div id="tracks-panel" class="chart-panel" role="tabpanel"><div id="track-chart"></div><p class="chart-note">Depth increases downward · dashed curves show the original acquisition</p></div><div id="spectrum-panel" class="chart-panel" role="tabpanel" hidden><div class="spectrum-toolbar"><label>Spectrum <select id="spectrum-kind"><option value="spectra">Raw · channel counts</option><option value="stabilized">Stabilized · cps / bin</option></select></label><span id="spectrum-caption"></span></div><div class="heatmap-wrap"><span class="axis-caption">Depth ↓</span><canvas id="heatmap" width="900" height="360" aria-label="Spectrum intensity by depth and channel" role="img"></canvas></div><div class="heatmap-scale"><span id="energy-label">Channel index →</span><span>Low <i></i> High · log intensity</span></div><h3 class="spectrum-title" id="single-spectrum-title"></h3><div id="single-spectrum"></div><p class="chart-note">Spectra retain their original values throughout processing.</p></div><div id="table-panel" role="tabpanel" hidden><div class="table-toolbar"><label class="check-label"><input id="flagged-only" type="checkbox">Only flagged measurements</label><span id="table-count"></span></div><div class="table-scroll"><table><thead><tr><th>Sample</th><th>Depth <small>m</small></th><th>GR <small>API*</small></th><th>K <small>%</small></th><th>U <small>ppm</small></th><th>Th <small>ppm</small></th><th>Review</th><th>Status</th></tr></thead><tbody id="table-body"></tbody></table></div><div class="pagination"><button class="text-button" id="previous-page">← Previous</button><span id="page-label"></span><button class="text-button" id="next-page">Next →</button></div></div><div id="review-panel" class="chart-panel" role="tabpanel" hidden><div class="review-checks" id="review-checks"></div><h3 class="review-title">Validation issues <small>original rows, acquisition order</small></h3><div class="table-scroll"><table class="review-table"><thead><tr><th>Code</th><th>Sample</th><th>Depth <small>m</small></th><th>Field</th><th>Original</th><th>Explanation</th><th>Action</th></tr></thead><tbody id="issues-body"></tbody></table></div><h3 class="review-title">Spike suggestions <small>nothing changes until you approve</small></h3><div class="table-toolbar"><button class="button secondary" type="button" id="preview-button">Preview suggestions</button><span id="suggestion-count"></span></div><div class="table-scroll"><table class="review-table"><thead><tr><th>Approve</th><th>Sample</th><th>Depth <small>m</small></th><th>Field</th><th>Original</th><th>Suggested</th><th>Local MAD</th><th>Reason</th></tr></thead><tbody id="suggestions-body"></tbody></table></div><h3 class="review-title">Changes in the current result</h3><div class="table-scroll"><table class="review-table"><thead><tr><th>Sample</th><th>Depth <small>m</small></th><th>Field</th><th>Original</th><th>Current</th><th>Origin</th></tr></thead><tbody id="changes-body"></tbody></table></div></div><div class="replay-bar" id="replay-bar"><span class="replay-label">Recorded replay</span><button class="text-button" type="button" id="replay-play">Play</button><button class="text-button" type="button" id="replay-restart">Restart</button><label>Speed <select id="replay-speed"><option value="1">1×</option><option value="2">2×</option><option value="5" selected>5×</option><option value="20">20×</option></select></label><span id="replay-status">Replays the recorded file. Not a live connection.</span></div><div class="viewer-foot"><span class="status-dot"></span><span id="viewer-foot-text">Extracted from your acquisition</span><span class="small-label">* GR interpretation requires logger validation</span></div></section>
-          <aside class="right-panel"><section class="card selection-card"><div class="panel-heading"><h2>Selected measurement</h2><span class="badge neutral" id="selected-id"></span></div><div class="depth-selection"><span>DEPTH</span><strong id="selected-depth"></strong><small>m</small></div><input type="range" id="depth-slider" aria-label="Select depth" min="0" max="459" value="0"><div class="selected-curves" id="selected-curves"></div><div class="qc-status" id="selected-qc"></div><div class="sample-detail" id="sample-detail"></div><button class="button secondary full" id="edit-sample"><span data-icon="edit"></span>Correct this measurement</button></section>
-          <section class="card corrections-card"><div class="panel-heading"><h2>Processing</h2><span class="badge neutral" id="revision-label">Revision 1</span></div><p class="panel-description">Apply corrections to a copy of your data.</p><form id="processing-form"><div class="field-row"><label>Hole ID<input id="hole-id" maxlength="100" required></label><label>Run<input id="run-id" maxlength="100" required></label></div><label>Depth shift <span class="unit">m</span><input id="depth-shift" type="number" value="0" step="0.01" min="-10000" max="10000" required></label><label>Smoothing window <span class="unit">m</span><select id="smoothing"><option value="0">None · keep original detail</option><option value="0.15">0.15 m · light</option><option value="0.25">0.25 m · standard</option><option value="0.5">0.50 m · moderate</option><option value="1">1.00 m · strong</option></select></label><label class="switch-label"><span><strong>Suggest spike replacements</strong><small>Hampel preview · approve each change</small></span><input id="despike" type="checkbox" class="switch"></label><details class="qc-settings"><summary>Quality thresholds</summary><p>Editable review thresholds; these are not verified instrument limits.</p><div class="field-row"><label>Chi² limit<input id="chi2-limit" type="number" min="0.01" max="10000" step="any" value="5" required></label><label>Speed (m/min)*<input id="speed-limit" type="number" min="0.01" max="10000" step="any" value="5" required></label></div><div class="field-row"><label>Flat-run readings<input id="flat-run-min" type="number" min="3" max="10000" step="1" value="7" required></label><label>GR factor <span class="unit">API per cps</span><input id="gr-factor" type="number" min="0" step="any" placeholder="Unknown"></label></div><p id="gr-factor-note" class="gr-note"></p></details><div id="edit-summary" class="edit-summary" hidden></div><button class="button primary full" type="submit" id="apply-button"><span data-icon="check"></span>Apply corrections</button><button class="text-button reset-button" type="button" id="reset-button">Reset to original readings</button></form></section></aside>
+          <section class="card visualization-card" aria-label="Log">
+            <div class="viewer-heading"><div><h2>Log overview</h2><p>Click a depth to inspect a measurement.</p></div></div>
+            <div class="viewer-toolbar">
+              <div class="tabs" role="tablist" aria-label="Data views">
+                <button data-tab="tracks" role="tab" aria-controls="tracks-panel" aria-selected="true" class="selected">Log tracks</button>
+                <button data-tab="spectrum" role="tab" aria-controls="spectrum-panel" aria-selected="false">Spectrum</button>
+                <button data-tab="table" role="tab" aria-controls="table-panel" aria-selected="false">Data table</button>
+                <button data-tab="review" role="tab" aria-controls="review-panel" aria-selected="false">Review issues</button>
+              </div>
+              <div class="view-tools" data-for="tracks"><label class="check-label"><input id="show-errors" type="checkbox">Original uncertainty</label></div>
+              <div class="view-tools" data-for="spectrum" hidden><span id="spectrum-caption"></span><label>Spectrum <select id="spectrum-kind"><option value="spectra">Raw · channel counts</option><option value="stabilized">Stabilized · cps / bin</option></select></label></div>
+              <div class="view-tools" data-for="table" hidden><span id="table-count"></span><label class="check-label"><input id="flagged-only" type="checkbox">Only flagged measurements</label></div>
+            </div>
+            <div id="tracks-panel" class="chart-panel" role="tabpanel" aria-label="Log tracks">
+              <div class="depth-frame" id="track-chart">
+                <span class="rule-name">Depth<small>m ↓</small></span>
+                <div class="track-heads"></div>
+                <div class="rule" aria-hidden="true"><svg></svg><span class="depth-tag"></span></div>
+                <div class="field" tabindex="0" role="slider" aria-orientation="vertical" aria-label="Depth on the log tracks" aria-valuemin="0">
+                  <svg class="curves" aria-hidden="true"></svg>
+                  <div class="gaps" aria-hidden="true"></div>
+                  <div class="depth-line" aria-hidden="true"></div>
+                </div>
+              </div>
+              <p class="frame-key"><span class="key processed">Processed</span><span class="key original">Original</span><span class="key uncertainty" id="uncertainty-key" hidden>Original uncertainty, ± as recorded</span><span class="key missing">No reading</span><span class="key flag">Flagged depth</span></p>
+            </div>
+            <div id="spectrum-panel" class="chart-panel" role="tabpanel" aria-label="Spectrum" hidden>
+              <div class="spectra-view" id="spectra-view">
+                <div class="depth-frame">
+                  <span class="rule-name">Depth<small>m ↓</small></span>
+                  <div class="channel-head"><strong id="energy-label"></strong><div class="channel-axis" aria-hidden="true"></div></div>
+                  <div class="rule" aria-hidden="true"><svg></svg><span class="depth-tag"></span></div>
+                  <div class="field" tabindex="0" role="slider" aria-orientation="vertical" aria-label="Depth on the spectrum heat map" aria-valuemin="0">
+                    <canvas id="heatmap" role="img" aria-label="Spectrum intensity by depth and channel"></canvas>
+                    <div class="gaps" aria-hidden="true"></div>
+                    <div class="depth-line" aria-hidden="true"><span class="reading from-right"></span></div>
+                    <p class="spectra-empty" hidden>This log has no spectra of this type. Use Attach spectra to add a matching CSV.</p>
+                  </div>
+                </div>
+                <div class="profile"><div class="profile-scale" aria-hidden="true"></div><div id="single-spectrum"></div></div>
+              </div>
+              <p class="frame-key"><span class="heat-key">Low <i></i> High, log intensity</span><span class="key missing">No spectrum</span></p>
+            </div>
+            <div id="table-panel" role="tabpanel" aria-label="Data table" hidden>
+              <p class="selection-note" id="table-note" hidden></p>
+              <div class="table-scroll" id="table-scroll"><table><thead><tr><th>Sample</th><th>Depth <small>m</small></th><th>GR <small>API, candidate</small></th><th>K <small>%</small></th><th>U <small>ppm</small></th><th>Th <small>ppm</small></th><th>Review</th><th>Status</th></tr></thead><tbody id="table-body"></tbody></table></div>
+              <div class="pagination"><button class="text-button" id="previous-page">← Previous</button><span id="page-label"></span><button class="text-button" id="next-page">Next →</button></div>
+            </div>
+            <div id="review-panel" class="chart-panel" role="tabpanel" aria-label="Review issues" hidden>
+              <p class="selection-note" id="issue-note" hidden></p>
+              <div class="review-checks" id="review-checks"></div><h3 class="review-title">Validation issues <small>original rows, acquisition order</small></h3><div class="table-scroll"><table class="review-table"><thead><tr><th>Code</th><th>Sample</th><th>Depth <small>m</small></th><th>Field</th><th>Original</th><th>Explanation</th><th>Action</th></tr></thead><tbody id="issues-body"></tbody></table></div><h3 class="review-title">Spike suggestions <small>nothing changes until you choose it</small></h3><div class="table-toolbar"><button class="button secondary" type="button" id="open-spikes">Look at spikes in Correct</button></div><h3 class="review-title">Changes in the current result</h3><div class="table-scroll"><table class="review-table"><thead><tr><th>Sample</th><th>Depth <small>m</small></th><th>Field</th><th>Original</th><th>Current</th><th>Origin</th></tr></thead><tbody id="changes-body"></tbody></table></div>
+            </div>
+            <div class="replay-bar" id="replay-bar">
+              <span class="replay-label">Recorded replay</span>
+              <button class="text-button" type="button" id="replay-play"><span data-icon="play"></span>Play</button>
+              <button class="text-button" type="button" id="replay-restart"><span data-icon="restart"></span>Restart</button>
+              <label>Speed <select id="replay-speed"><option value="1">1×</option><option value="2">2×</option><option value="5" selected>5×</option><option value="20">20×</option></select></label>
+              <span id="replay-status">Replays the recorded file. Not a live connection.</span>
+            </div>
+            <div class="viewer-foot"><span class="status-dot"></span><span id="viewer-foot-text">Extracted from your acquisition</span><span class="small-label">GR interpretation requires logger validation</span></div>
+          </section>
+          <svg class="lead" id="lead" aria-hidden="true"><path/><circle r="3"/></svg>
+          <section class="card ledger ledger-pending" aria-labelledby="ledger-title">
+            <div class="panel-heading"><h2 id="ledger-title" tabindex="-1">Pending</h2><span class="badge neutral" id="pending-count">None</span></div>
+            <p class="ledger-warning" id="pending-notes"></p>
+            <div class="ledger-list" id="pending-list"></div>
+            <div class="ledger-actions"><button class="button primary" type="submit" form="processing-form" id="apply-draft" disabled>Apply corrections</button><button class="text-button" type="button" id="discard-draft" disabled>Discard pending</button></div>
+          </section>
+          <section class="card ledger ledger-applied" aria-labelledby="applied-title">
+            <div class="panel-heading"><h2 id="applied-title">Applied</h2><span class="badge neutral" id="applied-revision"></span></div>
+            <div class="ledger-list" id="applied-list"></div>
+            <p class="ledger-sum" id="applied-warnings"></p>
+            <details class="history"><summary>History <span id="history-count"></span></summary><ol id="history-list"></ol></details>
+            <div class="ledger-actions"><button class="button secondary" type="button" id="reset-applied" disabled>Reset to original readings</button><small>A reset adds a revision. The history stays.</small></div>
+          </section>
+          <aside class="right-panel">
+            <section class="card selection-card" id="selection-card" aria-labelledby="selection-title">
+              <div id="selection-body">
+                <div class="panel-heading"><h2 id="selection-title">Selected measurement</h2><span class="badge neutral" id="selected-id"></span></div>
+                <div class="depth-selection">
+                  <strong id="selected-depth"></strong><small>m depth</small>
+                  <span class="depth-steps"><button type="button" id="step-up" aria-label="Next shallower sample" title="Shallower"><span data-icon="up"></span></button><button type="button" id="step-down" aria-label="Next deeper sample" title="Deeper"><span data-icon="down"></span></button></span>
+                </div>
+                <input type="range" id="depth-slider" aria-label="Select depth" min="0" max="459" value="0">
+                <dl class="selected-curves" id="selected-curves"></dl>
+                <p class="uncertainty-note">± original uncertainty, not recalculated</p>
+                <div class="packet" id="packet"></div>
+                <div class="flag-row"><div class="qc-status" id="selected-qc"></div><button class="text-button" type="button" id="next-flag" hidden></button></div>
+                <div class="sample-detail" id="sample-detail"></div>
+                <button class="button secondary full" id="edit-sample"><span data-icon="edit"></span>Correct this measurement</button>
+              </div>
+            </section>
+            <section class="card corrections-card"><div class="panel-heading"><h2>Processing</h2><span class="badge neutral" id="revision-label">Revision 1</span></div><p class="panel-description">Apply corrections to a copy of your data.</p><form id="processing-form"><div class="field-row"><label>Hole ID<input id="hole-id" maxlength="100" required></label><label>Run<input id="run-id" maxlength="100" required></label></div><label>Depth shift <span class="unit">m</span><input id="depth-shift" type="number" value="0" step="0.01" min="-10000" max="10000" required></label><label>Smoothing window <span class="unit">m</span><select id="smoothing"><option value="0">None · keep original detail</option><option value="0.15">0.15 m · light</option><option value="0.25">0.25 m · standard</option><option value="0.5">0.50 m · moderate</option><option value="1">1.00 m · strong</option></select></label><label class="switch-label"><span><strong>Suggest spike replacements</strong><small>Choose each one in Correct</small></span><input id="despike" type="checkbox" class="switch"></label><details class="qc-settings"><summary>Quality thresholds</summary><p>Editable review thresholds; these are not verified instrument limits.</p><div class="field-row"><label>Chi² limit<input id="chi2-limit" type="number" min="0.01" max="10000" step="any" value="5" required></label><label>Speed (m/min)*<input id="speed-limit" type="number" min="0.01" max="10000" step="any" value="5" required></label></div><div class="field-row"><label>Flat-run readings<input id="flat-run-min" type="number" min="3" max="10000" step="1" value="7" required></label><label>GR factor <span class="unit">API per cps</span><input id="gr-factor" type="number" min="0" step="any" placeholder="Unknown"></label></div><p id="gr-factor-note" class="gr-note"></p></details><div id="edit-summary" class="edit-summary" hidden></div><button class="button primary full" type="submit" id="apply-button"><span data-icon="check"></span>Apply corrections</button><button class="text-button reset-button" type="button" id="reset-button">Reset to original readings</button></form></section>
+          </aside>
         </div>
         <details class="provenance card"><summary><span data-icon="info"></span>Source information & interpretation notes</summary><ul id="source-notes"></ul><p>Uncertainty bands describe the original acquisition; processed uncertainty is not recalculated. Manual edits are applied before despiking and smoothing. Spectra are never altered.</p></details>
         <div class="workflow-footer"><span id="pending-message">Review your measurements, then generate your result.</span><button class="button primary" id="generate-button">Generate result<span data-icon="arrow"></span></button></div>
       </section>
-      <section id="export-view" class="view" hidden><div class="result-heading"><span class="result-check" data-icon="check"></span><div><div class="eyebrow">YOUR RESULT IS READY</div><h2>Reviewed. Refined. Ready for the next step.</h2><p id="result-subtitle"></p></div><button class="button secondary" id="back-to-review">Back to review</button></div><div class="result-grid"><section class="card result-main"><div class="panel-heading"><h2>Download your result</h2><span class="badge green">Original spectra preserved</span></div><p>Take the corrected measurements, source files, spectra and a complete processing history with you.</p><button class="button primary" id="download-bundle"><span data-icon="download"></span>Download result bundle <span class="button-suffix">.zip</span></button><div class="export-options"><button data-export="csv"><span data-icon="table"></span><strong>Corrected measurements</strong><small>CSV · all samples and QC flags</small><span data-icon="download"></span></button><button data-export="png"><span data-icon="chart"></span><strong>Log & spectrum image</strong><small>PNG · four tracks and heat map</small><span data-icon="download"></span></button><button data-export="pdf"><span data-icon="file"></span><strong>Printable report</strong><small>Print or save as PDF in your browser</small><span data-icon="arrow"></span></button><button data-export="spectra"><span data-icon="layers"></span><strong>Original raw spectra</strong><small>CSV · unmodified channel counts</small><span data-icon="download"></span></button><button data-export="json"><span data-icon="sliders"></span><strong>Processing history</strong><small>JSON · parameters and manual edits</small><span data-icon="download"></span></button></div></section><aside><section class="card xyz-card"><div class="panel-heading"><h2>Spatial export</h2><span class="badge neutral">.XYZ</span></div><p>Enter the collar coordinates for this vertical hole. Use a consistent coordinate system and metres.</p><form id="xyz-form"><div class="field-row"><label>Collar X<input id="collar-x" type="number" step="any" placeholder="Easting" required></label><label>Collar Y<input id="collar-y" type="number" step="any" placeholder="Northing" required></label></div><label>Collar elevation <span class="unit">m</span><input id="collar-z" type="number" step="any" placeholder="Elevation above datum" required></label><div class="formula">Z = collar elevation − corrected depth</div><button class="button secondary full" type="submit"><span data-icon="download"></span>Generate XYZ</button><small class="xyz-note">Columns: X Y Z GR K U Th. Missing values: −999.25. Confirm the layout with your receiving application.</small></form></section><section class="card summary-card"><h2>Processing summary</h2><dl id="result-summary"></dl></section></aside></div><div id="print-report"></div></section>
-      <footer class="page-footer"><span>DrillX <i>/</i> Understand what lies below.</span><span>Spectral gamma · First track</span></footer>
+      <section id="export-view" class="view" hidden>
+        <article class="report" aria-labelledby="report-run">
+          <header class="report-head">
+            <div><h2 id="report-run"></h2><p id="result-subtitle"></p></div>
+            <strong class="report-revision" id="report-revision"></strong>
+            <button class="button secondary" id="back-to-review">Back to review</button>
+          </header>
+          <dl class="report-facts" id="report-facts"></dl>
+          <section class="report-zip" aria-labelledby="zip-title">
+            <div class="zip-action">
+              <h3 id="zip-title">Complete result</h3>
+              <p class="share-note" id="share-note"></p>
+              <button class="button primary" id="download-bundle"><span data-icon="download"></span>Download result bundle <span class="button-suffix">.zip</span></button>
+            </div>
+            <div><h3>Files in the ZIP</h3><ul class="zip-files" id="zip-files"></ul></div>
+          </section>
+          <div class="report-columns">
+            <section aria-labelledby="single-title">
+              <h3 id="single-title">Single files</h3>
+              <h4>For analysis</h4>
+              <div class="export-options">
+              <button data-export="csv"><span data-icon="table"></span><strong>Corrected measurements</strong><small>CSV, all samples and QC flags</small><span data-icon="download"></span></button>
+              <button data-export="spectra"><span data-icon="layers"></span><strong>Original raw spectra</strong><small>CSV, unmodified channel counts</small><span data-icon="download"></span></button>
+              </div>
+              <h4>For a report</h4>
+              <div class="export-options">
+              <button data-export="png"><span data-icon="chart"></span><strong>Log and spectrum image</strong><small>PNG, four tracks and heat map</small><span data-icon="download"></span></button>
+              <button data-export="pdf"><span data-icon="file"></span><strong>Printable report</strong><small>Print or save as PDF in your browser</small><span data-icon="arrow"></span></button>
+              </div>
+              <h4>For an audit</h4>
+              <div class="export-options">
+              <button data-export="json"><span data-icon="sliders"></span><strong>Processing history</strong><small>JSON, parameters and manual edits</small><span data-icon="download"></span></button>
+              </div>
+            </section>
+            <section aria-labelledby="xyz-title">
+              <h3 id="xyz-title">XYZ for 3D software</h3>
+              <p class="xyz-assumption"><strong>Assumes a vertical hole.</strong> Every sample gets the same X and Y. An inclined or curved hole needs a deviation survey, which DrillX does not apply.</p>
+              <form id="xyz-form" novalidate>
+                <div class="xyz-fields">
+                  <label>Collar X <span class="unit">m</span><input id="collar-x" type="number" step="any" placeholder="Easting" required aria-describedby="xyz-error"></label>
+                  <label>Collar Y <span class="unit">m</span><input id="collar-y" type="number" step="any" placeholder="Northing" required aria-describedby="xyz-error"></label>
+                  <label>Collar elevation <span class="unit">m</span><input id="collar-z" type="number" step="any" placeholder="Above datum" required aria-describedby="xyz-error"></label>
+                </div>
+                <p class="xyz-error" id="xyz-error" role="alert"></p>
+                <p class="formula">Z = collar elevation − corrected depth. Depth is in metres, positive down from the collar.</p>
+                <p class="xyz-example" id="xyz-example" aria-live="polite"></p>
+                <button class="button secondary" type="submit"><span data-icon="download"></span>Download XYZ</button>
+                <p class="xyz-note">Columns: X Y Z GR K U Th. Missing values are −999.25. Use one coordinate system in metres and confirm the layout with the receiving software.</p>
+              </form>
+            </section>
+          </div>
+          <div class="report-columns">
+            <section aria-labelledby="read-title">
+              <h3 id="read-title">How to read these files</h3>
+              <dl class="report-notes">
+                <dt>Uncertainty</dt><dd>The ± columns are the original recorded uncertainty. They are not recalculated after edits, smoothing or a depth shift.</dd>
+                <dt>Missing values</dt><dd>Empty cells in CSV and −999.25 in XYZ. A gap is not a zero. It stays empty unless you enter a correction.</dd>
+                <dt>Spectra</dt><dd>Channel values are unchanged. Each row keeps its original depth beside the corrected depth.</dd>
+              </dl>
+              <ul class="report-warnings" id="report-warnings"></ul>
+            </section>
+            <section aria-labelledby="summary-title"><h3 id="summary-title">Processing settings</h3><dl class="report-settings" id="result-summary"></dl></section>
+          </div>
+        </article>
+        <div id="print-report"></div></section>
+      <footer class="page-footer"><span>DrillX <i>/</i> Understand what lies below.</span><span>Spectral gamma logging</span></footer>
     </main>
   </div>
   <input type="file" id="file-input" accept=".tfd,.csv" multiple hidden><input type="file" id="spectrum-input" accept=".csv" multiple hidden>
-  <dialog id="edit-dialog"><form id="edit-form"><div class="dialog-heading"><div><div class="eyebrow">MANUAL CORRECTION</div><h2>Refine a measurement</h2></div><button class="icon-button close-dialog" type="button" aria-label="Close">×</button></div><p id="edit-context"></p><label>Curve<select id="edit-field"><option value="GR_API">Gamma ray · API (candidate)</option><option value="K_pct">Potassium · %</option><option value="U_ppm">Uranium · ppm</option><option value="Th_ppm">Thorium · ppm</option></select></label><div class="original-value" id="edit-original"></div><label>Corrected value<input type="number" id="edit-value" step="any" min="-1000000000" max="1000000000" required></label><label>Reason for correction<textarea id="edit-reason" rows="3" maxlength="500" placeholder="Describe why this reading needs adjustment…" required></textarea></label><p class="dialog-note">This value replaces the source reading before filters are applied. The source and spectrum stay preserved.</p><div class="dialog-actions"><button class="button secondary" type="button" id="remove-edit" hidden>Remove correction</button><button class="button primary" type="submit">Save correction</button></div></form></dialog>
-  <dialog id="test-dialog" class="test-dialog"><form id="test-form"><div class="dialog-heading"><div><div class="eyebrow">TESTING MODE · SYNTHETIC</div><h2>Inject errors into a copy</h2></div><button class="icon-button close-dialog" type="button" aria-label="Close">×</button></div>
-    <p class="dialog-note">Errors are added to copies of the CSV text before parsing. Original files and field datasets are not changed. Results are stored separately and labelled synthetic.</p>
-    <label>Source<select id="test-source"><option value="synthetic">Synthetic example (SYNTHETIC02 / UP)</option><option value="current">Current uploaded CSV dataset</option></select></label>
-    <fieldset class="test-types"><legend>Error types</legend><div id="test-types"></div></fieldset>
-    <div class="field-row"><label>Corruption rate<input id="test-rate" type="number" min="0.001" max="0.5" step="any" value="0.02" required></label><label>Random seed<input id="test-seed" type="number" step="1" value="20261216" required></label></div>
-    <div class="dialog-actions"><button class="button primary" type="submit">Run test</button></div>
-    <div id="test-report" class="test-report" aria-live="polite"></div></form></dialog>
-  <dialog id="guide-dialog"><div class="dialog-heading"><h2>Your first workflow</h2><button class="icon-button close-dialog" aria-label="Close">×</button></div><ol class="guide-list"><li><strong>Upload</strong> a TFD or measurement CSV, or open the supplied S5 sample. Attach matching spectrum CSVs if needed.</li><li><strong>Review</strong> the four depth tracks, spectra and data table. Click a depth or table row to select a measurement.</li><li><strong>Correct</strong> selected values with a reason. Adjust the depth, smoothing or spike filter and apply your changes.</li><li><strong>Generate</strong> a downloadable bundle, CSV, image or printable report. Add collar coordinates to export XYZ.</li></ol><p>Changes are saved locally in .drillx/datasets. Raw data is preserved. This first track covers file-based review; live acquisition and environmental corrections are future work.</p></dialog>
+  <button class="selected-bar" id="selected-bar" type="button" aria-haspopup="dialog" aria-controls="selection-drawer"></button>
+  <dialog class="selection-drawer" id="selection-drawer" aria-labelledby="selection-title"><button class="icon-button close-dialog" type="button" aria-label="Close details">×</button></dialog>
+  <dialog id="csv-dialog" aria-labelledby="csv-title">
+    <form method="dialog">
+      <div class="dialog-heading"><h2 id="csv-title">CSV calibration</h2><button class="icon-button close-dialog" type="button" aria-label="Close">×</button></div>
+      <p>Enter the factor from your logger to compare gamma readings with detector counts. Leave it blank if unknown. TFD files use their own calibration.</p>
+      <label class="upload-factor">GR factor for CSV runs (API per count/s)
+        <input id="upload-gr-factor" type="number" min="0.000000001" max="999999.999999" step="any" placeholder="Optional">
+      </label>
+      <div class="dialog-actions"><button class="button primary">Done</button></div>
+    </form>
+  </dialog>
+  
+  <dialog id="test-dialog" class="test-dialog" aria-labelledby="test-title"><form id="test-form">
+    <header class="trial-bar"><div><h2 id="test-title">Testing mode</h2><p>Errors are planted in copies of the CSV text. Your files and saved runs do not change.</p></div><button class="icon-button close-dialog" type="button" aria-label="Close">×</button></header>
+    <div class="trial-grid">
+      <section class="trial-plan" aria-labelledby="test-plan-title">
+        <h3 id="test-plan-title">1. Plant errors</h3>
+        <label for="test-source">Source</label>
+        <select id="test-source"><option value="synthetic">Synthetic example (SYNTHETIC02 / UP)</option><option value="current">Current uploaded CSV dataset</option></select>
+        <fieldset class="test-types"><legend>Error types</legend><button type="button" class="text-button" id="test-clear">Clear all</button><div id="test-types"></div></fieldset>
+        <div class="trial-go">
+          <div class="trial-numbers">
+            <label>Corruption rate<input id="test-rate" type="number" min="0.001" max="0.5" step="any" value="0.02" required><small id="test-rate-note"></small></label>
+            <label>Random seed<input id="test-seed" type="number" step="1" value="20261216" required><small>Same seed, same errors</small></label>
+          </div>
+          <button class="button primary full" type="submit" id="test-run">Run test</button>
+        </div>
+      </section>
+      <section class="trial-result" aria-labelledby="test-report-title">
+        <h3 id="test-report-title">2. Compare</h3>
+        <p class="sr-only" id="test-status" role="status"></p>
+        <div id="test-report" class="test-report"></div>
+      </section>
+    </div></form></dialog>
+  <dialog id="guide-dialog"><div class="dialog-heading"><h2>Explore DrillX</h2><button class="icon-button close-dialog" aria-label="Close">×</button></div><ol class="guide-list"><li><strong>Upload</strong> a TFD or measurement CSV, or choose Open sample. Use the sliders icon beside the file limit to set the GR factor for your next CSV. Attach matching spectrum CSVs if needed.</li><li><strong>Review</strong> the four depth tracks, spectra and data table. Click a depth or table row to select a measurement.</li><li><strong>Correct</strong> one reading at a time. Compare the original with the evidence, then keep it, use the local median, or enter a value with a reason. Choices wait under Pending until you apply them.</li><li><strong>Generate</strong> a downloadable bundle, CSV, image or printable report. Add collar coordinates to export XYZ.</li></ol><p>The terrain is illustrative. The preview shows recorded S5 data. Drag the curve to choose a depth, then open the sample to inspect it. API* refers to the candidate gamma calibration. Changes are saved locally in .drillx/datasets. Raw data is preserved. This first track covers file-based review; live acquisition and environmental corrections are future work.</p></dialog>
   <div id="toast" role="status" aria-live="polite" hidden></div><div id="busy" role="status" aria-live="polite" hidden><span class="spinner"></span><span id="busy-text">Extracting measurements…</span></div>
 </body>
 </html>

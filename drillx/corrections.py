@@ -129,6 +129,8 @@ def check_approvals(approvals, suggestions):
         if not suggestion["eligible"]:
             raise DataError(f"Sample {key[0]} {key[1]} is review-only ({suggestion['reason']}). "
                             "Use a manual correction with a reason instead.")
+        if approval.get("value") not in (None, suggestion["suggested"]):
+            raise DataError(f"The spike suggestion for sample {key[0]} {key[1]} changed since it was approved. Preview again.")
         validated.append({"sample": key[0], "field": key[1], "original": suggestion["original"],
                           "value": suggestion["suggested"], "reason": suggestion["reason"]})
     return validated
@@ -247,7 +249,7 @@ def run(dataset, options=None, edits=None, approvals=None):
             if row[field] != raw[index][field]:
                 kind = ("manual" if (index, field) in edited else
                         "spike_approved" if (index, field) in approved else "smoothing")
-                if kind == "smoothing" and (index, field) in approved:
+                if kind == "spike_approved" and (index, field) in smoothed:
                     kind = "spike_approved+smoothing"
                 changes.append({"sample": row["sample"], "depth_m": raw[index]["depth_m"], "field": field,
                                 "original": raw[index][field], "value": row[field], "kind": kind})
@@ -266,6 +268,27 @@ def preview(dataset, options=None, edits=None):
         rows[lookup[edit["sample"]]][edit["field"]] = edit["value"]
     order = sorted(range(len(rows)), key=lambda i: (rows[i]["depth_m"], i))
     return spike_suggestions(rows, order, {(lookup[e["sample"]], e["field"]) for e in edits})
+
+
+def rehearse(dataset, options=None, edits=None, approvals=None):
+    """What apply() would save for this draft, without saving it.
+
+    An approval covers the value the operator saw. When another edit moves that
+    local median, the approval is returned as stale and left out of the changes.
+    """
+    suggestions = preview(dataset, options, edits)
+    if not isinstance(approvals or [], list):
+        raise DataError("Invalid list of approved spike replacements.")
+    current, stale = [], []
+    for approval in approvals or []:
+        try:
+            check_approvals([approval], suggestions)
+            current.append(approval)
+        except DataError as error:
+            stale.append({"sample": approval.get("sample"), "field": approval.get("field"), "reason": str(error)}
+                         if isinstance(approval, dict) else {"sample": None, "field": None, "reason": str(error)})
+    _, _, _, extra = run(dataset, options, edits, current)
+    return {"suggestions": suggestions, "changes": extra["changes"], "stale": stale}
 
 
 def apply(dataset, options=None, edits=None, approvals=None):

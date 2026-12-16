@@ -140,3 +140,72 @@ def test_make_help_shows_custom_port():
     result = subprocess.run(["make", "--no-print-directory", "help", "PORT=8001"], cwd=ROOT, capture_output=True,
                             text=True, timeout=30)
     assert "http://localhost:8001" in result.stdout
+
+
+# --- frontend assets in the image ---------------------------------------------------------------------------
+
+STATIC = ROOT / "static"
+
+
+def _static_files():
+    return sorted(p.relative_to(STATIC).as_posix() for p in STATIC.rglob("*")
+                  if p.is_file() and not p.name.startswith("."))
+
+
+def test_every_static_file_referenced_by_the_server_exists():
+    import server
+    missing = sorted({name for name in server.STATIC_FILES.values() if not (STATIC / name).is_file()})
+    assert missing == []
+
+
+def test_every_static_file_except_licence_text_is_reachable_through_the_server():
+    import server
+    served = set(server.STATIC_FILES.values())
+    unreachable = [name for name in _static_files() if not name.endswith(".txt") and name not in served]
+    assert unreachable == []
+
+
+def _dockerignore_patterns():
+    return [line.strip() for line in IGNORE.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+
+
+def _ignored(path, patterns):
+    """Simplified .dockerignore matching: later patterns win, `!` re-includes, `**/` matches any depth."""
+    import fnmatch
+    ignored = False
+    for pattern in patterns:
+        negate = pattern.startswith("!")
+        pattern = pattern.lstrip("!").lstrip("/").rstrip("/")
+        candidates = {pattern}
+        while pattern.startswith("**/"):
+            pattern = pattern[3:]
+            candidates.add(pattern)
+        parts = path.split("/")
+        prefixes = ["/".join(parts[:i + 1]) for i in range(len(parts))]   # the file and each parent folder
+        hit = any(fnmatch.fnmatchcase(prefix, c) or (c and "/" not in c and fnmatch.fnmatchcase(parts[i], c))
+                  for i, prefix in enumerate(prefixes) for c in candidates)
+        if hit:
+            ignored = not negate
+    return ignored
+
+
+def test_dockerignore_matcher_behaves_on_known_cases():
+    patterns = _dockerignore_patterns()
+    assert _ignored(".drillx/data.json", patterns) and _ignored("tests/__pycache__/x.pyc", patterns)
+    assert _ignored("static/x.log", patterns)
+    assert not _ignored("static/js/app.js", patterns)
+
+
+def test_no_frontend_asset_is_excluded_from_the_docker_context():
+    patterns = _dockerignore_patterns()
+    excluded = [name for name in _static_files() if _ignored("static/" + name, patterns)]
+    assert excluded == []
+
+
+@pytest.mark.skipif(shutil.which("git") is None or not (ROOT / ".git").exists(),
+                    reason="git or the .git folder is not available (for example in the Docker test image)")
+def test_no_frontend_asset_is_git_ignored():
+    paths = ["static/" + name for name in _static_files()]
+    result = subprocess.run(["git", "check-ignore", "--no-index", "-v", *paths], cwd=ROOT, capture_output=True, text=True,
+                            timeout=30)
+    assert result.returncode == 1, "git-ignored frontend assets:\n" + result.stdout   # 1 = none ignored

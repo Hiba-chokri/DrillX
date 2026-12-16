@@ -1,0 +1,87 @@
+/* Testing mode: what to plant on the left, what was caught on the right. */
+#test-dialog.test-dialog {width: min(1120px,calc(100vw - 40px)); max-width: none; height: min(860px,calc(100dvh - 40px)); max-height: none; padding: 0; overflow: clip}
+#test-form {display: flex; flex-direction: column; height: 100%; min-height: 0}
+#test-dialog :where(h2,h3,h4,p) {margin: 0}
+.trial-bar {flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 18px 24px 16px; border-bottom: 1px solid var(--line)}
+.trial-bar h2 {font-size: 21px; font-weight: 590; letter-spacing: -.035em}
+.trial-bar p {margin-top: 4px!important; font-size: 13px; line-height: 1.45; color: #505760}
+.trial-grid {flex: 1; min-height: 0; display: grid; grid-template-columns: 340px minmax(0,1fr)}
+.trial-grid > section {position: relative; min-height: 0; overflow: auto; padding: 18px 24px 24px; scrollbar-width: thin}
+.trial-plan {scroll-padding-bottom: 200px; background: #fafaf8; border-right: 1px solid var(--line)}
+#test-dialog .trial-grid > section > h3:first-child {margin: 0 0 12px; font-size: 13px; font-weight: 560; color: #505760}
+.trial-plan label {display: block; margin: 0 0 5px; font-size: 13px; color: #33383d}
+.trial-plan :is(select,input[type=number]) {width: 100%; min-height: 40px; margin: 0; padding: 8px 11px; border: 1px solid #b9bcb8; border-radius: 8px; background: #fff; font: inherit; font-size: 13.5px; color: var(--ink); font-variant-numeric: tabular-nums}
+#test-dialog .test-types {position: relative; margin: 16px 0; padding: 0; border: 0}
+.test-types legend {padding: 0; font-size: 13px; color: #33383d}
+#test-clear {position: absolute; top: -24px; right: 0; min-height: 28px; padding: 0}
+.test-types p {margin: 10px 0 2px!important; font-size: 12px; color: #5d636a}
+#test-dialog .trial-plan .check-label {display: flex; align-items: flex-start; gap: 9px; margin: 0; padding: 4px 0; font-size: 13px!important; line-height: 1.4; color: #24292d}
+#test-dialog .check-label input {width: 16px; height: 16px; min-height: 0; margin: 1px 0 0; accent-color: #101315}
+.check-label small {display: block; font-size: 12px; color: #5d636a}
+.trial-numbers {display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px}
+.trial-numbers input {margin: 5px 0 4px!important}
+.trial-numbers small {display: block; font-size: 12px; line-height: 1.35; color: #5d636a}
+.trial-plan .button.full {width: 100%; min-height: 44px; margin: 0}
+.trial-go {position: sticky; bottom: -24px; margin: 0 -24px -24px; padding: 12px 24px 16px; background: #fafaf8; border-top: 1px solid var(--line)}
+#test-dialog .test-report {max-height: none; margin: 0; overflow: visible; font-size: 13px; line-height: 1.5; color: #2c3136}
+#test-dialog .trial-idle, .test-progress {max-width: 46ch; font-size: 15px; line-height: 1.5; color: #505760}
+#test-dialog .test-error {padding: 12px 14px; font-size: 13.5px; line-height: 1.5}
+#test-dialog .test-report h3 {margin: 0; font-size: 21px; font-weight: 590; letter-spacing: -.035em; line-height: 1.25; outline: none; color: var(--ink)}
+#test-dialog .trial-answer {display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 6px; font-size: 14px; color: #43494f}
+.trial-answer strong {font-size: 44px; font-weight: 580; letter-spacing: -.05em; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--ink)}
+.trial-marks {display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0 14px}
+.trial-marks i {width: 15px; height: 15px; border-radius: 3px; background: #101315}
+.trial-marks i.missed {background: #fff; border: 2px solid #c8421a}
+.trial-marks i.unassessed {background: repeating-linear-gradient(135deg,#8c9196 0 1px,#eceded 1px 4px)}
+#test-dialog .trial-run {margin-top: 10px; max-width: 72ch; font-size: 12.5px; color: #505760; text-wrap: pretty}
+.trial-rejected {margin: 14px 0; padding: 13px 16px; border-radius: 10px; background: #f1f1ee}
+.trial-rejected.trouble {background: #f7e2dc; color: #6f2413}
+.trial-rejected h4 {font-size: 14px; font-weight: 590}
+.trial-rejected p {margin-top: 4px!important; font-size: 13px}
+.trial-scores {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 20px; margin: 18px 0; padding: 14px 0; border-block: 1px solid var(--line)}
+.trial-scores dt {font-size: 13px; font-weight: 570; color: var(--ink)}
+.trial-scores dd {margin: 0; display: grid; gap: 2px}
+.trial-scores strong {font-size: 25px; font-weight: 580; letter-spacing: -.04em; line-height: 1.25; font-variant-numeric: tabular-nums; color: var(--ink)}
+.trial-scores strong.none {font-size: 16px; letter-spacing: -.01em; color: #505760}
+.trial-scores :is(span,small) {font-size: 12.5px; line-height: 1.4; color: #505760; font-variant-numeric: tabular-nums}
+.trial-types {width: 100%; margin-bottom: 14px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums}
+.trial-types caption {padding-bottom: 4px; text-align: left; font-size: 12.5px; color: #505760}
+.trial-types :is(th,td) {position: static; padding: 7px 0 7px 14px; border: 0; border-top: 1px solid #ebebe8; background: none; text-align: right; vertical-align: top; white-space: nowrap; font-size: 13px; color: #24292d}
+.trial-types :is(th,td):first-child {padding-left: 0; text-align: left; white-space: normal}
+.trial-types thead th {border-top: 0; font-size: 12px; font-weight: 520; color: #505760}
+.trial-types tbody th {font-weight: 450}
+#test-dialog .trial-types small {display: block; font-size: 12px; color: #86520d}
+#test-dialog .trial-types tr:hover :is(th,td), #test-dialog .trial-types tr:hover {background: none}
+.trial-group {border-top: 1px solid var(--line)}
+.trial-group > summary {padding: 10px 0; cursor: pointer; font-size: 13.5px; font-weight: 570; color: var(--ink)}
+.trial-group > summary b {margin-left: 4px; font-weight: 500; color: #505760; font-variant-numeric: tabular-nums}
+.trial-group.missed > summary {color: #9b2c10}
+.trial-group > p {margin: 0 0 8px 17px!important; font-size: 12.5px; color: #505760}
+#test-dialog .trial-group ul {margin: 0 0 12px 17px; padding: 0; list-style: none}
+.trial-group li {border-top: 1px solid #ebebe8}
+.trial-group li summary {padding: 7px 0; cursor: pointer; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; color: #24292d; overflow-wrap: anywhere}
+.trial-group li summary span {margin-left: 8px; color: #505760}
+.trial-group li dl {display: grid; grid-template-columns: 76px minmax(0,1fr); gap: 4px 10px; margin: 0 0 10px 14px; font-size: 12.5px; line-height: 1.5}
+.trial-group dt {color: #505760}
+.trial-group dd {margin: 0; overflow-wrap: anywhere}
+.trial-group code {margin-left: 4px; padding: 1px 5px; border-radius: 4px; background: #f1f1ee; font-size: 11.5px}
+@media (max-width: 820px) {
+  #test-dialog.test-dialog {width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; max-height: none}
+  #test-form {display: block; overflow: auto; overscroll-behavior: contain}
+  .trial-bar {position: sticky; top: 0; z-index: 2; padding: 12px 16px; background: #fff}
+  .trial-bar .close-dialog {flex: none; width: 44px; height: 44px}
+  .trial-grid {display: block}
+  .trial-grid > section {overflow: visible; padding: 16px}
+  .trial-go {position: static; margin: 0; padding: 0; border: 0}
+  .trial-plan {border-right: 0; border-bottom: 1px solid var(--line)}
+  .trial-result {scroll-margin-top: 84px}
+  #test-dialog .trial-plan .check-label {min-height: 44px; padding: 10px 0}
+  #test-clear {top: -32px; min-height: 44px}
+  #test-dialog .test-types {margin-top: 24px}
+  .trial-plan :is(select,input[type=number]) {min-height: 44px; font-size: 16px}
+  .trial-group > summary, .trial-group li summary {min-height: 44px; display: list-item; padding-block: 12px}
+}
+@media (max-width: 560px) {
+  .trial-scores {grid-template-columns: minmax(0,1fr); gap: 14px}
+  .trial-scores > div {display: grid; grid-template-columns: 92px minmax(0,1fr)}
+}

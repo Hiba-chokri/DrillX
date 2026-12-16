@@ -22,7 +22,7 @@ Open **Data table** and select sample **#120** at **9.00 m**. In **Spectrum**, l
 
 ## 3. Detect the mismatch
 
-In **Processing**, expand **Quality thresholds**, set **GR factor** to `0.599799` and click **Apply corrections**. Leave smoothing off and depth shift at zero. This factor comes from the training manifest. For a field CSV, use the verified factor for that run.
+Choose **Correct**. Under **Processing**, expand **Quality thresholds**, set **GR factor** to `0.599799` and click **Apply corrections**. Leave smoothing off and depth shift at zero. This factor comes from the training manifest. For a field CSV, use the verified factor for that run.
 
 | Calculation | Result |
 | --- | --- |
@@ -33,21 +33,21 @@ In **Processing**, expand **Quality thresholds**, set **GR factor** to `0.599799
 
 ## 4. Read the quality report
 
-Open **Review issues**. The five original warnings become six after the factor enables the GR comparison. Find `gr_mismatch` for sample 120. The warning tells you the two sources disagree. It cannot tell you which source to trust.
+Look at the **Warnings** list. The five original warnings become six after the factor enables the GR comparison. Select **GR disagrees with counts** for sample 120. The warning tells you the two sources disagree. It cannot tell you which source to trust.
 
 ## 5. Compare the two possible corrections
 
-Click **Preview suggestions**. Look for sample 120 on the GR curve. The local median of seven readings is **178.63 API**. It estimates a typical reading in this small area. The independent calculation of **194.95 API** uses the detector packet at this exact depth. Leave the suggestion unchecked.
+Both estimates stand beside the original. The local median of seven readings is **178.63 API**. It estimates a typical reading in this small area. The independent calculation of **194.95 API** uses the detector packet at this exact depth. Do not choose **Use the local median** here.
 
 ## 6. Record the decision
 
-In this exercise the manifest confirms that only the GR value was multiplied by four. The counts and live time were left intact. Select sample 120 again and choose **Correct this measurement**. Select **Gamma ray**, enter `194.94686427` and write a reason such as “Recalculated from 479 counts and verified against the training manifest.” Click **Save correction**.
+In this exercise the manifest confirms that only the GR value was multiplied by four. The counts and live time were left intact. Choose **Enter a value**. Type `194.94686427`, or use **Fill in 194.94686427 from the counts**, and write a reason such as “Recalculated from 479 counts and verified against the training manifest.” **Would be saved** shows the exact number. Click **Add this value**. It now waits under **Pending**.
 
 For a real acquisition with uncertain calibration, keep the reading flagged and consult the acquisition record. A large peak can carry geological information.
 
 ## 7. Verify the corrected copy
 
-Click **Apply corrections**. Compare **Original** and **Processed** in **Log tracks**. The spike drops to 194.95 API. In **Review issues**, the current changes should show a single manual GR edit. The original warning remains available for tracing the decision. **Reset to original readings** restores the original values and keeps the history.
+Click **Apply corrections**. The edit moves from **Pending** to **Applied**, as a single manual GR edit. Go back to **Review** and compare **Original** and **Processed** in **Log tracks**. The spike drops to 194.95 API. The original warning remains available for tracing the decision. **Reset to original readings** restores the original values and keeps the history.
 
 ## 8. Export and inspect the evidence
 

@@ -47,7 +47,7 @@ The **Hampel method** looks at a reading and up to three neighbours on each side
 
 For sample 120 the seven GR values, sorted and rounded to two decimals, are **175.99, 178.30, 178.58, 178.63, 179.74, 196.21, 779.79**. The middle is 178.63 API. The MAD is about 1.11 API. The preview threshold is `max(3 × 1.4826 × MAD, 0.000000000001)`, about 4.93 API here. The observed deviation of about 601.16 API easily exceeds it.
 
-The median is a local estimate. A peak can be genuine. The preview requires approval for each replacement. A zero MAD or a proposal that would turn a positive value into zero allows review only. If an independent source supports a specific value, enter that value manually with a reason.
+The median is a local estimate. A peak can be genuine. **Correct** asks for a choice on each replacement. If a later edit moves the median you chose, that choice is withdrawn and you are told. A zero MAD or a proposal that would turn a positive value into zero allows review only. If an independent source supports a specific value, enter that value manually with a reason.
 
 ### Smooth a curve or shift its depth
 

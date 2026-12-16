@@ -36,7 +36,7 @@ Replace `{id}` with the dataset ID returned by the server. The dataset routes in
 | `GET /api/datasets/{id}` | Read the stored dataset. |
 | `POST …/spectra?filename=raw.csv` | Attach matching spectrum CSV bytes. |
 | `POST …/calibration` | Set a CSV factor in a JSON body using `gr_factor`. A TFD header supplies its own factor. |
-| `POST …/preview` | Return suggestions for submitted options and edits without applying them. |
+| `POST …/preview` | Return suggestions for submitted options and edits without applying them. With `approvals`, also return the exact changes that applying would save and the approvals that no longer match. |
 | `POST …/process` | Save a revision using `options`, `edits`, `approvals` and optional `metadata`. Send the complete desired edit list. |
 | `GET …/replay` | Read the timeline, skipped frames and timing problems. |
 | `GET …/export/{kind}` | Choose `csv`, `spectra`, `stabilized`, `issues`, `changes`, `json`, `zip` or `xyz`. |
