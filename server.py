@@ -15,6 +15,8 @@ from urllib.parse import parse_qs, urlparse
 
 from drillx.parser import CURVES, DataError, attach_spectra, parse_csv, parse_tfd
 from drillx.processing import apply, finite
+from drillx.interpretation import configure, refresh
+from drillx.correction_plan import check_revision, preview_plan
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / ".drillx" / "datasets"
@@ -40,7 +42,7 @@ def load(dataset_id):
     path = dataset_path(dataset_id) / "dataset.json"
     if not path.is_file():
         raise DataError("This dataset was not found. Upload the file again or open the sample.")
-    return json.loads(path.read_text(encoding="utf-8"))
+    return refresh(json.loads(path.read_text(encoding="utf-8")))
 
 
 def create(data, filename):
@@ -61,7 +63,8 @@ def create(data, filename):
 def table_csv(rows):
     columns = ["sample", "depth_m", "raw_depth_m", "timestamp", *CURVES,
                "K_pct_err", "U_ppm_err", "Th_ppm_err", "counts", "live_s", "dead_s",
-               "chi2", "speed_m_min", "voltage_V", "current_mA", "qc_flags", "manual", "despiked"]
+               "chi2", "speed_m_min", "voltage_V", "current_mA", "qc_flags", "manual", "despiked",
+               "phosphate_screening", "phosphate_interval", "phosphate_reason"]
     stream = io.StringIO(newline="")
     writer = csv.writer(stream)
     writer.writerow(columns)
@@ -97,7 +100,24 @@ def xyz_bytes(dataset, query):
 
 
 def audit(dataset):
-    return {k: dataset[k] for k in ("metadata", "options", "edits", "history")}
+    return {k: dataset[k] for k in ("metadata", "options", "edits", "history", "interpretation", "interpretation_history")}
+
+
+def intervals_csv(dataset):
+    stream = io.StringIO(newline="")
+    columns = ["id", "top_m", "bottom_m", "thickness_m", "samples", "peak_GR_API", "peak_U_ppm",
+               "peak_sample", "classification", "confirmed", "screening_percentile", "GR_cutoff_API",
+               "U_cutoff_ppm", "minimum_thickness_m", "exclude_QC_flagged", "processing_revision"]
+    writer = csv.DictWriter(stream, fieldnames=columns)
+    writer.writeheader()
+    screening = dataset["interpretation"]
+    for interval in screening["intervals"]:
+        writer.writerow({**interval, "screening_percentile": screening["settings"]["percentile"],
+            "GR_cutoff_API": screening["thresholds"]["GR_API"], "U_cutoff_ppm": screening["thresholds"]["U_ppm"],
+            "minimum_thickness_m": screening["settings"]["min_thickness_m"],
+            "exclude_QC_flagged": screening["settings"]["exclude_flagged"],
+            "processing_revision": screening["processing_revision"]})
+    return stream.getvalue().encode("utf-8")
 
 
 def bundle(dataset):
@@ -106,6 +126,7 @@ def bundle(dataset):
         archive.writestr("corrected_measurements.csv", table_csv(dataset["processed"]))
         archive.writestr("original_measurements.csv", table_csv(dataset["raw"]))
         archive.writestr("processing_history.json", json.dumps(audit(dataset), indent=2))
+        archive.writestr("candidate_phosphate_intervals.csv", intervals_csv(dataset))
         for kind, filename in (("spectra", "raw_spectra.csv"), ("stabilized", "stabilized_spectra.csv")):
             if any(row is not None for row in dataset[kind]):
                 archive.writestr(filename, spectrum_csv(dataset, kind))
@@ -118,6 +139,8 @@ def bundle(dataset):
             "GR and speed from TFD are prototype interpretations; validate with the acquisition software.\n"
             "XYZ coordinates use the user's coordinate reference system and vertical-hole assumption.\n"
             "This bundle contains measurements, spectra, processing history and original input files.\n")
+        archive.writestr("INTERPRETATION.txt", dataset["interpretation"]["limitation"] + "\n"
+                         + dataset["interpretation"]["method"] + "\nSource: " + dataset["interpretation"]["source"] + "\n")
     return stream.getvalue()
 
 
@@ -176,6 +199,8 @@ class Handler(BaseHTTPRequestHandler):
             name = re.sub(r"[^a-zA-Z0-9_-]", "_", dataset["metadata"]["hole_id"])[:60] or "drillx"
             if kind == "csv":
                 return self.send(table_csv(dataset["processed"]), content_type="text/csv; charset=utf-8", filename=name + "_corrected.csv")
+            if kind == "intervals":
+                return self.send(intervals_csv(dataset), content_type="text/csv; charset=utf-8", filename=name + "_candidate_intervals.csv")
             if kind == "xyz":
                 return self.send(xyz_bytes(dataset, parse_qs(parsed.query)), content_type="text/plain; charset=utf-8", filename=name + ".xyz")
             if kind in ("spectra", "stabilized"):
@@ -221,15 +246,26 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path == "/api/upload":
             filename = query.get("filename", ["upload"])[0]
             return self.send(create(self.body(), filename), 201)
-        match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/(process|spectra)", parsed.path)
+        match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/(process|spectra|interpret|preview)", parsed.path)
         if not match:
             return self.send({"error": "Not found"}, 404)
         dataset = load(match[1])
+        if match[2] == "preview":
+            request = json.loads(self.body(2 * 1024 * 1024))
+            if not isinstance(request, dict):
+                raise DataError("Preview request must be a JSON object.")
+            check_revision(dataset, request.get("expected_revision"))
+            return self.send(preview_plan(dataset, request.get("actions")))
         if match[2] == "spectra":
             filename = query.get("filename", ["spectrum.csv"])[0]
             data = self.body()
             attach_spectra(dataset, data, filename)
             (dataset_path(dataset["id"]) / ("attachment_" + uuid.uuid4().hex[:8] + ".csv")).write_bytes(data)
+        elif match[2] == "interpret":
+            request = json.loads(self.body(2 * 1024 * 1024))
+            if not isinstance(request, dict):
+                raise DataError("Interpretation request must be a JSON object.")
+            configure(dataset, request.get("settings"))
         else:
             request = json.loads(self.body(2 * 1024 * 1024))
             if not isinstance(request, dict):
@@ -242,7 +278,18 @@ class Handler(BaseHTTPRequestHandler):
                 if not value or len(value) > 100:
                     raise DataError(f"{field} must contain 1 to 100 characters.")
                 dataset["metadata"][field] = value
-            apply(dataset, request.get("options"), request.get("edits"))
+            if request.get("reset") is True:
+                check_revision(dataset, request.get("expected_revision"))
+                apply(dataset, {}, [])
+                dataset["history"][-1]["actions"] = [{"kind": "reset"}]
+            elif "actions" in request:
+                check_revision(dataset, request.get("expected_revision"))
+                plan = preview_plan(dataset, request["actions"])
+                apply(dataset, plan["options"], plan["edits"])
+                dataset["history"][-1]["actions"] = plan["actions"]
+                dataset["history"][-1]["action_summaries"] = plan["summaries"]
+            else:
+                apply(dataset, request.get("options"), request.get("edits"))
         save(dataset)
         self.send(dataset)
 

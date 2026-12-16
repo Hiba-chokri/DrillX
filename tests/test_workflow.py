@@ -146,6 +146,19 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(processed['spectra'], data['spectra'])
         restored = json.load(self.request(path))
         self.assertEqual(restored, processed)
+        interpreted = json.load(self.request(path+'/interpret', b'{"settings":{"percentile":75,"min_thickness_m":0.2,"exclude_flagged":true}}'))
+        self.assertEqual(interpreted['raw'], data['raw'])
+        self.assertEqual(interpreted['spectra'], data['spectra'])
+        self.assertEqual(interpreted['options'], processed['options'])
+        self.assertEqual(interpreted['history'], processed['history'])
+        self.assertEqual(interpreted['interpretation']['settings']['percentile'], 75)
+        self.assertEqual(json.load(self.request(path))['interpretation_history'], interpreted['interpretation_history'])
+        intervals = list(csv.DictReader(io.StringIO(self.request(path+'/export/intervals').read().decode())))
+        self.assertEqual(len(intervals), len(interpreted['interpretation']['intervals']))
+        for interval in intervals:
+            self.assertEqual(interval['screening_percentile'], '75')
+            self.assertEqual(interval['confirmed'], 'False')
+            self.assertEqual(interval['processing_revision'], '2')
         output = self.request(path+'/export/csv').read().decode()
         self.assertEqual(len(list(csv.DictReader(io.StringIO(output)))), 460)
         xyz = self.request(path+'/export/xyz?x=100&y=200&z=500').read().decode()
@@ -157,6 +170,8 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(archive.read('source/original.tfd'), source)
             self.assertIn('raw_spectra.csv', archive.namelist())
             self.assertIn('stabilized_spectra.csv', archive.namelist())
+            self.assertIn('candidate_phosphate_intervals.csv', archive.namelist())
+            self.assertIn('INTERPRETATION.txt', archive.namelist())
             roundtrip = copy.deepcopy(data)
             attach_spectra(roundtrip, archive.read('raw_spectra.csv'), 'raw.csv')
             attach_spectra(roundtrip, archive.read('stabilized_spectra.csv'), 'stabilized.csv')
@@ -170,6 +185,34 @@ class ApiTests(unittest.TestCase):
         with self.assertRaises(HTTPError) as error:
             self.request(path+'/export/xyz')
         self.assertEqual(error.exception.code, 400)
+
+    def test_dynamic_preview_apply_and_stale_drafts(self):
+        data = json.load(self.request('/api/upload?filename=preview.csv', b'depth_m,K_pct,U_ppm\n0,1,2\n0.1,3,4\n0.2,5,6\n'))
+        path = '/api/datasets/'+data['id']
+        source_bytes = (server.dataset_path(data['id']) / 'dataset.json').read_bytes()
+        request = {'expected_revision': len(data['history']), 'actions': [
+            {'kind': 'replace', 'field': 'K_pct', 'scope': 'sample', 'sample': 1, 'value': 11.2345, 'reason': 'Verified'},
+            {'kind': 'smooth', 'window_m': .4}]}
+        preview = json.load(self.request(path+'/preview', json.dumps(request).encode()))
+        self.assertEqual(json.load(self.request(path)), data)
+        self.assertEqual((server.dataset_path(data['id']) / 'dataset.json').read_bytes(), source_bytes)
+        applied = json.load(self.request(path+'/process', json.dumps(request).encode()))
+        self.assertEqual([r['K_pct'] for r in applied['processed']], [r['K_pct'] for r in preview['processed']])
+        self.assertEqual(applied['processed'][1]['K_pct'], 11.2345)
+        self.assertEqual(len(applied['history']), len(data['history'])+1)
+        self.assertEqual(applied['history'][-1]['actions'][0]['reason'], 'Verified')
+        self.assertEqual(applied['raw'], data['raw'])
+        for endpoint in ('preview', 'process'):
+            with self.assertRaises(HTTPError) as error:
+                self.request(path+'/'+endpoint, json.dumps(request).encode())
+            self.assertEqual(error.exception.code, 400)
+        invalid = {'expected_revision': len(applied['history']), 'actions': [{'kind': 'smooth', 'window_m': -1}]}
+        with self.assertRaises(HTTPError):
+            self.request(path+'/process', json.dumps(invalid).encode())
+        self.assertEqual(json.load(self.request(path)), applied)
+        reset = json.load(self.request(path+'/process', json.dumps({'reset': True, 'expected_revision': len(applied['history'])}).encode()))
+        self.assertEqual(reset['edits'], [])
+        self.assertEqual([r['K_pct'] for r in reset['processed']], [r['K_pct'] for r in data['raw']])
 
     def test_clear_upload_errors_and_origin_guard(self):
         with self.assertRaises(HTTPError) as error:
