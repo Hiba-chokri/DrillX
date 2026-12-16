@@ -2,6 +2,8 @@
 
 A local interface for **upload → extraction → visualization → correction → result generation**, built around the supplied spectral gamma acquisition. Python's standard library serves a plain HTML/CSS/JavaScript interface. No package installation, API key, or external service is required.
 
+New to DrillX? Start with the [team guide](docs/README.md) or follow [one gamma reading from upload to export](docs/walkthrough.md).
+
 ## First-step workflow
 
 ```mermaid
