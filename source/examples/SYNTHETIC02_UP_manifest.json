@@ -1,0 +1,79 @@
+{
+  "synthetic": true,
+  "purpose": "DrillX interface testing only; not field measurements or instrument calibration.",
+  "generator": "scripts/generate_example.py",
+  "seed": 20261216,
+  "hole_id": "SYNTHETIC02",
+  "run_id": "UP",
+  "samples": 301,
+  "depth_range_m": [
+    0,
+    15
+  ],
+  "depth_step_m": 0.05,
+  "timestamp_interval_s": 1.5,
+  "timestamps_are_fictional": true,
+  "raw_spectra": 300,
+  "raw_channels": 512,
+  "rebinned_spectra": 301,
+  "rebinned_bins": 256,
+  "energy_calibration": null,
+  "demo_gr_factor": 0.599799,
+  "anomalies": [
+    {
+      "sample": 60,
+      "depth_m": 12.0,
+      "field": "K_pct",
+      "injected_value": -0.4,
+      "reference_value": 2.452776,
+      "description": "Negative potassium reading; practise a manual replacement."
+    },
+    {
+      "sample": 100,
+      "depth_m": 10.0,
+      "field": "U_ppm",
+      "injected_value": null,
+      "reference_value": 20.028968,
+      "description": "Missing uranium reading; filters must preserve this gap."
+    },
+    {
+      "sample": 120,
+      "depth_m": 9.0,
+      "field": "GR_API",
+      "injected_value": 779.78745708,
+      "reference_value": 194.94686427,
+      "description": "Isolated gamma transcription spike; detector counts remain unchanged."
+    },
+    {
+      "sample": 180,
+      "depth_m": 6.0,
+      "field": "chi2",
+      "injected_value": 9.0,
+      "reference_value": 0.855097,
+      "description": "High fit-quality statistic; expected to trigger the default Chi\u00b2 flag."
+    },
+    {
+      "sample": 210,
+      "depth_m": 4.5,
+      "field": "speed_m_min",
+      "injected_value": 8.0,
+      "reference_value": -2.0,
+      "description": "Erroneous speed diagnostic; expected to trigger the default speed flag."
+    },
+    {
+      "sample": 240,
+      "depth_m": 3.0,
+      "field": "GR_API",
+      "injected_value": null,
+      "reference_value": 96.75534722,
+      "description": "Missing raw packet, counts, live/dead time and GR; retain the gap."
+    }
+  ],
+  "example_collar": {
+    "synthetic": true,
+    "x": 1000,
+    "y": 2000,
+    "elevation_m": 500,
+    "coordinate_system": "Arbitrary local demo coordinates; not a real geographic location."
+  }
+}

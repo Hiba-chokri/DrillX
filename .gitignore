@@ -1,0 +1,6 @@
+.drillx/
+__pycache__/
+*.pyc
+node_modules/
+test-results/
+source/examples/SYNTHETIC02_UP_example/
