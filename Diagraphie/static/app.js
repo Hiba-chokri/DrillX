@@ -11,6 +11,7 @@ const curves = [
 ];
 const state = {data:null, selected:0, tab:'tracks', step:'upload', dirty:false, page:0, sorted:[], actions:[], editingActionIndex:null, preview:null, previewLoading:false, previewSequence:0, previewError:''};
 let correctionPreviewTimer;
+const initialStep=new URLSearchParams(window.location.search).get('view')==='review'?'review':'phosphate';
 const icons = {
   chevron:'<path d="m9 5 7 7-7 7"/>',
   target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/>',
@@ -113,9 +114,10 @@ function switchStep(step, scroll=true) {
 function renderMode() {
   $$('[data-step-only]').forEach(el=>el.hidden=el.dataset.stepOnly!==state.step);
   $('#workspace-view').dataset.mode=state.step;
-  $('#page-title').textContent={upload:'Upload',review:'Review',correct:'Correct',export:'Generate',lab:'Laboratory data',units:'Geological units',phosphate:'U–P₂O₅'}[state.step];
+  $('#page-title').textContent={upload:'Upload',review:'Review',correct:'Correct',export:'Generate',lab:'Laboratory data',units:'Geological units',phosphate:'Lithologie & P₂O₅'}[state.step];
   $('#stage-indicator').textContent=['lab','units','phosphate'].includes(state.step)?`Interpretation · ${state.step==='units'?1:2} of 4`:`Step ${['upload','review','correct','export'].indexOf(state.step)+1} of 4`;
-  $('#step-description').textContent={upload:'Import a TFD or CSV acquisition to begin.',review:'Explore depth curves, spectra, quality flags and candidate intervals.',correct:'Refine individual readings or apply processing to the full log.',export:'Download corrected measurements, plots and interval reports.',lab:'Attach laboratory phosphate results to the corresponding gamma depths.',units:'Step 1 · Propose, adjust and review boundaries using K, U and Th.',phosphate:'Step 2 · Fit and test an exploratory uranium–phosphate relation.'}[state.step];
+  $('#step-description').textContent={upload:'Import a TFD or CSV acquisition to begin.',review:'Explore depth curves, spectra, quality flags and candidate intervals.',correct:'Refine individual readings or apply processing to the full log.',export:'Download corrected measurements, plots and interval reports.',lab:'Attach laboratory phosphate results to the corresponding gamma depths.',units:'Step 1 · View K, U and Th profiles and proposed layer intervals.',phosphate:'Step 2 · Predict on the uploaded log using the saved trained model.'}[state.step];
+  if(state.step==='upload'&&initialStep==='phosphate')$('#step-description').textContent='Pour ouvrir la partie 2, chargez S5/S10 ou ouvrez l’exemple S5 ci-dessous.';
   $('#new-file').hidden=state.step==='upload';
   if(!state.data)return;
   renderViewerHeading();
@@ -176,7 +178,7 @@ function acceptDataset(data, initial=false) {
   $('#depth-slider').max=data.raw.length-1;
   renderStats(); renderSelected(true); renderCharts(); renderTable(); renderDirty(); renderInterpretation(); renderMode();
   $$('.step[data-step]').forEach(el=>el.disabled=false);
-  if(initial) switchStep('review');
+  if(initial) switchStep(initialStep);
 }
 function renderStats() {
   const data=state.data, depths=data.processed.map(r=>r.depth_m);
@@ -601,7 +603,7 @@ async function uploadFiles(files,attachmentsOnly=false) {
       dataset=await api(`/api/datasets/${dataset.id}/spectra?filename=${encodeURIComponent(file.name)}`,{method:'POST',body:file});
       acceptDataset(dataset,false);
     }
-    if(attachmentsOnly)switchTab('spectrum');else switchStep('review');
+    if(attachmentsOnly)switchTab('spectrum');else switchStep(initialStep);
     toast(measurement?'File ready.':'Spectra attached.');
   });
   $('#file-input').value='';$('#spectrum-input').value='';
@@ -665,7 +667,7 @@ function preparePrint() {
 renderIcons();
 initializeLaboratory({getDataset:()=>state.data,api,busy,toast,esc,fmt,onLaboratoryChange:phosphateDatasetChanged});
 initializeUnits({getDataset:()=>state.data,api,busy,toast,esc,fmt});
-initializePhosphate({getDataset:()=>state.data,api,busy,toast,esc,fmt,openLaboratory:()=>switchStep('lab')});
+initializePhosphate({getDataset:()=>state.data,api,busy,toast,esc,fmt,openAcquisition:()=>$('#file-input').click()});
 $$('[data-module-toggle]').forEach(button=>button.addEventListener('click',()=>expandModule(button.dataset.moduleToggle,button.getAttribute('aria-expanded')!=='true')));
 $('#workspace-info-button').addEventListener('click',showWorkspaceInfo);
 $$('[data-step]').forEach(el=>el.addEventListener('click',async()=>{

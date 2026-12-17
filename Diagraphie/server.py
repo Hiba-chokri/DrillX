@@ -22,12 +22,15 @@ from Diagraphie.drillx.parser import CURVES, DataError, attach_spectra, parse_cs
 from Diagraphie.drillx.processing import apply, finite
 from Diagraphie.drillx.interpretation import configure, refresh
 from Diagraphie.drillx.correction_plan import check_revision, preview_plan
-from Diagraphie.drillx import laboratory, units, phosphate
+from Diagraphie.drillx import laboratory, units, phosphate, model_store, prediction
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / ".drillx" / "datasets"
 MAX_UPLOAD = 50 * 1024 * 1024
 LOCK = threading.RLock()
+
+
+def active_model():return model_store.load(DATA_DIR/'.models')
 
 
 def dataset_path(dataset_id):
@@ -59,6 +62,8 @@ def create(data, filename):
     dataset["id"] = uuid.uuid4().hex
     dataset["history"] = []
     apply(dataset)
+    model=active_model()
+    if model is not None:prediction.run(dataset,model)
     folder = dataset_path(dataset["id"])
     folder.mkdir(parents=True, exist_ok=True)
     (folder / ("original" + suffix)).write_bytes(data)
@@ -133,12 +138,15 @@ def bundle(dataset):
         archive.writestr("original_measurements.csv", table_csv(dataset["raw"]))
         archive.writestr("processing_history.json", json.dumps(audit(dataset), indent=2))
         archive.writestr("candidate_phosphate_intervals.csv", intervals_csv(dataset))
-        if "phosphate" in dataset:
+        if "predictions" in dataset:
+            result=prediction.view(dataset,active_model())
+            archive.writestr("prediction_model.json",json.dumps(model_store.compact(result['model']),ensure_ascii=False,indent=2))
+            if result['application'] and not result['stale']:
+                archive.writestr("phosphate_estimates.csv",prediction.csv_bytes(dataset,active_model()))
+        elif "phosphate" in dataset:
             model_view = phosphate.view(dataset)
-            archive.writestr("phosphate_model_history.json", json.dumps({**dataset["phosphate"], "model_stale": model_view["model_stale"], "application_stale": model_view["application_stale"], "limitation": phosphate.LIMITATION}, indent=2))
-            archive.writestr("phosphate_calibration.csv", laboratory.records_csv(dataset["phosphate"]["calibration"]["records"]))
-            if model_view["model"] and not model_view["model_stale"]:
-                archive.writestr("phosphate_evaluation.csv", phosphate.evaluation_csv(dataset))
+            if model_view['model']:
+                archive.writestr("prediction_model.json",json.dumps(model_store.compact(model_view['model']),ensure_ascii=False,indent=2))
             if model_view["application"] and not model_view["application_stale"]:
                 archive.writestr("phosphate_estimates.csv", phosphate.prediction_csv(dataset))
         if "geological_units" in dataset:
@@ -154,7 +162,7 @@ def bundle(dataset):
             if any(row is not None for row in dataset[kind]):
                 archive.writestr(filename, spectrum_csv(dataset, kind))
         for file in dataset_path(dataset["id"]).iterdir():
-            if file.name.startswith(("original.", "attachment_", "laboratory_", "phosphate_")):
+            if file.name.startswith(("original.", "attachment_", "laboratory_")):
                 archive.write(file, "source/" + file.name)
         archive.writestr("README.txt", "DrillX spectral gamma first track\n"
             "Corrected curves are derived from original readings. Spectrum values are unchanged.\n"
@@ -212,9 +220,13 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/api/health":
             return self.send({"status": "ok"})
+        if parsed.path == "/api/trained-model":
+            with LOCK:return self.send({'model':active_model()})
         if parsed.path == "/api/phosphate-example":
-            path = ROOT / "source" / "examples" / "F1_UP_paired_gamma_P2O5_synthetic.csv"
-            return self.send(path.read_bytes(), content_type="text/csv; charset=utf-8", filename=path.name)
+            raise DataError('The reference workbook is reserved for training and is not exported.')
+        prediction_match=re.fullmatch(r"/api/datasets/([a-f0-9]{32})/prediction",parsed.path)
+        if prediction_match:
+            with LOCK:return self.send(prediction.view(load(prediction_match[1]),active_model()))
         model_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/phosphate", parsed.path)
         if model_match:
             with LOCK:
@@ -240,10 +252,14 @@ class Handler(BaseHTTPRequestHandler):
             if kind == "units":
                 return self.send(units.export_csv(dataset), content_type="text/csv; charset=utf-8", filename=name + "_geological_units.csv")
             if kind == "model":
-                model_view = phosphate.view(dataset)
-                return self.send(json.dumps({**phosphate.current(dataset), "model_stale": model_view["model_stale"], "application_stale": model_view["application_stale"], "limitation": phosphate.LIMITATION}, indent=2).encode(), filename=name + "_phosphate_model.json")
-            if kind in ("evaluation", "predictions"):
-                content = phosphate.evaluation_csv(dataset) if kind == "evaluation" else phosphate.prediction_csv(dataset)
+                model=prediction.state(dataset)['model'] if 'predictions' in dataset else phosphate.current(dataset)['model']
+                if not model:raise DataError('No fitted model is available.')
+                return self.send(json.dumps({'model':model_store.compact(model)},ensure_ascii=False,indent=2).encode(),filename=name+'_prediction_model.json')
+            if kind in ("sourceprofile","evaluation"):
+                raise DataError('Training rows are not exported. Download the target predictions instead.')
+            if kind == "predictions":
+                threshold=parse_qs(parsed.query).get("threshold",[None])[0]
+                content=prediction.csv_bytes(dataset,active_model(),threshold) if 'predictions' in dataset else phosphate.prediction_csv(dataset,threshold)
                 return self.send(content, content_type="text/csv; charset=utf-8", filename=name + "_phosphate_" + kind + ".csv")
             if kind in ("assays", "pairs", "labtemplate"):
                 content = laboratory.records_csv(laboratory.state_for(dataset)["records"]) if kind == "assays" else laboratory.pairs_csv(dataset) if kind == "pairs" else laboratory.template_csv(dataset)
@@ -259,7 +275,7 @@ class Handler(BaseHTTPRequestHandler):
             if kind == "zip":
                 return self.send(bundle(dataset), content_type="application/zip", filename=name + "_results.zip")
             raise DataError("Unknown export format.")
-        paths = {"/": "index.html", "/app.js": "app.js", "/laboratory.js": "laboratory.js", "/units.js": "units.js", "/phosphate.js": "phosphate.js", "/styles.css": "styles.css", "/favicon.svg": "favicon.svg"}
+        paths = {"/": "index.html", "/app.js": "app.js", "/laboratory.js": "laboratory.js", "/units.js": "units.js", "/phosphate.js": "phosphate.js", "/calibration-tracks.js": "calibration-tracks.js", "/target-tracks.js": "target-tracks.js", "/styles.css": "styles.css", "/favicon.svg": "favicon.svg"}
         filename = paths.get(parsed.path)
         if not filename:
             return self.send({"error": "Not found"}, 404)
@@ -287,6 +303,12 @@ class Handler(BaseHTTPRequestHandler):
     def post(self):
         parsed = urlparse(self.path)
         query = parse_qs(parsed.query)
+        prediction_match=re.fullmatch(r"/api/datasets/([a-f0-9]{32})/prediction",parsed.path)
+        if prediction_match:
+            dataset=load(prediction_match[1])
+            result=prediction.update(dataset,active_model(),json.loads(self.body(1024*1024)))
+            save(dataset)
+            return self.send(result)
         if parsed.path == "/api/sample":
             path = ROOT / "source" / "S5_UP.tfd"
             if not path.is_file():
@@ -412,6 +434,7 @@ def main():
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    model_store.ensure_default(DATA_DIR/'.models',ROOT/'source/examples/F1_UP_paired_gamma_P2O5_synthetic.csv')
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     print(f"DrillX is ready at http://localhost:{args.port}", flush=True)
     try:

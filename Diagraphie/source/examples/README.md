@@ -31,8 +31,10 @@ Try smoothing over 0.25 m and a +0.10 m depth shift. Spectrum values should rema
 
 Run `python3 scripts/generate_example.py` from the project root. Uses Python's standard library and seed 20261216. The generator rewrites only its named example files. ZIP entries have fixed timestamps for reproducibility.
 
-## U–P₂O₅ calibration example · F1
+## Internal F1 training reference
 
-`F1_UP_paired_gamma_P2O5_synthetic.csv` contains the 400 paired intervals extracted from the supplied `Forage_F1_Gamma_P2O5_20m.xlsx` (sheet **Données**). All values and lithologies are **simulated**. The F1 log ID, 0–20 m coverage, 5 cm sample intervals, midpoint gamma U readings and P₂O₅ percentages by mass are retained. This table is for **U–P₂O₅ relationship → Exemple simulé F1**, not the gamma acquisition uploader. The source workbook's F1/S10 naming discrepancy is not resolved by this conversion.
+`F1_UP_paired_gamma_P2O5_synthetic.csv` contains the 400 intervals extracted from `Forage_F1_Gamma_P2O5_20m.xlsx`, sheet **Données**. All values and lithologies are **simulated**. K/U/Th, P₂O₅, reference lithology, 0–20 m coverage and the original workbook fingerprint are retained. F1 is the training source, not a new acquisition and not a target result export.
 
-Choose the file-column source and synthetic origin, confirm that the U column represents the paired gamma reading, and fit with a held-out depth block. With default settings the model trains on 318 pairs, tests on 80 and omits 2 in the depth buffer. Metrics describe this synthetic example only. Its relationship is not a validated calibration for S5 or S10. No spectra or borehole geometry are provided by this table. The existing SYNTHETIC02 correction examples are unchanged.
+Train once with `python3 -m Diagraphie.scripts.train_model /path/reference.xlsx` from the repository root. If no model exists, server startup uses this normalized example to prepare one. The saved compact predictor is then reused for S5, S10 and future uploaded logs; the workbook is not reimported for each target and is excluded from result bundles.
+
+Default fitting uses 318 training, 80 test and 2 buffer rows. These simulated-data metrics do not establish real-site predictive validity. S5/S10 depths are never joined to F1 depths. No spectra or borehole geometry are supplied by this training table. The SYNTHETIC02 correction exercises remain separate.

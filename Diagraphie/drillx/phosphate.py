@@ -3,10 +3,12 @@ import copy
 import csv
 import io
 import math
+import statistics
 import uuid
 from datetime import datetime, timezone
 
 from . import laboratory as lab
+from . import lithology
 from .parser import DataError
 from .processing import finite
 
@@ -87,7 +89,7 @@ def view(dataset):
             'laboratory_revision':lab.state_for(dataset)['revision'],'available':available,
             'calibration':calibration_preview(calibration['records'],calibration['source'])|{'version':calibration['version']},
             'model':model,'model_stale':stale,'application':application,
-            'application_stale':bool(application and (stale or not model or application['model_id']!=model['id'] or application['processing_revision']!=len(dataset.get('history',[])))),
+            'application_stale':bool(application and (stale or not model or application.get('schema_version',1)<2 or application['model_id']!=model['id'] or application['processing_revision']!=len(dataset.get('history',[])))),
             'limitation':LIMITATION}
 
 
@@ -181,14 +183,24 @@ def fit(dataset,values):
             'calibration_version':current(dataset)['calibration']['version'] if config['source']=='file_columns' else None,
             'calibration_source':copy.deepcopy(current(dataset)['calibration']['source']) if config['source']=='file_columns' else None,
             'review':None,'limitation':LIMITATION}
+    # Same held-out split for classification; neither P2O5, depth nor the test labels train it.
+    result['lithology_model']=lithology.fit(points) if config['source']=='file_columns' else {'status':'unavailable','reason':'Importez les colonnes K, U, Th et une lithologie de référence dans le classeur.'}
+    for row in points:
+        row['predicted_lithology'],row['lithology_status']=lithology.predict(result['lithology_model'],row)
+        estimate=row['estimated_P2O5_pct']
+        inside=result['training_U_range'][0]-1e-9<=row['U_ppm']<=result['training_U_range'][1]+1e-9
+        row['profile_P2O5_pct']=estimate if inside and 0<=estimate<=100 else None
+        row['profile_status']='estimated' if row['profile_P2O5_pct'] is not None else 'outside_training_range' if not inside else 'outside_physical_range'
     return result
 
 
-def apply_model(dataset,model,request):
-    if request.get('confirm_application') is not True:raise DataError('Confirm that you reviewed calibration applicability before displaying estimates on this log.')
+def apply_model(dataset,model,request,require_confirmation=True):
+    if require_confirmation and request.get('confirm_application') is not True:raise DataError('Confirm that you reviewed calibration applicability before displaying estimates on this log.')
     extrapolate=request.get('allow_extrapolation',False);exclude=request.get('exclude_flagged',True)
     if not isinstance(extrapolate,bool) or not isinstance(exclude,bool):raise DataError('Prediction options must be enabled or disabled.')
-    rows=[];counts={}
+    threshold=finite(request.get('threshold_pct',5),'P2O5 display threshold',0,100)
+    classifier=model.get('lithology_model',{'status':'unavailable'})
+    rows=[];counts={};lithology_counts={}
     for row in dataset['processed']:
         uranium=row.get('U_ppm');prediction=None
         if uranium is None or not math.isfinite(uranium) or uranium<0:status='invalid_uranium'
@@ -201,12 +213,44 @@ def apply_model(dataset,model,request):
                 prediction=estimated
                 status='estimated' if model['training_U_range'][0]-1e-9<=uranium<=model['training_U_range'][1]+1e-9 else 'extrapolation'
         counts[status]=counts.get(status,0)+1
-        rows.append({'sample':row['sample'],'depth_m':row['depth_m'],'U_ppm':uranium,
+        if exclude and row.get('qc_flags'):rock,rock_status=None,'quality_excluded'
+        else:
+            rock,rock_status=lithology.predict(classifier,{'gamma_K_pct':row.get('K_pct'),'U_ppm':uranium,'gamma_Th_ppm':row.get('Th_ppm')})
+        lithology_counts[rock_status]=lithology_counts.get(rock_status,0)+1
+        rows.append({'sample':row['sample'],'depth_m':row['depth_m'],'K_pct':row.get('K_pct'),'U_ppm':uranium,'Th_ppm':row.get('Th_ppm'),
+                     'predicted_lithology':rock,'lithology_status':rock_status,
                      'estimated_P2O5_pct':prediction,'status':status,'origin':model['origin']})
-    return {'at':now(),'model_id':model['id'],'processing_revision':len(dataset.get('history',[])),
+    # Adjacent support shares midpoints; real acquisition gaps keep half-step caps.
+    depths=sorted({r['depth_m'] for r in rows});positions={depth:i for i,depth in enumerate(depths)}
+    steps=[b-a for a,b in zip(depths,depths[1:]) if b-a>1e-9]
+    step=statistics.median(steps) if steps else 0
+    for row in rows:
+        depth=row['depth_m'];i=positions[depth]
+        left=(depths[i-1]+depth)/2 if i and depth-depths[i-1]<=step*1.5+1e-9 else depth-step/2
+        right=(depth+depths[i+1])/2 if i+1<len(depths) and depths[i+1]-depth<=step*1.5+1e-9 else depth+step/2
+        row['from_m']=max(depths[0],left)
+        row['to_m']=min(depths[-1],right)
+    result={'schema_version':2,'at':now(),'model_id':model['id'],'processing_revision':len(dataset.get('history',[])),
             'log_id':dataset['metadata']['hole_id'],'origin':model['origin'],
-            'options':{'confirm_application':True,'allow_extrapolation':extrapolate,'exclude_flagged':exclude},
-            'counts':counts,'rows':rows,'limitation':LIMITATION}
+            'options':{'confirm_application':request.get('confirm_application') is True,'allow_extrapolation':extrapolate,'exclude_flagged':exclude,'threshold_pct':threshold},
+            'nominal_step_m':step,'lithology_counts':lithology_counts,'counts':counts,'rows':rows,'limitation':LIMITATION}
+    result['intervals']=candidate_intervals(result,threshold)
+    return result
+
+
+def candidate_intervals(application,threshold):
+    threshold=finite(threshold,'P2O5 display threshold',0,100)
+    intervals=[];active=None
+    for row in sorted(application['rows'],key=lambda r:(r['depth_m'],r['sample'])):
+        value=row['estimated_P2O5_pct']
+        if value is None or value<threshold:active=None;continue
+        if active is None or row['from_m']>active['bottom_m']+1e-8:
+            active={'id':len(intervals)+1,'top_m':row['from_m'],'bottom_m':row['to_m'],'readings':0,'peak_P2O5_pct':value}
+            intervals.append(active)
+        active['bottom_m']=max(active['bottom_m'],row['to_m']);active['readings']+=1
+        active['peak_P2O5_pct']=max(active['peak_P2O5_pct'],value)
+        active['apparent_thickness_m']=active['bottom_m']-active['top_m']
+    return intervals
 
 
 def commit(dataset,operation,**values):
@@ -258,18 +302,41 @@ def evaluation_csv(dataset):
     model=current(dataset)['model']
     if not model or model_stale(dataset):raise DataError('Fit a current model before exporting evaluation data.')
     stream=io.StringIO(newline='')
-    keys=['hole_id','sample_id','from_m','to_m','depth_m','U_ppm','P2O5_pct','estimated_P2O5_pct','residual','split','origin','model_id']
+    keys=['hole_id','sample_id','from_m','to_m','depth_m','gamma_K_pct','U_ppm','gamma_Th_ppm','lithology','predicted_lithology','lithology_status','P2O5_pct','estimated_P2O5_pct','profile_P2O5_pct','profile_status','residual','split','origin','model_id']
     writer=csv.DictWriter(stream,fieldnames=keys,extrasaction='ignore');writer.writeheader()
     for row in model['points']:writer.writerow({**row,'model_id':model['id']})
     return stream.getvalue().encode('utf-8-sig')
 
 
-def prediction_csv(dataset):
+def profile_csv(dataset, threshold=5, log_id=''):
+    model=current(dataset)['model']
+    if not model or model_stale(dataset):raise DataError('Fit a current model before exporting the source profiles.')
+    threshold=finite(threshold,'P2O5 display threshold',0,100)
+    if log_id and log_id.casefold() not in {name.casefold() for name in model['source_log_ids']}:raise DataError('Choose a source log from the calibration.')
+    keys=['hole_id','sample_id','from_m','to_m','depth_m','lithology','predicted_lithology','lithology_status','P2O5_pct','profile_P2O5_pct','profile_status','potentially_phosphatic','threshold_pct','split','origin','model_id']
+    stream=io.StringIO(newline='');writer=csv.DictWriter(stream,fieldnames=keys,extrasaction='ignore');writer.writeheader()
+    for row in model['points']:
+        if log_id and row['hole_id'].casefold()!=log_id.casefold():continue
+        value=row.get('profile_P2O5_pct')
+        writer.writerow({**row,'potentially_phosphatic':value>=threshold if value is not None else '',
+                         'threshold_pct':threshold,'model_id':model['id']})
+    return stream.getvalue().encode('utf-8-sig')
+
+
+def prediction_csv(dataset,threshold=None):
     data=view(dataset);application=data['application'];model=data['model']
     if not application or data['application_stale']:raise DataError('Generate current log estimates before exporting predictions.')
+    return target_csv(model,application,threshold)
+
+
+def target_csv(model,application,threshold=None):
     stream=io.StringIO(newline='')
-    keys=['log_id','sample','depth_m','U_ppm','estimated_P2O5_pct','status','origin','model_id','processing_revision','model_status']
+    threshold=finite(threshold if threshold is not None else application['options'].get('threshold_pct',5),'P2O5 display threshold',0,100)
+    keys=['log_id','sample','depth_m','from_m','to_m','K_pct','U_ppm','Th_ppm','predicted_lithology','lithology_status','estimated_P2O5_pct','status','potentially_phosphatic','threshold_pct','origin','calibration_logs','model_id','processing_revision','model_status']
     writer=csv.DictWriter(stream,fieldnames=keys,extrasaction='ignore');writer.writeheader()
     for row in application['rows']:
-        writer.writerow({**row,'log_id':application['log_id'],'model_id':model['id'],'processing_revision':application['processing_revision'],'model_status':model['status']})
+        value=row['estimated_P2O5_pct']
+        writer.writerow({**row,'potentially_phosphatic':value>=threshold if value is not None else '',
+                         'threshold_pct':threshold,'calibration_logs':';'.join(model['source_log_ids']),
+                         'log_id':application['log_id'],'model_id':model['id'],'processing_revision':application['processing_revision'],'model_status':model['status']})
     return stream.getvalue().encode('utf-8-sig')

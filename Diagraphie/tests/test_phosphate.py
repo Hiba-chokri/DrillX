@@ -214,8 +214,13 @@ class PhosphateApiTests(unittest.TestCase):
         self.assertIsNotNone(state['application'])
         saved=json.load(self.call(path));
         for key in ('raw','processed','spectra','history'):self.assertEqual(saved[key],data[key])
-        for kind in ('model','evaluation','predictions'):self.assertEqual(self.call(path+'/export/'+kind).status,200)
+        for kind in ('model','predictions'):self.assertEqual(self.call(path+'/export/'+kind).status,200)
+        for kind in ('evaluation','sourceprofile'):
+            with self.assertRaises(HTTPError):self.call(path+'/export/'+kind)
+        exported_model=json.load(self.call(path+'/export/model'))['model']
+        self.assertNotIn('points',exported_model);self.assertNotIn('calibration',exported_model)
         with ZipFile(io.BytesIO(self.call(path+'/export/zip').read())) as z:
-            self.assertIn('phosphate_evaluation.csv',z.namelist());self.assertIn('phosphate_estimates.csv',z.namelist());self.assertIn('phosphate_model_history.json',z.namelist())
-            original=[name for name in z.namelist() if name.startswith('source/phosphate_')][0];self.assertEqual(z.read(original),paired)
-        example=self.call('/api/phosphate-example').read();records,source=ph.import_calibration(example,'example.csv');self.assertEqual(len(records),400);self.assertTrue(all(r['origin']=='synthetic' for r in records))
+            self.assertIn('phosphate_estimates.csv',z.namelist());self.assertIn('prediction_model.json',z.namelist())
+            self.assertNotIn('phosphate_evaluation.csv',z.namelist());self.assertNotIn('phosphate_calibration.csv',z.namelist())
+            self.assertFalse(any(name.startswith('source/phosphate_') for name in z.namelist()))
+        with self.assertRaises(HTTPError):self.call('/api/phosphate-example')

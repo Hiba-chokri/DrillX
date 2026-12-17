@@ -1,401 +1,401 @@
-﻿hole_id,sample_id,kind,from_m,to_m,P2O5_pct,origin,lab_name,method,reference,analysis_date,lithology,notes,gamma_U_ppm,gamma_depth_m,source_file,source_sheet,source_sha256
-F1,F1-001,interval,0.0,0.05,0.63,synthetic,,,,,Recouvrement argileux,,3.79,0.025,,,
-F1,F1-002,interval,0.05,0.1,0.54,synthetic,,,,,Recouvrement argileux,,3.54,0.075,,,
-F1,F1-003,interval,0.1,0.15,0.64,synthetic,,,,,Recouvrement argileux,,4.98,0.125,,,
-F1,F1-004,interval,0.15,0.2,0.69,synthetic,,,,,Recouvrement argileux,,4.14,0.175,,,
-F1,F1-005,interval,0.2,0.25,0.69,synthetic,,,,,Recouvrement argileux,,4.4,0.225,,,
-F1,F1-006,interval,0.25,0.3,0.56,synthetic,,,,,Recouvrement argileux,,4.59,0.275,,,
-F1,F1-007,interval,0.3,0.35,0.58,synthetic,,,,,Recouvrement argileux,,3.75,0.325,,,
-F1,F1-008,interval,0.35,0.4,0.71,synthetic,,,,,Recouvrement argileux,,4.21,0.375,,,
-F1,F1-009,interval,0.4,0.45,0.59,synthetic,,,,,Recouvrement argileux,,3.84,0.425,,,
-F1,F1-010,interval,0.45,0.5,0.57,synthetic,,,,,Recouvrement argileux,,4.54,0.475,,,
-F1,F1-011,interval,0.5,0.55,0.58,synthetic,,,,,Recouvrement argileux,,4.47,0.525,,,
-F1,F1-012,interval,0.55,0.6,0.61,synthetic,,,,,Recouvrement argileux,,3.08,0.575,,,
-F1,F1-013,interval,0.6,0.65,0.68,synthetic,,,,,Recouvrement argileux,,3.25,0.625,,,
-F1,F1-014,interval,0.65,0.7,0.66,synthetic,,,,,Recouvrement argileux,,3.46,0.675,,,
-F1,F1-015,interval,0.7,0.75,0.63,synthetic,,,,,Recouvrement argileux,,3.74,0.725,,,
-F1,F1-016,interval,0.75,0.8,0.54,synthetic,,,,,Recouvrement argileux,,4.43,0.775,,,
-F1,F1-017,interval,0.8,0.85,0.59,synthetic,,,,,Recouvrement argileux,,4.43,0.825,,,
-F1,F1-018,interval,0.85,0.9,0.53,synthetic,,,,,Recouvrement argileux,,3.98,0.875,,,
-F1,F1-019,interval,0.9,0.95,0.53,synthetic,,,,,Recouvrement argileux,,5.15,0.925,,,
-F1,F1-020,interval,0.95,1.0,0.57,synthetic,,,,,Recouvrement argileux,,4.72,0.975,,,
-F1,F1-021,interval,1.0,1.05,0.53,synthetic,,,,,Recouvrement argileux,,4.54,1.025,,,
-F1,F1-022,interval,1.05,1.1,0.49,synthetic,,,,,Recouvrement argileux,,3.79,1.075,,,
-F1,F1-023,interval,1.1,1.15,0.52,synthetic,,,,,Recouvrement argileux,,3.75,1.125,,,
-F1,F1-024,interval,1.15,1.2,0.57,synthetic,,,,,Recouvrement argileux,,3.94,1.175,,,
-F1,F1-025,interval,1.2,1.25,1.21,synthetic,,,,,Calcaire marneux,,3.25,1.225,,,
-F1,F1-026,interval,1.25,1.3,1.17,synthetic,,,,,Calcaire marneux,,2.65,1.275,,,
-F1,F1-027,interval,1.3,1.35,1.07,synthetic,,,,,Calcaire marneux,,2.04,1.325,,,
-F1,F1-028,interval,1.35,1.4,1.12,synthetic,,,,,Calcaire marneux,,2.24,1.375,,,
-F1,F1-029,interval,1.4,1.45,1.28,synthetic,,,,,Calcaire marneux,,2.6,1.425,,,
-F1,F1-030,interval,1.45,1.5,1.04,synthetic,,,,,Calcaire marneux,,2.15,1.475,,,
-F1,F1-031,interval,1.5,1.55,1.0,synthetic,,,,,Calcaire marneux,,3.51,1.525,,,
-F1,F1-032,interval,1.55,1.6,1.03,synthetic,,,,,Calcaire marneux,,2.65,1.575,,,
-F1,F1-033,interval,1.6,1.65,0.98,synthetic,,,,,Calcaire marneux,,2.69,1.625,,,
-F1,F1-034,interval,1.65,1.7,1.24,synthetic,,,,,Calcaire marneux,,2.94,1.675,,,
-F1,F1-035,interval,1.7,1.75,1.21,synthetic,,,,,Calcaire marneux,,3.43,1.725,,,
-F1,F1-036,interval,1.75,1.8,1.2,synthetic,,,,,Calcaire marneux,,2.77,1.775,,,
-F1,F1-037,interval,1.8,1.85,1.16,synthetic,,,,,Calcaire marneux,,3.03,1.825,,,
-F1,F1-038,interval,1.85,1.9,1.29,synthetic,,,,,Calcaire marneux,,2.63,1.875,,,
-F1,F1-039,interval,1.9,1.95,1.21,synthetic,,,,,Calcaire marneux,,3.2,1.925,,,
-F1,F1-040,interval,1.95,2.0,1.18,synthetic,,,,,Calcaire marneux,,2.33,1.975,,,
-F1,F1-041,interval,2.0,2.05,1.34,synthetic,,,,,Calcaire marneux,,2.54,2.025,,,
-F1,F1-042,interval,2.05,2.1,1.26,synthetic,,,,,Calcaire marneux,,2.45,2.075,,,
-F1,F1-043,interval,2.1,2.15,1.3,synthetic,,,,,Calcaire marneux,,3.34,2.125,,,
-F1,F1-044,interval,2.15,2.2,1.41,synthetic,,,,,Calcaire marneux,,2.74,2.175,,,
-F1,F1-045,interval,2.2,2.25,1.21,synthetic,,,,,Calcaire marneux,,2.78,2.225,,,
-F1,F1-046,interval,2.25,2.3,1.36,synthetic,,,,,Calcaire marneux,,2.52,2.275,,,
-F1,F1-047,interval,2.3,2.35,1.38,synthetic,,,,,Calcaire marneux,,3.54,2.325,,,
-F1,F1-048,interval,2.35,2.4,1.32,synthetic,,,,,Calcaire marneux,,2.98,2.375,,,
-F1,F1-049,interval,2.4,2.45,1.18,synthetic,,,,,Calcaire marneux,,3.68,2.425,,,
-F1,F1-050,interval,2.45,2.5,1.39,synthetic,,,,,Calcaire marneux,,2.92,2.475,,,
-F1,F1-051,interval,2.5,2.55,1.13,synthetic,,,,,Calcaire marneux,,2.78,2.525,,,
-F1,F1-052,interval,2.55,2.6,1.18,synthetic,,,,,Calcaire marneux,,3.14,2.575,,,
-F1,F1-053,interval,2.6,2.65,1.15,synthetic,,,,,Calcaire marneux,,2.79,2.625,,,
-F1,F1-054,interval,2.65,2.7,1.38,synthetic,,,,,Calcaire marneux,,3.49,2.675,,,
-F1,F1-055,interval,2.7,2.75,1.26,synthetic,,,,,Calcaire marneux,,2.91,2.725,,,
-F1,F1-056,interval,2.75,2.8,1.08,synthetic,,,,,Calcaire marneux,,3.1,2.775,,,
-F1,F1-057,interval,2.8,2.85,1.19,synthetic,,,,,Calcaire marneux,,2.64,2.825,,,
-F1,F1-058,interval,2.85,2.9,1.05,synthetic,,,,,Calcaire marneux,,2.36,2.875,,,
-F1,F1-059,interval,2.9,2.95,1.2,synthetic,,,,,Calcaire marneux,,3.37,2.925,,,
-F1,F1-060,interval,2.95,3.0,1.1,synthetic,,,,,Calcaire marneux,,2.85,2.975,,,
-F1,F1-061,interval,3.0,3.05,1.32,synthetic,,,,,Calcaire marneux,,3.09,3.025,,,
-F1,F1-062,interval,3.05,3.1,1.05,synthetic,,,,,Calcaire marneux,,3.5,3.075,,,
-F1,F1-063,interval,3.1,3.15,0.99,synthetic,,,,,Calcaire marneux,,2.82,3.125,,,
-F1,F1-064,interval,3.15,3.2,0.96,synthetic,,,,,Calcaire marneux,,3.18,3.175,,,
-F1,F1-065,interval,3.2,3.25,1.13,synthetic,,,,,Calcaire marneux,,3.36,3.225,,,
-F1,F1-066,interval,3.25,3.3,1.21,synthetic,,,,,Calcaire marneux,,3.07,3.275,,,
-F1,F1-067,interval,3.3,3.35,1.07,synthetic,,,,,Calcaire marneux,,3.8,3.325,,,
-F1,F1-068,interval,3.35,3.4,0.95,synthetic,,,,,Calcaire marneux,,2.73,3.375,,,
-F1,F1-069,interval,3.4,3.45,1.14,synthetic,,,,,Calcaire marneux,,2.82,3.425,,,
-F1,F1-070,interval,3.45,3.5,1.15,synthetic,,,,,Calcaire marneux,,3.39,3.475,,,
-F1,F1-071,interval,3.5,3.55,1.18,synthetic,,,,,Calcaire marneux,,2.25,3.525,,,
-F1,F1-072,interval,3.55,3.6,1.22,synthetic,,,,,Calcaire marneux,,2.58,3.575,,,
-F1,F1-073,interval,3.6,3.65,1.33,synthetic,,,,,Calcaire marneux,,2.21,3.625,,,
-F1,F1-074,interval,3.65,3.7,1.07,synthetic,,,,,Calcaire marneux,,2.56,3.675,,,
-F1,F1-075,interval,3.7,3.75,1.27,synthetic,,,,,Calcaire marneux,,2.57,3.725,,,
-F1,F1-076,interval,3.75,3.8,1.28,synthetic,,,,,Calcaire marneux,,2.71,3.775,,,
-F1,F1-077,interval,3.8,3.85,13.29,synthetic,,,,,Marne phosphatée,,32.58,3.825,,,
-F1,F1-078,interval,3.85,3.9,12.7,synthetic,,,,,Marne phosphatée,,22.03,3.875,,,
-F1,F1-079,interval,3.9,3.95,10.5,synthetic,,,,,Marne phosphatée,,31.79,3.925,,,
-F1,F1-080,interval,3.95,4.0,12.8,synthetic,,,,,Marne phosphatée,,34.86,3.975,,,
-F1,F1-081,interval,4.0,4.05,13.36,synthetic,,,,,Marne phosphatée,,33.11,4.025,,,
-F1,F1-082,interval,4.05,4.1,11.77,synthetic,,,,,Marne phosphatée,,34.93,4.075,,,
-F1,F1-083,interval,4.1,4.15,13.36,synthetic,,,,,Marne phosphatée,,29.05,4.125,,,
-F1,F1-084,interval,4.15,4.2,10.38,synthetic,,,,,Marne phosphatée,,31.21,4.175,,,
-F1,F1-085,interval,4.2,4.25,11.63,synthetic,,,,,Marne phosphatée,,32.86,4.225,,,
-F1,F1-086,interval,4.25,4.3,11.0,synthetic,,,,,Marne phosphatée,,32.99,4.275,,,
-F1,F1-087,interval,4.3,4.35,12.47,synthetic,,,,,Marne phosphatée,,27.86,4.325,,,
-F1,F1-088,interval,4.35,4.4,13.12,synthetic,,,,,Marne phosphatée,,27.68,4.375,,,
-F1,F1-089,interval,4.4,4.45,12.82,synthetic,,,,,Marne phosphatée,,27.62,4.425,,,
-F1,F1-090,interval,4.45,4.5,13.45,synthetic,,,,,Marne phosphatée,,27.76,4.475,,,
-F1,F1-091,interval,4.5,4.55,12.71,synthetic,,,,,Marne phosphatée,,28.32,4.525,,,
-F1,F1-092,interval,4.55,4.6,11.65,synthetic,,,,,Marne phosphatée,,31.02,4.575,,,
-F1,F1-093,interval,4.6,4.65,12.98,synthetic,,,,,Marne phosphatée,,30.64,4.625,,,
-F1,F1-094,interval,4.65,4.7,10.36,synthetic,,,,,Marne phosphatée,,24.19,4.675,,,
-F1,F1-095,interval,4.7,4.75,12.72,synthetic,,,,,Marne phosphatée,,24.66,4.725,,,
-F1,F1-096,interval,4.75,4.8,9.96,synthetic,,,,,Marne phosphatée,,34.06,4.775,,,
-F1,F1-097,interval,4.8,4.85,11.54,synthetic,,,,,Marne phosphatée,,30.68,4.825,,,
-F1,F1-098,interval,4.85,4.9,8.96,synthetic,,,,,Marne phosphatée,,29.43,4.875,,,
-F1,F1-099,interval,4.9,4.95,8.81,synthetic,,,,,Marne phosphatée,,29.37,4.925,,,
-F1,F1-100,interval,4.95,5.0,11.08,synthetic,,,,,Marne phosphatée,,31.69,4.975,,,
-F1,F1-101,interval,5.0,5.05,12.06,synthetic,,,,,Marne phosphatée,,33.68,5.025,,,
-F1,F1-102,interval,5.05,5.1,9.43,synthetic,,,,,Marne phosphatée,,30.62,5.075,,,
-F1,F1-103,interval,5.1,5.15,10.04,synthetic,,,,,Marne phosphatée,,27.25,5.125,,,
-F1,F1-104,interval,5.15,5.2,9.54,synthetic,,,,,Marne phosphatée,,26.12,5.175,,,
-F1,F1-105,interval,5.2,5.25,10.94,synthetic,,,,,Marne phosphatée,,20.36,5.225,,,
-F1,F1-106,interval,5.25,5.3,10.7,synthetic,,,,,Marne phosphatée,,21.46,5.275,,,
-F1,F1-107,interval,5.3,5.35,10.3,synthetic,,,,,Marne phosphatée,,28.78,5.325,,,
-F1,F1-108,interval,5.35,5.4,11.56,synthetic,,,,,Marne phosphatée,,32.75,5.375,,,
-F1,F1-109,interval,5.4,5.45,10.1,synthetic,,,,,Marne phosphatée,,29.81,5.425,,,
-F1,F1-110,interval,5.45,5.5,10.83,synthetic,,,,,Marne phosphatée,,30.68,5.475,,,
-F1,F1-111,interval,5.5,5.55,11.04,synthetic,,,,,Marne phosphatée,,27.23,5.525,,,
-F1,F1-112,interval,5.55,5.6,11.57,synthetic,,,,,Marne phosphatée,,27.85,5.575,,,
-F1,F1-113,interval,5.6,5.65,11.49,synthetic,,,,,Marne phosphatée,,35.53,5.625,,,
-F1,F1-114,interval,5.65,5.7,11.77,synthetic,,,,,Marne phosphatée,,31.18,5.675,,,
-F1,F1-115,interval,5.7,5.75,10.28,synthetic,,,,,Marne phosphatée,,24.46,5.725,,,
-F1,F1-116,interval,5.75,5.8,12.36,synthetic,,,,,Marne phosphatée,,29.17,5.775,,,
-F1,F1-117,interval,5.8,5.85,13.31,synthetic,,,,,Marne phosphatée,,21.09,5.825,,,
-F1,F1-118,interval,5.85,5.9,10.31,synthetic,,,,,Marne phosphatée,,30.97,5.875,,,
-F1,F1-119,interval,5.9,5.95,13.64,synthetic,,,,,Marne phosphatée,,26.69,5.925,,,
-F1,F1-120,interval,5.95,6.0,11.92,synthetic,,,,,Marne phosphatée,,20.75,5.975,,,
-F1,F1-121,interval,6.0,6.05,10.57,synthetic,,,,,Marne phosphatée,,29.5,6.025,,,
-F1,F1-122,interval,6.05,6.1,11.85,synthetic,,,,,Marne phosphatée,,23.95,6.075,,,
-F1,F1-123,interval,6.1,6.15,13.42,synthetic,,,,,Marne phosphatée,,26.72,6.125,,,
-F1,F1-124,interval,6.15,6.2,10.21,synthetic,,,,,Marne phosphatée,,22.69,6.175,,,
-F1,F1-125,interval,6.2,6.25,10.79,synthetic,,,,,Marne phosphatée,,31.97,6.225,,,
-F1,F1-126,interval,6.25,6.3,11.11,synthetic,,,,,Marne phosphatée,,34.7,6.275,,,
-F1,F1-127,interval,6.3,6.35,11.38,synthetic,,,,,Marne phosphatée,,32.38,6.325,,,
-F1,F1-128,interval,6.35,6.4,10.85,synthetic,,,,,Marne phosphatée,,37.04,6.375,,,
-F1,F1-129,interval,6.4,6.45,29.63,synthetic,,,,,Phosphorite,,98.74,6.425,,,
-F1,F1-130,interval,6.45,6.5,25.91,synthetic,,,,,Phosphorite,,97.27,6.475,,,
-F1,F1-131,interval,6.5,6.55,27.9,synthetic,,,,,Phosphorite,,92.09,6.525,,,
-F1,F1-132,interval,6.55,6.6,29.37,synthetic,,,,,Phosphorite,,78.72,6.575,,,
-F1,F1-133,interval,6.6,6.65,31.28,synthetic,,,,,Phosphorite,,69.6,6.625,,,
-F1,F1-134,interval,6.65,6.7,27.31,synthetic,,,,,Phosphorite,,88.14,6.675,,,
-F1,F1-135,interval,6.7,6.75,29.75,synthetic,,,,,Phosphorite,,67.8,6.725,,,
-F1,F1-136,interval,6.75,6.8,21.85,synthetic,,,,,Phosphorite,,72.0,6.775,,,
-F1,F1-137,interval,6.8,6.85,26.07,synthetic,,,,,Phosphorite,,56.82,6.825,,,
-F1,F1-138,interval,6.85,6.9,24.39,synthetic,,,,,Phosphorite,,70.55,6.875,,,
-F1,F1-139,interval,6.9,6.95,21.66,synthetic,,,,,Phosphorite,,80.33,6.925,,,
-F1,F1-140,interval,6.95,7.0,25.53,synthetic,,,,,Phosphorite,,91.37,6.975,,,
-F1,F1-141,interval,7.0,7.05,27.23,synthetic,,,,,Phosphorite,,80.07,7.025,,,
-F1,F1-142,interval,7.05,7.1,28.82,synthetic,,,,,Phosphorite,,98.92,7.075,,,
-F1,F1-143,interval,7.1,7.15,21.92,synthetic,,,,,Phosphorite,,85.06,7.125,,,
-F1,F1-144,interval,7.15,7.2,28.57,synthetic,,,,,Phosphorite,,101.26,7.175,,,
-F1,F1-145,interval,7.2,7.25,26.21,synthetic,,,,,Phosphorite,,71.58,7.225,,,
-F1,F1-146,interval,7.25,7.3,27.82,synthetic,,,,,Phosphorite,,72.7,7.275,,,
-F1,F1-147,interval,7.3,7.35,27.4,synthetic,,,,,Phosphorite,,73.73,7.325,,,
-F1,F1-148,interval,7.35,7.4,25.85,synthetic,,,,,Phosphorite,,89.19,7.375,,,
-F1,F1-149,interval,7.4,7.45,28.44,synthetic,,,,,Phosphorite,,80.09,7.425,,,
-F1,F1-150,interval,7.45,7.5,27.82,synthetic,,,,,Phosphorite,,65.96,7.475,,,
-F1,F1-151,interval,7.5,7.55,26.83,synthetic,,,,,Phosphorite,,59.55,7.525,,,
-F1,F1-152,interval,7.55,7.6,26.36,synthetic,,,,,Phosphorite,,73.01,7.575,,,
-F1,F1-153,interval,7.6,7.65,29.9,synthetic,,,,,Phosphorite,,78.65,7.625,,,
-F1,F1-154,interval,7.65,7.7,26.8,synthetic,,,,,Phosphorite,,78.78,7.675,,,
-F1,F1-155,interval,7.7,7.75,33.58,synthetic,,,,,Phosphorite,,93.94,7.725,,,
-F1,F1-156,interval,7.75,7.8,26.55,synthetic,,,,,Phosphorite,,76.99,7.775,,,
-F1,F1-157,interval,7.8,7.85,32.52,synthetic,,,,,Phosphorite,,92.36,7.825,,,
-F1,F1-158,interval,7.85,7.9,26.14,synthetic,,,,,Phosphorite,,77.3,7.875,,,
-F1,F1-159,interval,7.9,7.95,32.53,synthetic,,,,,Phosphorite,,96.77,7.925,,,
-F1,F1-160,interval,7.95,8.0,30.43,synthetic,,,,,Phosphorite,,76.04,7.975,,,
-F1,F1-161,interval,8.0,8.05,29.5,synthetic,,,,,Phosphorite,,90.21,8.025,,,
-F1,F1-162,interval,8.05,8.1,25.66,synthetic,,,,,Phosphorite,,74.39,8.075,,,
-F1,F1-163,interval,8.1,8.15,31.06,synthetic,,,,,Phosphorite,,62.09,8.125,,,
-F1,F1-164,interval,8.15,8.2,30.11,synthetic,,,,,Phosphorite,,79.73,8.175,,,
-F1,F1-165,interval,8.2,8.25,27.2,synthetic,,,,,Phosphorite,,82.78,8.225,,,
-F1,F1-166,interval,8.25,8.3,28.2,synthetic,,,,,Phosphorite,,67.45,8.275,,,
-F1,F1-167,interval,8.3,8.35,24.03,synthetic,,,,,Phosphorite,,69.15,8.325,,,
-F1,F1-168,interval,8.35,8.4,31.97,synthetic,,,,,Phosphorite,,78.74,8.375,,,
-F1,F1-169,interval,8.4,8.45,30.28,synthetic,,,,,Phosphorite,,68.7,8.425,,,
-F1,F1-170,interval,8.45,8.5,28.67,synthetic,,,,,Phosphorite,,78.22,8.475,,,
-F1,F1-171,interval,8.5,8.55,23.15,synthetic,,,,,Phosphorite,,96.41,8.525,,,
-F1,F1-172,interval,8.55,8.6,29.12,synthetic,,,,,Phosphorite,,93.48,8.575,,,
-F1,F1-173,interval,8.6,8.65,26.02,synthetic,,,,,Phosphorite,,103.99,8.625,,,
-F1,F1-174,interval,8.65,8.7,27.29,synthetic,,,,,Phosphorite,,95.76,8.675,,,
-F1,F1-175,interval,8.7,8.75,27.26,synthetic,,,,,Phosphorite,,89.2,8.725,,,
-F1,F1-176,interval,8.75,8.8,27.58,synthetic,,,,,Phosphorite,,72.75,8.775,,,
-F1,F1-177,interval,8.8,8.85,23.32,synthetic,,,,,Phosphorite,,74.16,8.825,,,
-F1,F1-178,interval,8.85,8.9,28.94,synthetic,,,,,Phosphorite,,90.36,8.875,,,
-F1,F1-179,interval,8.9,8.95,26.33,synthetic,,,,,Phosphorite,,88.71,8.925,,,
-F1,F1-180,interval,8.95,9.0,22.51,synthetic,,,,,Phosphorite,,73.98,8.975,,,
-F1,F1-181,interval,9.0,9.05,26.92,synthetic,,,,,Phosphorite,,54.28,9.025,,,
-F1,F1-182,interval,9.05,9.1,28.21,synthetic,,,,,Phosphorite,,74.46,9.075,,,
-F1,F1-183,interval,9.1,9.15,27.02,synthetic,,,,,Phosphorite,,58.3,9.125,,,
-F1,F1-184,interval,9.15,9.2,27.66,synthetic,,,,,Phosphorite,,85.09,9.175,,,
-F1,F1-185,interval,9.2,9.25,0.89,synthetic,,,,,Calcaire,,2.95,9.225,,,
-F1,F1-186,interval,9.25,9.3,0.96,synthetic,,,,,Calcaire,,3.01,9.275,,,
-F1,F1-187,interval,9.3,9.35,1.0,synthetic,,,,,Calcaire,,3.37,9.325,,,
-F1,F1-188,interval,9.35,9.4,1.15,synthetic,,,,,Calcaire,,3.27,9.375,,,
-F1,F1-189,interval,9.4,9.45,1.17,synthetic,,,,,Calcaire,,3.3,9.425,,,
-F1,F1-190,interval,9.45,9.5,1.18,synthetic,,,,,Calcaire,,3.24,9.475,,,
-F1,F1-191,interval,9.5,9.55,0.91,synthetic,,,,,Calcaire,,3.66,9.525,,,
-F1,F1-192,interval,9.55,9.6,0.95,synthetic,,,,,Calcaire,,3.51,9.575,,,
-F1,F1-193,interval,9.6,9.65,1.11,synthetic,,,,,Calcaire,,2.5,9.625,,,
-F1,F1-194,interval,9.65,9.7,1.21,synthetic,,,,,Calcaire,,3.2,9.675,,,
-F1,F1-195,interval,9.7,9.75,0.97,synthetic,,,,,Calcaire,,2.35,9.725,,,
-F1,F1-196,interval,9.75,9.8,1.15,synthetic,,,,,Calcaire,,2.8,9.775,,,
-F1,F1-197,interval,9.8,9.85,0.97,synthetic,,,,,Calcaire,,3.25,9.825,,,
-F1,F1-198,interval,9.85,9.9,0.92,synthetic,,,,,Calcaire,,3.35,9.875,,,
-F1,F1-199,interval,9.9,9.95,0.92,synthetic,,,,,Calcaire,,3.01,9.925,,,
-F1,F1-200,interval,9.95,10.0,1.06,synthetic,,,,,Calcaire,,3.65,9.975,,,
-F1,F1-201,interval,10.0,10.05,1.08,synthetic,,,,,Calcaire,,3.4,10.025,,,
-F1,F1-202,interval,10.05,10.1,0.92,synthetic,,,,,Calcaire,,3.49,10.075,,,
-F1,F1-203,interval,10.1,10.15,1.02,synthetic,,,,,Calcaire,,3.63,10.125,,,
-F1,F1-204,interval,10.15,10.2,0.91,synthetic,,,,,Calcaire,,3.18,10.175,,,
-F1,F1-205,interval,10.2,10.25,0.88,synthetic,,,,,Calcaire,,3.86,10.225,,,
-F1,F1-206,interval,10.25,10.3,0.93,synthetic,,,,,Calcaire,,2.85,10.275,,,
-F1,F1-207,interval,10.3,10.35,1.07,synthetic,,,,,Calcaire,,3.09,10.325,,,
-F1,F1-208,interval,10.35,10.4,1.01,synthetic,,,,,Calcaire,,3.3,10.375,,,
-F1,F1-209,interval,10.4,10.45,0.97,synthetic,,,,,Calcaire,,2.62,10.425,,,
-F1,F1-210,interval,10.45,10.5,0.94,synthetic,,,,,Calcaire,,3.02,10.475,,,
-F1,F1-211,interval,10.5,10.55,0.93,synthetic,,,,,Calcaire,,2.25,10.525,,,
-F1,F1-212,interval,10.55,10.6,0.83,synthetic,,,,,Calcaire,,3.36,10.575,,,
-F1,F1-213,interval,10.6,10.65,0.95,synthetic,,,,,Calcaire,,2.84,10.625,,,
-F1,F1-214,interval,10.65,10.7,0.81,synthetic,,,,,Calcaire,,2.57,10.675,,,
-F1,F1-215,interval,10.7,10.75,0.93,synthetic,,,,,Calcaire,,2.27,10.725,,,
-F1,F1-216,interval,10.75,10.8,0.84,synthetic,,,,,Calcaire,,3.08,10.775,,,
-F1,F1-217,interval,10.8,10.85,0.93,synthetic,,,,,Calcaire,,2.97,10.825,,,
-F1,F1-218,interval,10.85,10.9,0.91,synthetic,,,,,Calcaire,,3.82,10.875,,,
-F1,F1-219,interval,10.9,10.95,0.87,synthetic,,,,,Calcaire,,3.55,10.925,,,
-F1,F1-220,interval,10.95,11.0,1.03,synthetic,,,,,Calcaire,,3.18,10.975,,,
-F1,F1-221,interval,11.0,11.05,1.01,synthetic,,,,,Calcaire,,3.76,11.025,,,
-F1,F1-222,interval,11.05,11.1,1.09,synthetic,,,,,Calcaire,,3.54,11.075,,,
-F1,F1-223,interval,11.1,11.15,1.03,synthetic,,,,,Calcaire,,3.11,11.125,,,
-F1,F1-224,interval,11.15,11.2,1.12,synthetic,,,,,Calcaire,,2.27,11.175,,,
-F1,F1-225,interval,11.2,11.25,1.07,synthetic,,,,,Calcaire,,2.64,11.225,,,
-F1,F1-226,interval,11.25,11.3,0.96,synthetic,,,,,Calcaire,,2.32,11.275,,,
-F1,F1-227,interval,11.3,11.35,1.0,synthetic,,,,,Calcaire,,2.9,11.325,,,
-F1,F1-228,interval,11.35,11.4,1.04,synthetic,,,,,Calcaire,,2.11,11.375,,,
-F1,F1-229,interval,11.4,11.45,0.95,synthetic,,,,,Calcaire,,2.89,11.425,,,
-F1,F1-230,interval,11.45,11.5,1.04,synthetic,,,,,Calcaire,,3.29,11.475,,,
-F1,F1-231,interval,11.5,11.55,0.93,synthetic,,,,,Calcaire,,3.59,11.525,,,
-F1,F1-232,interval,11.55,11.6,0.98,synthetic,,,,,Calcaire,,2.91,11.575,,,
-F1,F1-233,interval,11.6,11.65,1.09,synthetic,,,,,Calcaire,,3.82,11.625,,,
-F1,F1-234,interval,11.65,11.7,1.11,synthetic,,,,,Calcaire,,2.87,11.675,,,
-F1,F1-235,interval,11.7,11.75,1.06,synthetic,,,,,Calcaire,,3.34,11.725,,,
-F1,F1-236,interval,11.75,11.8,1.09,synthetic,,,,,Calcaire,,3.05,11.775,,,
-F1,F1-237,interval,11.8,11.85,1.19,synthetic,,,,,Calcaire,,3.27,11.825,,,
-F1,F1-238,interval,11.85,11.9,1.19,synthetic,,,,,Calcaire,,2.73,11.875,,,
-F1,F1-239,interval,11.9,11.95,1.05,synthetic,,,,,Calcaire,,2.67,11.925,,,
-F1,F1-240,interval,11.95,12.0,1.06,synthetic,,,,,Calcaire,,2.32,11.975,,,
-F1,F1-241,interval,12.0,12.05,2.57,synthetic,,,,,Marne,,3.55,12.025,,,
-F1,F1-242,interval,12.05,12.1,2.71,synthetic,,,,,Marne,,3.83,12.075,,,
-F1,F1-243,interval,12.1,12.15,2.51,synthetic,,,,,Marne,,4.11,12.125,,,
-F1,F1-244,interval,12.15,12.2,2.69,synthetic,,,,,Marne,,5.62,12.175,,,
-F1,F1-245,interval,12.2,12.25,2.68,synthetic,,,,,Marne,,4.06,12.225,,,
-F1,F1-246,interval,12.25,12.3,2.32,synthetic,,,,,Marne,,5.75,12.275,,,
-F1,F1-247,interval,12.3,12.35,2.27,synthetic,,,,,Marne,,5.45,12.325,,,
-F1,F1-248,interval,12.35,12.4,2.17,synthetic,,,,,Marne,,4.47,12.375,,,
-F1,F1-249,interval,12.4,12.45,2.68,synthetic,,,,,Marne,,6.27,12.425,,,
-F1,F1-250,interval,12.45,12.5,2.16,synthetic,,,,,Marne,,5.9,12.475,,,
-F1,F1-251,interval,12.5,12.55,2.37,synthetic,,,,,Marne,,4.87,12.525,,,
-F1,F1-252,interval,12.55,12.6,2.51,synthetic,,,,,Marne,,6.03,12.575,,,
-F1,F1-253,interval,12.6,12.65,2.8,synthetic,,,,,Marne,,4.72,12.625,,,
-F1,F1-254,interval,12.65,12.7,2.34,synthetic,,,,,Marne,,4.65,12.675,,,
-F1,F1-255,interval,12.7,12.75,2.51,synthetic,,,,,Marne,,3.9,12.725,,,
-F1,F1-256,interval,12.75,12.8,2.3,synthetic,,,,,Marne,,4.46,12.775,,,
-F1,F1-257,interval,12.8,12.85,2.37,synthetic,,,,,Marne,,4.82,12.825,,,
-F1,F1-258,interval,12.85,12.9,2.36,synthetic,,,,,Marne,,3.62,12.875,,,
-F1,F1-259,interval,12.9,12.95,2.59,synthetic,,,,,Marne,,5.05,12.925,,,
-F1,F1-260,interval,12.95,13.0,2.33,synthetic,,,,,Marne,,4.45,12.975,,,
-F1,F1-261,interval,13.0,13.05,2.49,synthetic,,,,,Marne,,4.08,13.025,,,
-F1,F1-262,interval,13.05,13.1,3.02,synthetic,,,,,Marne,,5.72,13.075,,,
-F1,F1-263,interval,13.1,13.15,2.56,synthetic,,,,,Marne,,4.6,13.125,,,
-F1,F1-264,interval,13.15,13.2,3.05,synthetic,,,,,Marne,,4.33,13.175,,,
-F1,F1-265,interval,13.2,13.25,2.36,synthetic,,,,,Marne,,6.57,13.225,,,
-F1,F1-266,interval,13.25,13.3,2.72,synthetic,,,,,Marne,,5.91,13.275,,,
-F1,F1-267,interval,13.3,13.35,2.83,synthetic,,,,,Marne,,5.8,13.325,,,
-F1,F1-268,interval,13.35,13.4,2.8,synthetic,,,,,Marne,,6.19,13.375,,,
-F1,F1-269,interval,13.4,13.45,2.45,synthetic,,,,,Marne,,4.08,13.425,,,
-F1,F1-270,interval,13.45,13.5,2.55,synthetic,,,,,Marne,,5.48,13.475,,,
-F1,F1-271,interval,13.5,13.55,2.76,synthetic,,,,,Marne,,5.18,13.525,,,
-F1,F1-272,interval,13.55,13.6,2.63,synthetic,,,,,Marne,,4.01,13.575,,,
-F1,F1-273,interval,13.6,13.65,3.16,synthetic,,,,,Marne,,4.74,13.625,,,
-F1,F1-274,interval,13.65,13.7,2.53,synthetic,,,,,Marne,,4.0,13.675,,,
-F1,F1-275,interval,13.7,13.75,2.62,synthetic,,,,,Marne,,4.09,13.725,,,
-F1,F1-276,interval,13.75,13.8,2.99,synthetic,,,,,Marne,,5.15,13.775,,,
-F1,F1-277,interval,13.8,13.85,2.7,synthetic,,,,,Marne,,4.1,13.825,,,
-F1,F1-278,interval,13.85,13.9,2.97,synthetic,,,,,Marne,,6.27,13.875,,,
-F1,F1-279,interval,13.9,13.95,2.91,synthetic,,,,,Marne,,5.41,13.925,,,
-F1,F1-280,interval,13.95,14.0,2.74,synthetic,,,,,Marne,,5.46,13.975,,,
-F1,F1-281,interval,14.0,14.05,2.26,synthetic,,,,,Marne,,4.52,14.025,,,
-F1,F1-282,interval,14.05,14.1,2.09,synthetic,,,,,Marne,,4.58,14.075,,,
-F1,F1-283,interval,14.1,14.15,2.51,synthetic,,,,,Marne,,5.6,14.125,,,
-F1,F1-284,interval,14.15,14.2,2.09,synthetic,,,,,Marne,,4.46,14.175,,,
-F1,F1-285,interval,14.2,14.25,2.78,synthetic,,,,,Marne,,4.05,14.225,,,
-F1,F1-286,interval,14.25,14.3,2.76,synthetic,,,,,Marne,,4.55,14.275,,,
-F1,F1-287,interval,14.3,14.35,2.5,synthetic,,,,,Marne,,3.81,14.325,,,
-F1,F1-288,interval,14.35,14.4,2.74,synthetic,,,,,Marne,,4.86,14.375,,,
-F1,F1-289,interval,14.4,14.45,2.59,synthetic,,,,,Marne,,3.91,14.425,,,
-F1,F1-290,interval,14.45,14.5,2.19,synthetic,,,,,Marne,,3.89,14.475,,,
-F1,F1-291,interval,14.5,14.55,2.71,synthetic,,,,,Marne,,4.47,14.525,,,
-F1,F1-292,interval,14.55,14.6,2.34,synthetic,,,,,Marne,,4.25,14.575,,,
-F1,F1-293,interval,14.6,14.65,2.27,synthetic,,,,,Marne,,4.54,14.625,,,
-F1,F1-294,interval,14.65,14.7,2.18,synthetic,,,,,Marne,,4.59,14.675,,,
-F1,F1-295,interval,14.7,14.75,2.33,synthetic,,,,,Marne,,4.97,14.725,,,
-F1,F1-296,interval,14.75,14.8,2.77,synthetic,,,,,Marne,,4.49,14.775,,,
-F1,F1-297,interval,14.8,14.85,2.34,synthetic,,,,,Marne,,5.5,14.825,,,
-F1,F1-298,interval,14.85,14.9,2.45,synthetic,,,,,Marne,,5.93,14.875,,,
-F1,F1-299,interval,14.9,14.95,2.76,synthetic,,,,,Marne,,6.13,14.925,,,
-F1,F1-300,interval,14.95,15.0,3.03,synthetic,,,,,Marne,,4.75,14.975,,,
-F1,F1-301,interval,15.0,15.05,3.01,synthetic,,,,,Marne,,4.72,15.025,,,
-F1,F1-302,interval,15.05,15.1,2.65,synthetic,,,,,Marne,,5.29,15.075,,,
-F1,F1-303,interval,15.1,15.15,26.14,synthetic,,,,,Phosphorite,,69.36,15.125,,,
-F1,F1-304,interval,15.15,15.2,23.14,synthetic,,,,,Phosphorite,,46.42,15.175,,,
-F1,F1-305,interval,15.2,15.25,25.14,synthetic,,,,,Phosphorite,,46.47,15.225,,,
-F1,F1-306,interval,15.25,15.3,22.58,synthetic,,,,,Phosphorite,,72.86,15.275,,,
-F1,F1-307,interval,15.3,15.35,21.69,synthetic,,,,,Phosphorite,,63.5,15.325,,,
-F1,F1-308,interval,15.35,15.4,27.36,synthetic,,,,,Phosphorite,,69.37,15.375,,,
-F1,F1-309,interval,15.4,15.45,21.66,synthetic,,,,,Phosphorite,,76.74,15.425,,,
-F1,F1-310,interval,15.45,15.5,26.2,synthetic,,,,,Phosphorite,,82.53,15.475,,,
-F1,F1-311,interval,15.5,15.55,24.19,synthetic,,,,,Phosphorite,,61.94,15.525,,,
-F1,F1-312,interval,15.55,15.6,23.13,synthetic,,,,,Phosphorite,,61.19,15.575,,,
-F1,F1-313,interval,15.6,15.65,22.46,synthetic,,,,,Phosphorite,,75.91,15.625,,,
-F1,F1-314,interval,15.65,15.7,23.61,synthetic,,,,,Phosphorite,,66.39,15.675,,,
-F1,F1-315,interval,15.7,15.75,22.02,synthetic,,,,,Phosphorite,,62.04,15.725,,,
-F1,F1-316,interval,15.75,15.8,20.1,synthetic,,,,,Phosphorite,,52.01,15.775,,,
-F1,F1-317,interval,15.8,15.85,22.51,synthetic,,,,,Phosphorite,,60.41,15.825,,,
-F1,F1-318,interval,15.85,15.9,20.91,synthetic,,,,,Phosphorite,,50.48,15.875,,,
-F1,F1-319,interval,15.9,15.95,25.41,synthetic,,,,,Phosphorite,,66.78,15.925,,,
-F1,F1-320,interval,15.95,16.0,24.35,synthetic,,,,,Phosphorite,,58.34,15.975,,,
-F1,F1-321,interval,16.0,16.05,18.06,synthetic,,,,,Phosphorite,,63.23,16.025,,,
-F1,F1-322,interval,16.05,16.1,18.89,synthetic,,,,,Phosphorite,,57.9,16.075,,,
-F1,F1-323,interval,16.1,16.15,19.32,synthetic,,,,,Phosphorite,,58.53,16.125,,,
-F1,F1-324,interval,16.15,16.2,21.18,synthetic,,,,,Phosphorite,,66.25,16.175,,,
-F1,F1-325,interval,16.2,16.25,24.48,synthetic,,,,,Phosphorite,,76.41,16.225,,,
-F1,F1-326,interval,16.25,16.3,21.9,synthetic,,,,,Phosphorite,,79.1,16.275,,,
-F1,F1-327,interval,16.3,16.35,19.59,synthetic,,,,,Phosphorite,,83.83,16.325,,,
-F1,F1-328,interval,16.35,16.4,19.14,synthetic,,,,,Phosphorite,,57.22,16.375,,,
-F1,F1-329,interval,16.4,16.45,24.14,synthetic,,,,,Phosphorite,,77.31,16.425,,,
-F1,F1-330,interval,16.45,16.5,20.14,synthetic,,,,,Phosphorite,,71.87,16.475,,,
-F1,F1-331,interval,16.5,16.55,24.81,synthetic,,,,,Phosphorite,,52.68,16.525,,,
-F1,F1-332,interval,16.55,16.6,20.99,synthetic,,,,,Phosphorite,,74.85,16.575,,,
-F1,F1-333,interval,16.6,16.65,21.87,synthetic,,,,,Phosphorite,,61.3,16.625,,,
-F1,F1-334,interval,16.65,16.7,22.87,synthetic,,,,,Phosphorite,,52.08,16.675,,,
-F1,F1-335,interval,16.7,16.75,20.18,synthetic,,,,,Phosphorite,,54.11,16.725,,,
-F1,F1-336,interval,16.75,16.8,25.74,synthetic,,,,,Phosphorite,,67.92,16.775,,,
-F1,F1-337,interval,16.8,16.85,25.16,synthetic,,,,,Phosphorite,,67.59,16.825,,,
-F1,F1-338,interval,16.85,16.9,22.01,synthetic,,,,,Phosphorite,,64.23,16.875,,,
-F1,F1-339,interval,16.9,16.95,21.45,synthetic,,,,,Phosphorite,,63.97,16.925,,,
-F1,F1-340,interval,16.95,17.0,27.13,synthetic,,,,,Phosphorite,,80.36,16.975,,,
-F1,F1-341,interval,17.0,17.05,26.89,synthetic,,,,,Phosphorite,,60.59,17.025,,,
-F1,F1-342,interval,17.05,17.1,26.22,synthetic,,,,,Phosphorite,,74.46,17.075,,,
-F1,F1-343,interval,17.1,17.15,23.14,synthetic,,,,,Phosphorite,,62.49,17.125,,,
-F1,F1-344,interval,17.15,17.2,27.7,synthetic,,,,,Phosphorite,,67.0,17.175,,,
-F1,F1-345,interval,17.2,17.25,25.57,synthetic,,,,,Phosphorite,,54.86,17.225,,,
-F1,F1-346,interval,17.25,17.3,26.26,synthetic,,,,,Phosphorite,,69.06,17.275,,,
-F1,F1-347,interval,17.3,17.35,27.59,synthetic,,,,,Phosphorite,,57.07,17.325,,,
-F1,F1-348,interval,17.35,17.4,22.47,synthetic,,,,,Phosphorite,,44.54,17.375,,,
-F1,F1-349,interval,17.4,17.45,24.11,synthetic,,,,,Phosphorite,,57.68,17.425,,,
-F1,F1-350,interval,17.45,17.5,20.8,synthetic,,,,,Phosphorite,,44.61,17.475,,,
-F1,F1-351,interval,17.5,17.55,22.66,synthetic,,,,,Phosphorite,,61.74,17.525,,,
-F1,F1-352,interval,17.55,17.6,19.48,synthetic,,,,,Phosphorite,,72.94,17.575,,,
-F1,F1-353,interval,17.6,17.65,2.05,synthetic,,,,,Calcaire marneux,,4.41,17.625,,,
-F1,F1-354,interval,17.65,17.7,1.63,synthetic,,,,,Calcaire marneux,,5.95,17.675,,,
-F1,F1-355,interval,17.7,17.75,1.89,synthetic,,,,,Calcaire marneux,,6.16,17.725,,,
-F1,F1-356,interval,17.75,17.8,2.21,synthetic,,,,,Calcaire marneux,,5.79,17.775,,,
-F1,F1-357,interval,17.8,17.85,2.09,synthetic,,,,,Calcaire marneux,,6.63,17.825,,,
-F1,F1-358,interval,17.85,17.9,1.62,synthetic,,,,,Calcaire marneux,,6.61,17.875,,,
-F1,F1-359,interval,17.9,17.95,2.07,synthetic,,,,,Calcaire marneux,,6.4,17.925,,,
-F1,F1-360,interval,17.95,18.0,2.06,synthetic,,,,,Calcaire marneux,,4.96,17.975,,,
-F1,F1-361,interval,18.0,18.05,1.82,synthetic,,,,,Calcaire marneux,,5.53,18.025,,,
-F1,F1-362,interval,18.05,18.1,2.06,synthetic,,,,,Calcaire marneux,,5.27,18.075,,,
-F1,F1-363,interval,18.1,18.15,2.05,synthetic,,,,,Calcaire marneux,,4.71,18.125,,,
-F1,F1-364,interval,18.15,18.2,2.0,synthetic,,,,,Calcaire marneux,,5.12,18.175,,,
-F1,F1-365,interval,18.2,18.25,2.05,synthetic,,,,,Calcaire marneux,,3.56,18.225,,,
-F1,F1-366,interval,18.25,18.3,1.61,synthetic,,,,,Calcaire marneux,,4.18,18.275,,,
-F1,F1-367,interval,18.3,18.35,2.14,synthetic,,,,,Calcaire marneux,,3.98,18.325,,,
-F1,F1-368,interval,18.35,18.4,2.15,synthetic,,,,,Calcaire marneux,,5.01,18.375,,,
-F1,F1-369,interval,18.4,18.45,1.69,synthetic,,,,,Calcaire marneux,,5.68,18.425,,,
-F1,F1-370,interval,18.45,18.5,2.25,synthetic,,,,,Calcaire marneux,,5.58,18.475,,,
-F1,F1-371,interval,18.5,18.55,2.25,synthetic,,,,,Calcaire marneux,,6.37,18.525,,,
-F1,F1-372,interval,18.55,18.6,1.75,synthetic,,,,,Calcaire marneux,,6.16,18.575,,,
-F1,F1-373,interval,18.6,18.65,2.1,synthetic,,,,,Calcaire marneux,,5.29,18.625,,,
-F1,F1-374,interval,18.65,18.7,2.32,synthetic,,,,,Calcaire marneux,,5.13,18.675,,,
-F1,F1-375,interval,18.7,18.75,2.12,synthetic,,,,,Calcaire marneux,,4.3,18.725,,,
-F1,F1-376,interval,18.75,18.8,2.0,synthetic,,,,,Calcaire marneux,,4.23,18.775,,,
-F1,F1-377,interval,18.8,18.85,1.92,synthetic,,,,,Calcaire marneux,,3.95,18.825,,,
-F1,F1-378,interval,18.85,18.9,1.86,synthetic,,,,,Calcaire marneux,,4.66,18.875,,,
-F1,F1-379,interval,18.9,18.95,2.31,synthetic,,,,,Calcaire marneux,,4.44,18.925,,,
-F1,F1-380,interval,18.95,19.0,2.16,synthetic,,,,,Calcaire marneux,,3.38,18.975,,,
-F1,F1-381,interval,19.0,19.05,2.37,synthetic,,,,,Calcaire marneux,,5.35,19.025,,,
-F1,F1-382,interval,19.05,19.1,2.12,synthetic,,,,,Calcaire marneux,,3.82,19.075,,,
-F1,F1-383,interval,19.1,19.15,2.0,synthetic,,,,,Calcaire marneux,,4.92,19.125,,,
-F1,F1-384,interval,19.15,19.2,1.84,synthetic,,,,,Calcaire marneux,,6.11,19.175,,,
-F1,F1-385,interval,19.2,19.25,1.86,synthetic,,,,,Calcaire marneux,,5.86,19.225,,,
-F1,F1-386,interval,19.25,19.3,2.15,synthetic,,,,,Calcaire marneux,,4.61,19.275,,,
-F1,F1-387,interval,19.3,19.35,1.8,synthetic,,,,,Calcaire marneux,,4.74,19.325,,,
-F1,F1-388,interval,19.35,19.4,1.93,synthetic,,,,,Calcaire marneux,,5.58,19.375,,,
-F1,F1-389,interval,19.4,19.45,2.19,synthetic,,,,,Calcaire marneux,,5.57,19.425,,,
-F1,F1-390,interval,19.45,19.5,2.04,synthetic,,,,,Calcaire marneux,,5.51,19.475,,,
-F1,F1-391,interval,19.5,19.55,2.01,synthetic,,,,,Calcaire marneux,,6.14,19.525,,,
-F1,F1-392,interval,19.55,19.6,2.05,synthetic,,,,,Calcaire marneux,,5.86,19.575,,,
-F1,F1-393,interval,19.6,19.65,1.81,synthetic,,,,,Calcaire marneux,,4.99,19.625,,,
-F1,F1-394,interval,19.65,19.7,2.17,synthetic,,,,,Calcaire marneux,,4.66,19.675,,,
-F1,F1-395,interval,19.7,19.75,1.79,synthetic,,,,,Calcaire marneux,,4.11,19.725,,,
-F1,F1-396,interval,19.75,19.8,2.02,synthetic,,,,,Calcaire marneux,,4.82,19.775,,,
-F1,F1-397,interval,19.8,19.85,1.64,synthetic,,,,,Calcaire marneux,,4.49,19.825,,,
-F1,F1-398,interval,19.85,19.9,1.82,synthetic,,,,,Calcaire marneux,,5.69,19.875,,,
-F1,F1-399,interval,19.9,19.95,1.56,synthetic,,,,,Calcaire marneux,,5.76,19.925,,,
-F1,F1-400,interval,19.95,20.0,1.73,synthetic,,,,,Calcaire marneux,,5.88,19.975,,,
+﻿hole_id,sample_id,kind,from_m,to_m,P2O5_pct,origin,lab_name,method,reference,analysis_date,lithology,notes,gamma_U_ppm,gamma_depth_m,gamma_K_pct,gamma_Th_ppm,source_file,source_sheet,source_sha256
+F1,F1-001,interval,0.0,0.05,0.63,synthetic,,,,,Recouvrement argileux,,3.79,0.025,1.97,11.66,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-002,interval,0.05,0.1,0.54,synthetic,,,,,Recouvrement argileux,,3.54,0.075,2.36,11.63,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-003,interval,0.1,0.15,0.64,synthetic,,,,,Recouvrement argileux,,4.98,0.125,1.93,12.28,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-004,interval,0.15,0.2,0.69,synthetic,,,,,Recouvrement argileux,,4.14,0.175,2.13,12.64,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-005,interval,0.2,0.25,0.69,synthetic,,,,,Recouvrement argileux,,4.4,0.225,1.94,10.95,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-006,interval,0.25,0.3,0.56,synthetic,,,,,Recouvrement argileux,,4.59,0.275,2.2,10.37,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-007,interval,0.3,0.35,0.58,synthetic,,,,,Recouvrement argileux,,3.75,0.325,2.43,9.51,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-008,interval,0.35,0.4,0.71,synthetic,,,,,Recouvrement argileux,,4.21,0.375,2.4,11.57,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-009,interval,0.4,0.45,0.59,synthetic,,,,,Recouvrement argileux,,3.84,0.425,2.04,9.69,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-010,interval,0.45,0.5,0.57,synthetic,,,,,Recouvrement argileux,,4.54,0.475,2.36,11.0,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-011,interval,0.5,0.55,0.58,synthetic,,,,,Recouvrement argileux,,4.47,0.525,2.11,10.23,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-012,interval,0.55,0.6,0.61,synthetic,,,,,Recouvrement argileux,,3.08,0.575,2.17,12.19,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-013,interval,0.6,0.65,0.68,synthetic,,,,,Recouvrement argileux,,3.25,0.625,2.21,10.5,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-014,interval,0.65,0.7,0.66,synthetic,,,,,Recouvrement argileux,,3.46,0.675,2.07,10.54,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-015,interval,0.7,0.75,0.63,synthetic,,,,,Recouvrement argileux,,3.74,0.725,2.37,11.51,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-016,interval,0.75,0.8,0.54,synthetic,,,,,Recouvrement argileux,,4.43,0.775,2.18,10.66,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-017,interval,0.8,0.85,0.59,synthetic,,,,,Recouvrement argileux,,4.43,0.825,2.3,10.35,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-018,interval,0.85,0.9,0.53,synthetic,,,,,Recouvrement argileux,,3.98,0.875,1.87,9.46,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-019,interval,0.9,0.95,0.53,synthetic,,,,,Recouvrement argileux,,5.15,0.925,2.41,10.13,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-020,interval,0.95,1.0,0.57,synthetic,,,,,Recouvrement argileux,,4.72,0.975,1.94,12.13,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-021,interval,1.0,1.05,0.53,synthetic,,,,,Recouvrement argileux,,4.54,1.025,2.37,10.89,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-022,interval,1.05,1.1,0.49,synthetic,,,,,Recouvrement argileux,,3.79,1.075,2.31,10.39,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-023,interval,1.1,1.15,0.52,synthetic,,,,,Recouvrement argileux,,3.75,1.125,2.4,11.69,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-024,interval,1.15,1.2,0.57,synthetic,,,,,Recouvrement argileux,,3.94,1.175,1.89,11.34,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-025,interval,1.2,1.25,1.21,synthetic,,,,,Calcaire marneux,,3.25,1.225,0.77,4.54,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-026,interval,1.25,1.3,1.17,synthetic,,,,,Calcaire marneux,,2.65,1.275,0.82,4.33,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-027,interval,1.3,1.35,1.07,synthetic,,,,,Calcaire marneux,,2.04,1.325,0.8,3.48,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-028,interval,1.35,1.4,1.12,synthetic,,,,,Calcaire marneux,,2.24,1.375,0.67,3.49,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-029,interval,1.4,1.45,1.28,synthetic,,,,,Calcaire marneux,,2.6,1.425,0.71,4.44,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-030,interval,1.45,1.5,1.04,synthetic,,,,,Calcaire marneux,,2.15,1.475,0.71,4.24,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-031,interval,1.5,1.55,1.0,synthetic,,,,,Calcaire marneux,,3.51,1.525,0.82,4.31,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-032,interval,1.55,1.6,1.03,synthetic,,,,,Calcaire marneux,,2.65,1.575,0.85,3.63,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-033,interval,1.6,1.65,0.98,synthetic,,,,,Calcaire marneux,,2.69,1.625,0.71,3.71,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-034,interval,1.65,1.7,1.24,synthetic,,,,,Calcaire marneux,,2.94,1.675,0.69,3.83,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-035,interval,1.7,1.75,1.21,synthetic,,,,,Calcaire marneux,,3.43,1.725,0.8,3.91,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-036,interval,1.75,1.8,1.2,synthetic,,,,,Calcaire marneux,,2.77,1.775,0.82,3.41,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-037,interval,1.8,1.85,1.16,synthetic,,,,,Calcaire marneux,,3.03,1.825,0.79,3.44,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-038,interval,1.85,1.9,1.29,synthetic,,,,,Calcaire marneux,,2.63,1.875,0.83,3.78,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-039,interval,1.9,1.95,1.21,synthetic,,,,,Calcaire marneux,,3.2,1.925,0.82,3.74,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-040,interval,1.95,2.0,1.18,synthetic,,,,,Calcaire marneux,,2.33,1.975,0.66,3.68,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-041,interval,2.0,2.05,1.34,synthetic,,,,,Calcaire marneux,,2.54,2.025,0.74,4.5,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-042,interval,2.05,2.1,1.26,synthetic,,,,,Calcaire marneux,,2.45,2.075,0.79,4.47,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-043,interval,2.1,2.15,1.3,synthetic,,,,,Calcaire marneux,,3.34,2.125,0.83,4.28,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-044,interval,2.15,2.2,1.41,synthetic,,,,,Calcaire marneux,,2.74,2.175,0.82,4.41,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-045,interval,2.2,2.25,1.21,synthetic,,,,,Calcaire marneux,,2.78,2.225,0.78,3.76,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-046,interval,2.25,2.3,1.36,synthetic,,,,,Calcaire marneux,,2.52,2.275,0.68,4.52,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-047,interval,2.3,2.35,1.38,synthetic,,,,,Calcaire marneux,,3.54,2.325,0.78,4.4,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-048,interval,2.35,2.4,1.32,synthetic,,,,,Calcaire marneux,,2.98,2.375,0.76,3.5,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-049,interval,2.4,2.45,1.18,synthetic,,,,,Calcaire marneux,,3.68,2.425,0.65,3.99,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-050,interval,2.45,2.5,1.39,synthetic,,,,,Calcaire marneux,,2.92,2.475,0.79,4.03,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-051,interval,2.5,2.55,1.13,synthetic,,,,,Calcaire marneux,,2.78,2.525,0.82,4.08,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-052,interval,2.55,2.6,1.18,synthetic,,,,,Calcaire marneux,,3.14,2.575,0.68,4.29,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-053,interval,2.6,2.65,1.15,synthetic,,,,,Calcaire marneux,,2.79,2.625,0.78,4.38,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-054,interval,2.65,2.7,1.38,synthetic,,,,,Calcaire marneux,,3.49,2.675,0.84,3.74,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-055,interval,2.7,2.75,1.26,synthetic,,,,,Calcaire marneux,,2.91,2.725,0.72,3.65,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-056,interval,2.75,2.8,1.08,synthetic,,,,,Calcaire marneux,,3.1,2.775,0.79,3.67,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-057,interval,2.8,2.85,1.19,synthetic,,,,,Calcaire marneux,,2.64,2.825,0.84,3.97,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-058,interval,2.85,2.9,1.05,synthetic,,,,,Calcaire marneux,,2.36,2.875,0.77,3.83,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-059,interval,2.9,2.95,1.2,synthetic,,,,,Calcaire marneux,,3.37,2.925,0.75,3.54,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-060,interval,2.95,3.0,1.1,synthetic,,,,,Calcaire marneux,,2.85,2.975,0.7,4.5,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-061,interval,3.0,3.05,1.32,synthetic,,,,,Calcaire marneux,,3.09,3.025,0.72,3.59,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-062,interval,3.05,3.1,1.05,synthetic,,,,,Calcaire marneux,,3.5,3.075,0.71,3.83,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-063,interval,3.1,3.15,0.99,synthetic,,,,,Calcaire marneux,,2.82,3.125,0.8,4.26,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-064,interval,3.15,3.2,0.96,synthetic,,,,,Calcaire marneux,,3.18,3.175,0.79,3.4,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-065,interval,3.2,3.25,1.13,synthetic,,,,,Calcaire marneux,,3.36,3.225,0.76,4.42,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-066,interval,3.25,3.3,1.21,synthetic,,,,,Calcaire marneux,,3.07,3.275,0.69,4.22,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-067,interval,3.3,3.35,1.07,synthetic,,,,,Calcaire marneux,,3.8,3.325,0.76,4.22,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-068,interval,3.35,3.4,0.95,synthetic,,,,,Calcaire marneux,,2.73,3.375,0.78,3.96,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-069,interval,3.4,3.45,1.14,synthetic,,,,,Calcaire marneux,,2.82,3.425,0.65,3.8,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-070,interval,3.45,3.5,1.15,synthetic,,,,,Calcaire marneux,,3.39,3.475,0.72,3.5,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-071,interval,3.5,3.55,1.18,synthetic,,,,,Calcaire marneux,,2.25,3.525,0.74,3.91,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-072,interval,3.55,3.6,1.22,synthetic,,,,,Calcaire marneux,,2.58,3.575,0.82,3.59,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-073,interval,3.6,3.65,1.33,synthetic,,,,,Calcaire marneux,,2.21,3.625,0.73,3.65,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-074,interval,3.65,3.7,1.07,synthetic,,,,,Calcaire marneux,,2.56,3.675,0.76,3.97,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-075,interval,3.7,3.75,1.27,synthetic,,,,,Calcaire marneux,,2.57,3.725,0.72,3.8,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-076,interval,3.75,3.8,1.28,synthetic,,,,,Calcaire marneux,,2.71,3.775,0.71,3.46,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-077,interval,3.8,3.85,13.29,synthetic,,,,,Marne phosphatée,,32.58,3.825,1.43,7.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-078,interval,3.85,3.9,12.7,synthetic,,,,,Marne phosphatée,,22.03,3.875,1.23,6.38,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-079,interval,3.9,3.95,10.5,synthetic,,,,,Marne phosphatée,,31.79,3.925,1.48,7.23,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-080,interval,3.95,4.0,12.8,synthetic,,,,,Marne phosphatée,,34.86,3.975,1.24,6.2,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-081,interval,4.0,4.05,13.36,synthetic,,,,,Marne phosphatée,,33.11,4.025,1.39,6.9,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-082,interval,4.05,4.1,11.77,synthetic,,,,,Marne phosphatée,,34.93,4.075,1.24,6.58,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-083,interval,4.1,4.15,13.36,synthetic,,,,,Marne phosphatée,,29.05,4.125,1.33,6.96,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-084,interval,4.15,4.2,10.38,synthetic,,,,,Marne phosphatée,,31.21,4.175,1.3,6.76,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-085,interval,4.2,4.25,11.63,synthetic,,,,,Marne phosphatée,,32.86,4.225,1.19,6.58,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-086,interval,4.25,4.3,11.0,synthetic,,,,,Marne phosphatée,,32.99,4.275,1.28,7.16,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-087,interval,4.3,4.35,12.47,synthetic,,,,,Marne phosphatée,,27.86,4.325,1.49,6.19,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-088,interval,4.35,4.4,13.12,synthetic,,,,,Marne phosphatée,,27.68,4.375,1.5,6.31,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-089,interval,4.4,4.45,12.82,synthetic,,,,,Marne phosphatée,,27.62,4.425,1.22,6.11,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-090,interval,4.45,4.5,13.45,synthetic,,,,,Marne phosphatée,,27.76,4.475,1.37,6.83,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-091,interval,4.5,4.55,12.71,synthetic,,,,,Marne phosphatée,,28.32,4.525,1.38,7.27,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-092,interval,4.55,4.6,11.65,synthetic,,,,,Marne phosphatée,,31.02,4.575,1.45,7.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-093,interval,4.6,4.65,12.98,synthetic,,,,,Marne phosphatée,,30.64,4.625,1.31,6.7,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-094,interval,4.65,4.7,10.36,synthetic,,,,,Marne phosphatée,,24.19,4.675,1.52,7.45,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-095,interval,4.7,4.75,12.72,synthetic,,,,,Marne phosphatée,,24.66,4.725,1.5,7.84,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-096,interval,4.75,4.8,9.96,synthetic,,,,,Marne phosphatée,,34.06,4.775,1.23,6.79,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-097,interval,4.8,4.85,11.54,synthetic,,,,,Marne phosphatée,,30.68,4.825,1.5,7.97,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-098,interval,4.85,4.9,8.96,synthetic,,,,,Marne phosphatée,,29.43,4.875,1.41,6.54,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-099,interval,4.9,4.95,8.81,synthetic,,,,,Marne phosphatée,,29.37,4.925,1.39,6.29,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-100,interval,4.95,5.0,11.08,synthetic,,,,,Marne phosphatée,,31.69,4.975,1.36,5.96,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-101,interval,5.0,5.05,12.06,synthetic,,,,,Marne phosphatée,,33.68,5.025,1.45,7.94,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-102,interval,5.05,5.1,9.43,synthetic,,,,,Marne phosphatée,,30.62,5.075,1.38,7.36,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-103,interval,5.1,5.15,10.04,synthetic,,,,,Marne phosphatée,,27.25,5.125,1.36,7.13,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-104,interval,5.15,5.2,9.54,synthetic,,,,,Marne phosphatée,,26.12,5.175,1.43,6.92,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-105,interval,5.2,5.25,10.94,synthetic,,,,,Marne phosphatée,,20.36,5.225,1.33,7.59,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-106,interval,5.25,5.3,10.7,synthetic,,,,,Marne phosphatée,,21.46,5.275,1.32,6.59,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-107,interval,5.3,5.35,10.3,synthetic,,,,,Marne phosphatée,,28.78,5.325,1.26,6.26,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-108,interval,5.35,5.4,11.56,synthetic,,,,,Marne phosphatée,,32.75,5.375,1.35,7.46,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-109,interval,5.4,5.45,10.1,synthetic,,,,,Marne phosphatée,,29.81,5.425,1.27,7.52,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-110,interval,5.45,5.5,10.83,synthetic,,,,,Marne phosphatée,,30.68,5.475,1.25,6.41,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-111,interval,5.5,5.55,11.04,synthetic,,,,,Marne phosphatée,,27.23,5.525,1.4,7.98,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-112,interval,5.55,5.6,11.57,synthetic,,,,,Marne phosphatée,,27.85,5.575,1.31,6.32,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-113,interval,5.6,5.65,11.49,synthetic,,,,,Marne phosphatée,,35.53,5.625,1.52,7.91,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-114,interval,5.65,5.7,11.77,synthetic,,,,,Marne phosphatée,,31.18,5.675,1.4,7.98,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-115,interval,5.7,5.75,10.28,synthetic,,,,,Marne phosphatée,,24.46,5.725,1.25,6.5,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-116,interval,5.75,5.8,12.36,synthetic,,,,,Marne phosphatée,,29.17,5.775,1.44,7.43,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-117,interval,5.8,5.85,13.31,synthetic,,,,,Marne phosphatée,,21.09,5.825,1.48,6.68,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-118,interval,5.85,5.9,10.31,synthetic,,,,,Marne phosphatée,,30.97,5.875,1.52,6.73,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-119,interval,5.9,5.95,13.64,synthetic,,,,,Marne phosphatée,,26.69,5.925,1.33,7.92,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-120,interval,5.95,6.0,11.92,synthetic,,,,,Marne phosphatée,,20.75,5.975,1.36,7.82,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-121,interval,6.0,6.05,10.57,synthetic,,,,,Marne phosphatée,,29.5,6.025,1.26,6.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-122,interval,6.05,6.1,11.85,synthetic,,,,,Marne phosphatée,,23.95,6.075,1.25,6.44,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-123,interval,6.1,6.15,13.42,synthetic,,,,,Marne phosphatée,,26.72,6.125,1.28,7.54,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-124,interval,6.15,6.2,10.21,synthetic,,,,,Marne phosphatée,,22.69,6.175,1.51,7.34,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-125,interval,6.2,6.25,10.79,synthetic,,,,,Marne phosphatée,,31.97,6.225,1.25,6.58,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-126,interval,6.25,6.3,11.11,synthetic,,,,,Marne phosphatée,,34.7,6.275,1.22,6.33,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-127,interval,6.3,6.35,11.38,synthetic,,,,,Marne phosphatée,,32.38,6.325,1.42,8.04,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-128,interval,6.35,6.4,10.85,synthetic,,,,,Marne phosphatée,,37.04,6.375,1.18,7.44,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-129,interval,6.4,6.45,29.63,synthetic,,,,,Phosphorite,,98.74,6.425,0.31,2.11,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-130,interval,6.45,6.5,25.91,synthetic,,,,,Phosphorite,,97.27,6.475,0.3,2.22,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-131,interval,6.5,6.55,27.9,synthetic,,,,,Phosphorite,,92.09,6.525,0.28,2.37,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-132,interval,6.55,6.6,29.37,synthetic,,,,,Phosphorite,,78.72,6.575,0.25,2.27,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-133,interval,6.6,6.65,31.28,synthetic,,,,,Phosphorite,,69.6,6.625,0.27,2.55,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-134,interval,6.65,6.7,27.31,synthetic,,,,,Phosphorite,,88.14,6.675,0.31,2.66,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-135,interval,6.7,6.75,29.75,synthetic,,,,,Phosphorite,,67.8,6.725,0.28,2.14,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-136,interval,6.75,6.8,21.85,synthetic,,,,,Phosphorite,,72.0,6.775,0.26,2.4,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-137,interval,6.8,6.85,26.07,synthetic,,,,,Phosphorite,,56.82,6.825,0.31,2.73,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-138,interval,6.85,6.9,24.39,synthetic,,,,,Phosphorite,,70.55,6.875,0.31,2.31,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-139,interval,6.9,6.95,21.66,synthetic,,,,,Phosphorite,,80.33,6.925,0.26,2.68,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-140,interval,6.95,7.0,25.53,synthetic,,,,,Phosphorite,,91.37,6.975,0.29,2.48,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-141,interval,7.0,7.05,27.23,synthetic,,,,,Phosphorite,,80.07,7.025,0.31,2.34,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-142,interval,7.05,7.1,28.82,synthetic,,,,,Phosphorite,,98.92,7.075,0.27,2.22,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-143,interval,7.1,7.15,21.92,synthetic,,,,,Phosphorite,,85.06,7.125,0.25,2.6,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-144,interval,7.15,7.2,28.57,synthetic,,,,,Phosphorite,,101.26,7.175,0.31,2.58,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-145,interval,7.2,7.25,26.21,synthetic,,,,,Phosphorite,,71.58,7.225,0.31,2.54,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-146,interval,7.25,7.3,27.82,synthetic,,,,,Phosphorite,,72.7,7.275,0.29,2.46,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-147,interval,7.3,7.35,27.4,synthetic,,,,,Phosphorite,,73.73,7.325,0.27,2.3,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-148,interval,7.35,7.4,25.85,synthetic,,,,,Phosphorite,,89.19,7.375,0.25,2.53,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-149,interval,7.4,7.45,28.44,synthetic,,,,,Phosphorite,,80.09,7.425,0.29,2.54,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-150,interval,7.45,7.5,27.82,synthetic,,,,,Phosphorite,,65.96,7.475,0.3,2.44,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-151,interval,7.5,7.55,26.83,synthetic,,,,,Phosphorite,,59.55,7.525,0.29,2.47,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-152,interval,7.55,7.6,26.36,synthetic,,,,,Phosphorite,,73.01,7.575,0.28,2.15,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-153,interval,7.6,7.65,29.9,synthetic,,,,,Phosphorite,,78.65,7.625,0.27,2.21,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-154,interval,7.65,7.7,26.8,synthetic,,,,,Phosphorite,,78.78,7.675,0.25,2.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-155,interval,7.7,7.75,33.58,synthetic,,,,,Phosphorite,,93.94,7.725,0.32,2.25,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-156,interval,7.75,7.8,26.55,synthetic,,,,,Phosphorite,,76.99,7.775,0.27,2.5,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-157,interval,7.8,7.85,32.52,synthetic,,,,,Phosphorite,,92.36,7.825,0.3,2.46,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-158,interval,7.85,7.9,26.14,synthetic,,,,,Phosphorite,,77.3,7.875,0.28,2.31,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-159,interval,7.9,7.95,32.53,synthetic,,,,,Phosphorite,,96.77,7.925,0.29,2.45,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-160,interval,7.95,8.0,30.43,synthetic,,,,,Phosphorite,,76.04,7.975,0.29,2.11,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-161,interval,8.0,8.05,29.5,synthetic,,,,,Phosphorite,,90.21,8.025,0.25,2.6,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-162,interval,8.05,8.1,25.66,synthetic,,,,,Phosphorite,,74.39,8.075,0.3,2.11,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-163,interval,8.1,8.15,31.06,synthetic,,,,,Phosphorite,,62.09,8.125,0.27,2.29,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-164,interval,8.15,8.2,30.11,synthetic,,,,,Phosphorite,,79.73,8.175,0.31,2.18,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-165,interval,8.2,8.25,27.2,synthetic,,,,,Phosphorite,,82.78,8.225,0.31,2.56,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-166,interval,8.25,8.3,28.2,synthetic,,,,,Phosphorite,,67.45,8.275,0.25,2.14,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-167,interval,8.3,8.35,24.03,synthetic,,,,,Phosphorite,,69.15,8.325,0.3,2.07,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-168,interval,8.35,8.4,31.97,synthetic,,,,,Phosphorite,,78.74,8.375,0.27,2.74,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-169,interval,8.4,8.45,30.28,synthetic,,,,,Phosphorite,,68.7,8.425,0.25,2.46,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-170,interval,8.45,8.5,28.67,synthetic,,,,,Phosphorite,,78.22,8.475,0.3,2.51,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-171,interval,8.5,8.55,23.15,synthetic,,,,,Phosphorite,,96.41,8.525,0.3,2.69,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-172,interval,8.55,8.6,29.12,synthetic,,,,,Phosphorite,,93.48,8.575,0.28,2.12,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-173,interval,8.6,8.65,26.02,synthetic,,,,,Phosphorite,,103.99,8.625,0.27,2.58,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-174,interval,8.65,8.7,27.29,synthetic,,,,,Phosphorite,,95.76,8.675,0.29,2.6,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-175,interval,8.7,8.75,27.26,synthetic,,,,,Phosphorite,,89.2,8.725,0.31,2.63,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-176,interval,8.75,8.8,27.58,synthetic,,,,,Phosphorite,,72.75,8.775,0.26,2.17,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-177,interval,8.8,8.85,23.32,synthetic,,,,,Phosphorite,,74.16,8.825,0.3,2.41,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-178,interval,8.85,8.9,28.94,synthetic,,,,,Phosphorite,,90.36,8.875,0.31,2.5,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-179,interval,8.9,8.95,26.33,synthetic,,,,,Phosphorite,,88.71,8.925,0.28,2.3,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-180,interval,8.95,9.0,22.51,synthetic,,,,,Phosphorite,,73.98,8.975,0.26,2.33,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-181,interval,9.0,9.05,26.92,synthetic,,,,,Phosphorite,,54.28,9.025,0.27,2.26,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-182,interval,9.05,9.1,28.21,synthetic,,,,,Phosphorite,,74.46,9.075,0.26,2.53,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-183,interval,9.1,9.15,27.02,synthetic,,,,,Phosphorite,,58.3,9.125,0.31,2.31,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-184,interval,9.15,9.2,27.66,synthetic,,,,,Phosphorite,,85.09,9.175,0.32,2.07,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-185,interval,9.2,9.25,0.89,synthetic,,,,,Calcaire,,2.95,9.225,0.27,2.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-186,interval,9.25,9.3,0.96,synthetic,,,,,Calcaire,,3.01,9.275,0.28,2.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-187,interval,9.3,9.35,1.0,synthetic,,,,,Calcaire,,3.37,9.325,0.34,1.87,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-188,interval,9.35,9.4,1.15,synthetic,,,,,Calcaire,,3.27,9.375,0.26,1.73,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-189,interval,9.4,9.45,1.17,synthetic,,,,,Calcaire,,3.3,9.425,0.34,1.84,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-190,interval,9.45,9.5,1.18,synthetic,,,,,Calcaire,,3.24,9.475,0.33,1.58,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-191,interval,9.5,9.55,0.91,synthetic,,,,,Calcaire,,3.66,9.525,0.33,1.57,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-192,interval,9.55,9.6,0.95,synthetic,,,,,Calcaire,,3.51,9.575,0.34,1.84,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-193,interval,9.6,9.65,1.11,synthetic,,,,,Calcaire,,2.5,9.625,0.32,1.82,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-194,interval,9.65,9.7,1.21,synthetic,,,,,Calcaire,,3.2,9.675,0.3,1.98,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-195,interval,9.7,9.75,0.97,synthetic,,,,,Calcaire,,2.35,9.725,0.34,1.92,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-196,interval,9.75,9.8,1.15,synthetic,,,,,Calcaire,,2.8,9.775,0.3,1.8,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-197,interval,9.8,9.85,0.97,synthetic,,,,,Calcaire,,3.25,9.825,0.33,1.72,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-198,interval,9.85,9.9,0.92,synthetic,,,,,Calcaire,,3.35,9.875,0.31,1.9,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-199,interval,9.9,9.95,0.92,synthetic,,,,,Calcaire,,3.01,9.925,0.29,1.79,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-200,interval,9.95,10.0,1.06,synthetic,,,,,Calcaire,,3.65,9.975,0.27,2.0,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-201,interval,10.0,10.05,1.08,synthetic,,,,,Calcaire,,3.4,10.025,0.34,1.53,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-202,interval,10.05,10.1,0.92,synthetic,,,,,Calcaire,,3.49,10.075,0.29,1.56,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-203,interval,10.1,10.15,1.02,synthetic,,,,,Calcaire,,3.63,10.125,0.31,1.64,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-204,interval,10.15,10.2,0.91,synthetic,,,,,Calcaire,,3.18,10.175,0.34,1.61,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-205,interval,10.2,10.25,0.88,synthetic,,,,,Calcaire,,3.86,10.225,0.31,1.94,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-206,interval,10.25,10.3,0.93,synthetic,,,,,Calcaire,,2.85,10.275,0.27,1.77,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-207,interval,10.3,10.35,1.07,synthetic,,,,,Calcaire,,3.09,10.325,0.33,1.92,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-208,interval,10.35,10.4,1.01,synthetic,,,,,Calcaire,,3.3,10.375,0.3,1.86,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-209,interval,10.4,10.45,0.97,synthetic,,,,,Calcaire,,2.62,10.425,0.27,1.63,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-210,interval,10.45,10.5,0.94,synthetic,,,,,Calcaire,,3.02,10.475,0.31,1.6,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-211,interval,10.5,10.55,0.93,synthetic,,,,,Calcaire,,2.25,10.525,0.33,2.05,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-212,interval,10.55,10.6,0.83,synthetic,,,,,Calcaire,,3.36,10.575,0.33,2.07,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-213,interval,10.6,10.65,0.95,synthetic,,,,,Calcaire,,2.84,10.625,0.33,1.77,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-214,interval,10.65,10.7,0.81,synthetic,,,,,Calcaire,,2.57,10.675,0.28,1.57,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-215,interval,10.7,10.75,0.93,synthetic,,,,,Calcaire,,2.27,10.725,0.28,2.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-216,interval,10.75,10.8,0.84,synthetic,,,,,Calcaire,,3.08,10.775,0.29,1.53,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-217,interval,10.8,10.85,0.93,synthetic,,,,,Calcaire,,2.97,10.825,0.31,1.6,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-218,interval,10.85,10.9,0.91,synthetic,,,,,Calcaire,,3.82,10.875,0.33,1.67,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-219,interval,10.9,10.95,0.87,synthetic,,,,,Calcaire,,3.55,10.925,0.3,2.01,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-220,interval,10.95,11.0,1.03,synthetic,,,,,Calcaire,,3.18,10.975,0.31,1.7,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-221,interval,11.0,11.05,1.01,synthetic,,,,,Calcaire,,3.76,11.025,0.28,1.73,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-222,interval,11.05,11.1,1.09,synthetic,,,,,Calcaire,,3.54,11.075,0.28,1.75,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-223,interval,11.1,11.15,1.03,synthetic,,,,,Calcaire,,3.11,11.125,0.29,2.0,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-224,interval,11.15,11.2,1.12,synthetic,,,,,Calcaire,,2.27,11.175,0.33,2.03,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-225,interval,11.2,11.25,1.07,synthetic,,,,,Calcaire,,2.64,11.225,0.3,2.03,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-226,interval,11.25,11.3,0.96,synthetic,,,,,Calcaire,,2.32,11.275,0.26,2.0,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-227,interval,11.3,11.35,1.0,synthetic,,,,,Calcaire,,2.9,11.325,0.29,1.86,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-228,interval,11.35,11.4,1.04,synthetic,,,,,Calcaire,,2.11,11.375,0.29,1.62,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-229,interval,11.4,11.45,0.95,synthetic,,,,,Calcaire,,2.89,11.425,0.33,1.64,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-230,interval,11.45,11.5,1.04,synthetic,,,,,Calcaire,,3.29,11.475,0.31,1.73,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-231,interval,11.5,11.55,0.93,synthetic,,,,,Calcaire,,3.59,11.525,0.26,1.58,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-232,interval,11.55,11.6,0.98,synthetic,,,,,Calcaire,,2.91,11.575,0.3,1.83,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-233,interval,11.6,11.65,1.09,synthetic,,,,,Calcaire,,3.82,11.625,0.3,1.57,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-234,interval,11.65,11.7,1.11,synthetic,,,,,Calcaire,,2.87,11.675,0.32,1.76,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-235,interval,11.7,11.75,1.06,synthetic,,,,,Calcaire,,3.34,11.725,0.27,1.75,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-236,interval,11.75,11.8,1.09,synthetic,,,,,Calcaire,,3.05,11.775,0.31,1.67,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-237,interval,11.8,11.85,1.19,synthetic,,,,,Calcaire,,3.27,11.825,0.31,1.63,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-238,interval,11.85,11.9,1.19,synthetic,,,,,Calcaire,,2.73,11.875,0.26,1.61,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-239,interval,11.9,11.95,1.05,synthetic,,,,,Calcaire,,2.67,11.925,0.33,1.56,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-240,interval,11.95,12.0,1.06,synthetic,,,,,Calcaire,,2.32,11.975,0.31,1.54,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-241,interval,12.0,12.05,2.57,synthetic,,,,,Marne,,3.55,12.025,1.65,8.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-242,interval,12.05,12.1,2.71,synthetic,,,,,Marne,,3.83,12.075,1.43,7.83,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-243,interval,12.1,12.15,2.51,synthetic,,,,,Marne,,4.11,12.125,1.71,6.88,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-244,interval,12.15,12.2,2.69,synthetic,,,,,Marne,,5.62,12.175,1.64,8.5,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-245,interval,12.2,12.25,2.68,synthetic,,,,,Marne,,4.06,12.225,1.52,8.25,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-246,interval,12.25,12.3,2.32,synthetic,,,,,Marne,,5.75,12.275,1.41,8.44,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-247,interval,12.3,12.35,2.27,synthetic,,,,,Marne,,5.45,12.325,1.68,7.94,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-248,interval,12.35,12.4,2.17,synthetic,,,,,Marne,,4.47,12.375,1.43,8.68,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-249,interval,12.4,12.45,2.68,synthetic,,,,,Marne,,6.27,12.425,1.44,6.97,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-250,interval,12.45,12.5,2.16,synthetic,,,,,Marne,,5.9,12.475,1.62,8.99,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-251,interval,12.5,12.55,2.37,synthetic,,,,,Marne,,4.87,12.525,1.39,8.53,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-252,interval,12.55,12.6,2.51,synthetic,,,,,Marne,,6.03,12.575,1.35,8.17,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-253,interval,12.6,12.65,2.8,synthetic,,,,,Marne,,4.72,12.625,1.67,8.97,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-254,interval,12.65,12.7,2.34,synthetic,,,,,Marne,,4.65,12.675,1.53,7.99,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-255,interval,12.7,12.75,2.51,synthetic,,,,,Marne,,3.9,12.725,1.57,7.25,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-256,interval,12.75,12.8,2.3,synthetic,,,,,Marne,,4.46,12.775,1.59,8.78,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-257,interval,12.8,12.85,2.37,synthetic,,,,,Marne,,4.82,12.825,1.39,8.0,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-258,interval,12.85,12.9,2.36,synthetic,,,,,Marne,,3.62,12.875,1.64,7.12,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-259,interval,12.9,12.95,2.59,synthetic,,,,,Marne,,5.05,12.925,1.38,7.3,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-260,interval,12.95,13.0,2.33,synthetic,,,,,Marne,,4.45,12.975,1.69,7.34,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-261,interval,13.0,13.05,2.49,synthetic,,,,,Marne,,4.08,13.025,1.53,7.32,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-262,interval,13.05,13.1,3.02,synthetic,,,,,Marne,,5.72,13.075,1.51,8.72,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-263,interval,13.1,13.15,2.56,synthetic,,,,,Marne,,4.6,13.125,1.47,9.05,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-264,interval,13.15,13.2,3.05,synthetic,,,,,Marne,,4.33,13.175,1.42,8.42,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-265,interval,13.2,13.25,2.36,synthetic,,,,,Marne,,6.57,13.225,1.56,7.27,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-266,interval,13.25,13.3,2.72,synthetic,,,,,Marne,,5.91,13.275,1.35,8.25,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-267,interval,13.3,13.35,2.83,synthetic,,,,,Marne,,5.8,13.325,1.41,8.75,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-268,interval,13.35,13.4,2.8,synthetic,,,,,Marne,,6.19,13.375,1.5,8.09,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-269,interval,13.4,13.45,2.45,synthetic,,,,,Marne,,4.08,13.425,1.54,8.16,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-270,interval,13.45,13.5,2.55,synthetic,,,,,Marne,,5.48,13.475,1.6,9.09,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-271,interval,13.5,13.55,2.76,synthetic,,,,,Marne,,5.18,13.525,1.5,7.4,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-272,interval,13.55,13.6,2.63,synthetic,,,,,Marne,,4.01,13.575,1.72,7.38,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-273,interval,13.6,13.65,3.16,synthetic,,,,,Marne,,4.74,13.625,1.49,7.62,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-274,interval,13.65,13.7,2.53,synthetic,,,,,Marne,,4.0,13.675,1.62,7.85,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-275,interval,13.7,13.75,2.62,synthetic,,,,,Marne,,4.09,13.725,1.38,8.19,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-276,interval,13.75,13.8,2.99,synthetic,,,,,Marne,,5.15,13.775,1.54,8.82,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-277,interval,13.8,13.85,2.7,synthetic,,,,,Marne,,4.1,13.825,1.43,8.2,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-278,interval,13.85,13.9,2.97,synthetic,,,,,Marne,,6.27,13.875,1.5,7.33,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-279,interval,13.9,13.95,2.91,synthetic,,,,,Marne,,5.41,13.925,1.47,7.64,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-280,interval,13.95,14.0,2.74,synthetic,,,,,Marne,,5.46,13.975,1.49,7.91,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-281,interval,14.0,14.05,2.26,synthetic,,,,,Marne,,4.52,14.025,1.64,8.45,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-282,interval,14.05,14.1,2.09,synthetic,,,,,Marne,,4.58,14.075,1.6,6.84,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-283,interval,14.1,14.15,2.51,synthetic,,,,,Marne,,5.6,14.125,1.38,8.03,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-284,interval,14.15,14.2,2.09,synthetic,,,,,Marne,,4.46,14.175,1.65,8.61,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-285,interval,14.2,14.25,2.78,synthetic,,,,,Marne,,4.05,14.225,1.44,8.74,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-286,interval,14.25,14.3,2.76,synthetic,,,,,Marne,,4.55,14.275,1.68,8.74,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-287,interval,14.3,14.35,2.5,synthetic,,,,,Marne,,3.81,14.325,1.48,7.21,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-288,interval,14.35,14.4,2.74,synthetic,,,,,Marne,,4.86,14.375,1.58,8.58,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-289,interval,14.4,14.45,2.59,synthetic,,,,,Marne,,3.91,14.425,1.39,8.86,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-290,interval,14.45,14.5,2.19,synthetic,,,,,Marne,,3.89,14.475,1.51,9.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-291,interval,14.5,14.55,2.71,synthetic,,,,,Marne,,4.47,14.525,1.58,8.8,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-292,interval,14.55,14.6,2.34,synthetic,,,,,Marne,,4.25,14.575,1.53,8.61,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-293,interval,14.6,14.65,2.27,synthetic,,,,,Marne,,4.54,14.625,1.57,8.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-294,interval,14.65,14.7,2.18,synthetic,,,,,Marne,,4.59,14.675,1.5,7.43,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-295,interval,14.7,14.75,2.33,synthetic,,,,,Marne,,4.97,14.725,1.59,7.77,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-296,interval,14.75,14.8,2.77,synthetic,,,,,Marne,,4.49,14.775,1.65,7.36,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-297,interval,14.8,14.85,2.34,synthetic,,,,,Marne,,5.5,14.825,1.71,7.4,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-298,interval,14.85,14.9,2.45,synthetic,,,,,Marne,,5.93,14.875,1.4,7.64,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-299,interval,14.9,14.95,2.76,synthetic,,,,,Marne,,6.13,14.925,1.46,7.59,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-300,interval,14.95,15.0,3.03,synthetic,,,,,Marne,,4.75,14.975,1.67,8.36,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-301,interval,15.0,15.05,3.01,synthetic,,,,,Marne,,4.72,15.025,1.61,7.26,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-302,interval,15.05,15.1,2.65,synthetic,,,,,Marne,,5.29,15.075,1.53,7.16,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-303,interval,15.1,15.15,26.14,synthetic,,,,,Phosphorite,,69.36,15.125,0.36,3.32,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-304,interval,15.15,15.2,23.14,synthetic,,,,,Phosphorite,,46.42,15.175,0.46,3.59,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-305,interval,15.2,15.25,25.14,synthetic,,,,,Phosphorite,,46.47,15.225,0.42,3.18,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-306,interval,15.25,15.3,22.58,synthetic,,,,,Phosphorite,,72.86,15.275,0.37,3.17,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-307,interval,15.3,15.35,21.69,synthetic,,,,,Phosphorite,,63.5,15.325,0.36,3.43,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-308,interval,15.35,15.4,27.36,synthetic,,,,,Phosphorite,,69.37,15.375,0.44,3.47,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-309,interval,15.4,15.45,21.66,synthetic,,,,,Phosphorite,,76.74,15.425,0.45,3.12,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-310,interval,15.45,15.5,26.2,synthetic,,,,,Phosphorite,,82.53,15.475,0.42,2.79,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-311,interval,15.5,15.55,24.19,synthetic,,,,,Phosphorite,,61.94,15.525,0.38,3.15,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-312,interval,15.55,15.6,23.13,synthetic,,,,,Phosphorite,,61.19,15.575,0.45,3.15,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-313,interval,15.6,15.65,22.46,synthetic,,,,,Phosphorite,,75.91,15.625,0.42,3.09,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-314,interval,15.65,15.7,23.61,synthetic,,,,,Phosphorite,,66.39,15.675,0.38,3.25,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-315,interval,15.7,15.75,22.02,synthetic,,,,,Phosphorite,,62.04,15.725,0.45,2.95,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-316,interval,15.75,15.8,20.1,synthetic,,,,,Phosphorite,,52.01,15.775,0.45,2.8,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-317,interval,15.8,15.85,22.51,synthetic,,,,,Phosphorite,,60.41,15.825,0.38,3.21,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-318,interval,15.85,15.9,20.91,synthetic,,,,,Phosphorite,,50.48,15.875,0.41,3.66,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-319,interval,15.9,15.95,25.41,synthetic,,,,,Phosphorite,,66.78,15.925,0.42,3.52,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-320,interval,15.95,16.0,24.35,synthetic,,,,,Phosphorite,,58.34,15.975,0.42,3.67,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-321,interval,16.0,16.05,18.06,synthetic,,,,,Phosphorite,,63.23,16.025,0.38,3.28,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-322,interval,16.05,16.1,18.89,synthetic,,,,,Phosphorite,,57.9,16.075,0.37,2.82,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-323,interval,16.1,16.15,19.32,synthetic,,,,,Phosphorite,,58.53,16.125,0.42,3.63,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-324,interval,16.15,16.2,21.18,synthetic,,,,,Phosphorite,,66.25,16.175,0.41,3.62,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-325,interval,16.2,16.25,24.48,synthetic,,,,,Phosphorite,,76.41,16.225,0.39,3.26,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-326,interval,16.25,16.3,21.9,synthetic,,,,,Phosphorite,,79.1,16.275,0.38,3.44,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-327,interval,16.3,16.35,19.59,synthetic,,,,,Phosphorite,,83.83,16.325,0.37,3.01,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-328,interval,16.35,16.4,19.14,synthetic,,,,,Phosphorite,,57.22,16.375,0.37,3.25,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-329,interval,16.4,16.45,24.14,synthetic,,,,,Phosphorite,,77.31,16.425,0.39,3.35,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-330,interval,16.45,16.5,20.14,synthetic,,,,,Phosphorite,,71.87,16.475,0.45,3.09,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-331,interval,16.5,16.55,24.81,synthetic,,,,,Phosphorite,,52.68,16.525,0.38,3.21,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-332,interval,16.55,16.6,20.99,synthetic,,,,,Phosphorite,,74.85,16.575,0.44,3.55,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-333,interval,16.6,16.65,21.87,synthetic,,,,,Phosphorite,,61.3,16.625,0.42,2.83,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-334,interval,16.65,16.7,22.87,synthetic,,,,,Phosphorite,,52.08,16.675,0.46,2.93,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-335,interval,16.7,16.75,20.18,synthetic,,,,,Phosphorite,,54.11,16.725,0.42,3.1,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-336,interval,16.75,16.8,25.74,synthetic,,,,,Phosphorite,,67.92,16.775,0.41,3.18,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-337,interval,16.8,16.85,25.16,synthetic,,,,,Phosphorite,,67.59,16.825,0.42,3.49,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-338,interval,16.85,16.9,22.01,synthetic,,,,,Phosphorite,,64.23,16.875,0.45,3.0,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-339,interval,16.9,16.95,21.45,synthetic,,,,,Phosphorite,,63.97,16.925,0.45,3.48,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-340,interval,16.95,17.0,27.13,synthetic,,,,,Phosphorite,,80.36,16.975,0.36,3.67,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-341,interval,17.0,17.05,26.89,synthetic,,,,,Phosphorite,,60.59,17.025,0.41,3.13,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-342,interval,17.05,17.1,26.22,synthetic,,,,,Phosphorite,,74.46,17.075,0.45,3.05,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-343,interval,17.1,17.15,23.14,synthetic,,,,,Phosphorite,,62.49,17.125,0.41,2.76,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-344,interval,17.15,17.2,27.7,synthetic,,,,,Phosphorite,,67.0,17.175,0.44,3.19,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-345,interval,17.2,17.25,25.57,synthetic,,,,,Phosphorite,,54.86,17.225,0.45,2.8,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-346,interval,17.25,17.3,26.26,synthetic,,,,,Phosphorite,,69.06,17.275,0.42,3.18,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-347,interval,17.3,17.35,27.59,synthetic,,,,,Phosphorite,,57.07,17.325,0.45,3.23,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-348,interval,17.35,17.4,22.47,synthetic,,,,,Phosphorite,,44.54,17.375,0.41,3.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-349,interval,17.4,17.45,24.11,synthetic,,,,,Phosphorite,,57.68,17.425,0.39,2.92,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-350,interval,17.45,17.5,20.8,synthetic,,,,,Phosphorite,,44.61,17.475,0.42,3.52,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-351,interval,17.5,17.55,22.66,synthetic,,,,,Phosphorite,,61.74,17.525,0.42,2.81,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-352,interval,17.55,17.6,19.48,synthetic,,,,,Phosphorite,,72.94,17.575,0.36,3.38,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-353,interval,17.6,17.65,2.05,synthetic,,,,,Calcaire marneux,,4.41,17.625,0.86,4.23,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-354,interval,17.65,17.7,1.63,synthetic,,,,,Calcaire marneux,,5.95,17.675,0.81,4.99,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-355,interval,17.7,17.75,1.89,synthetic,,,,,Calcaire marneux,,6.16,17.725,0.77,4.02,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-356,interval,17.75,17.8,2.21,synthetic,,,,,Calcaire marneux,,5.79,17.775,0.8,3.86,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-357,interval,17.8,17.85,2.09,synthetic,,,,,Calcaire marneux,,6.63,17.825,0.89,3.85,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-358,interval,17.85,17.9,1.62,synthetic,,,,,Calcaire marneux,,6.61,17.875,0.81,5.13,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-359,interval,17.9,17.95,2.07,synthetic,,,,,Calcaire marneux,,6.4,17.925,0.88,4.96,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-360,interval,17.95,18.0,2.06,synthetic,,,,,Calcaire marneux,,4.96,17.975,0.8,4.22,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-361,interval,18.0,18.05,1.82,synthetic,,,,,Calcaire marneux,,5.53,18.025,0.76,4.3,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-362,interval,18.05,18.1,2.06,synthetic,,,,,Calcaire marneux,,5.27,18.075,0.88,4.36,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-363,interval,18.1,18.15,2.05,synthetic,,,,,Calcaire marneux,,4.71,18.125,0.85,4.6,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-364,interval,18.15,18.2,2.0,synthetic,,,,,Calcaire marneux,,5.12,18.175,0.87,3.84,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-365,interval,18.2,18.25,2.05,synthetic,,,,,Calcaire marneux,,3.56,18.225,0.94,4.04,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-366,interval,18.25,18.3,1.61,synthetic,,,,,Calcaire marneux,,4.18,18.275,0.85,4.96,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-367,interval,18.3,18.35,2.14,synthetic,,,,,Calcaire marneux,,3.98,18.325,0.78,4.74,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-368,interval,18.35,18.4,2.15,synthetic,,,,,Calcaire marneux,,5.01,18.375,0.8,4.18,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-369,interval,18.4,18.45,1.69,synthetic,,,,,Calcaire marneux,,5.68,18.425,0.76,4.05,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-370,interval,18.45,18.5,2.25,synthetic,,,,,Calcaire marneux,,5.58,18.475,0.96,4.01,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-371,interval,18.5,18.55,2.25,synthetic,,,,,Calcaire marneux,,6.37,18.525,0.83,4.05,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-372,interval,18.55,18.6,1.75,synthetic,,,,,Calcaire marneux,,6.16,18.575,0.96,3.84,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-373,interval,18.6,18.65,2.1,synthetic,,,,,Calcaire marneux,,5.29,18.625,0.82,4.05,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-374,interval,18.65,18.7,2.32,synthetic,,,,,Calcaire marneux,,5.13,18.675,0.8,4.94,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-375,interval,18.7,18.75,2.12,synthetic,,,,,Calcaire marneux,,4.3,18.725,0.87,4.85,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-376,interval,18.75,18.8,2.0,synthetic,,,,,Calcaire marneux,,4.23,18.775,0.87,4.7,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-377,interval,18.8,18.85,1.92,synthetic,,,,,Calcaire marneux,,3.95,18.825,0.76,4.12,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-378,interval,18.85,18.9,1.86,synthetic,,,,,Calcaire marneux,,4.66,18.875,0.79,4.76,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-379,interval,18.9,18.95,2.31,synthetic,,,,,Calcaire marneux,,4.44,18.925,0.85,4.71,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-380,interval,18.95,19.0,2.16,synthetic,,,,,Calcaire marneux,,3.38,18.975,0.86,5.1,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-381,interval,19.0,19.05,2.37,synthetic,,,,,Calcaire marneux,,5.35,19.025,0.9,4.96,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-382,interval,19.05,19.1,2.12,synthetic,,,,,Calcaire marneux,,3.82,19.075,0.84,4.38,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-383,interval,19.1,19.15,2.0,synthetic,,,,,Calcaire marneux,,4.92,19.125,0.91,4.83,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-384,interval,19.15,19.2,1.84,synthetic,,,,,Calcaire marneux,,6.11,19.175,0.82,4.91,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-385,interval,19.2,19.25,1.86,synthetic,,,,,Calcaire marneux,,5.86,19.225,0.83,4.68,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-386,interval,19.25,19.3,2.15,synthetic,,,,,Calcaire marneux,,4.61,19.275,0.84,5.09,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-387,interval,19.3,19.35,1.8,synthetic,,,,,Calcaire marneux,,4.74,19.325,0.97,4.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-388,interval,19.35,19.4,1.93,synthetic,,,,,Calcaire marneux,,5.58,19.375,0.93,4.3,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-389,interval,19.4,19.45,2.19,synthetic,,,,,Calcaire marneux,,5.57,19.425,0.94,4.98,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-390,interval,19.45,19.5,2.04,synthetic,,,,,Calcaire marneux,,5.51,19.475,0.81,4.25,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-391,interval,19.5,19.55,2.01,synthetic,,,,,Calcaire marneux,,6.14,19.525,0.88,4.63,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-392,interval,19.55,19.6,2.05,synthetic,,,,,Calcaire marneux,,5.86,19.575,0.82,4.41,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-393,interval,19.6,19.65,1.81,synthetic,,,,,Calcaire marneux,,4.99,19.625,0.9,4.87,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-394,interval,19.65,19.7,2.17,synthetic,,,,,Calcaire marneux,,4.66,19.675,0.9,3.83,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-395,interval,19.7,19.75,1.79,synthetic,,,,,Calcaire marneux,,4.11,19.725,0.92,4.29,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-396,interval,19.75,19.8,2.02,synthetic,,,,,Calcaire marneux,,4.82,19.775,0.95,4.5,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-397,interval,19.8,19.85,1.64,synthetic,,,,,Calcaire marneux,,4.49,19.825,0.77,5.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-398,interval,19.85,19.9,1.82,synthetic,,,,,Calcaire marneux,,5.69,19.875,0.89,5.06,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-399,interval,19.9,19.95,1.56,synthetic,,,,,Calcaire marneux,,5.76,19.925,0.78,4.46,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132
+F1,F1-400,interval,19.95,20.0,1.73,synthetic,,,,,Calcaire marneux,,5.88,19.975,0.86,4.34,Forage_F1_Gamma_P2O5_20m.xlsx,Données,186d08e16322a69b081ef71cdb441bd9655aaaaea12bbd78b0865135d18ed132

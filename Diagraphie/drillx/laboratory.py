@@ -22,7 +22,7 @@ MAX_ASSAYS = 10000
 MAX_FILE = 10 * 1024 * 1024
 DEFAULT_SETTINGS = {"depth_reference": "original", "point_tolerance_m": .025, "exclude_flagged": True}
 FIELDS = ("hole_id", "sample_id", "kind", "from_m", "to_m", "P2O5_pct", "origin",
-          "lab_name", "method", "reference", "analysis_date", "lithology", "notes", "gamma_U_ppm", "gamma_depth_m")
+          "lab_name", "method", "reference", "analysis_date", "lithology", "notes", "gamma_U_ppm", "gamma_depth_m", "gamma_K_pct", "gamma_Th_ppm")
 NS = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
 
@@ -44,6 +44,8 @@ ALIASES = {
     "depth_m": ("depth_m", "point_depth_m", "profondeur (m)"),
     "P2O5_pct": ("P2O5_pct", "P2O5 (%)", "P₂O₅ (% masse)", "P₂O₅ (% massique)", "P2O5"),
     "gamma_U_ppm": ("gamma_U_ppm", "U (ppm)", "U_ppm", "gamma uranium ppm"),
+    "gamma_K_pct": ("gamma_K_pct", "K (% masse)", "K (%)", "K_pct", "potassium (%)"),
+    "gamma_Th_ppm": ("gamma_Th_ppm", "Th (ppm)", "Th_ppm", "thorium ppm"),
     "gamma_depth_m": ("gamma_depth_m", "Centre (m)", "center_m", "mid_m"),
     "origin": ("origin", "origine", "data_origin"),
     "lab_name": ("lab_name", "laboratory", "laboratoire"),
@@ -100,6 +102,9 @@ def normalize_record(entry):
     result["P2O5_pct"] = numeric(entry.get("P2O5_pct"), "P2O5 (% mass)", 0, 100)
     if entry.get("gamma_U_ppm") not in (None, ""):
         result["gamma_U_ppm"] = numeric(entry["gamma_U_ppm"], "Paired gamma uranium (ppm)", 0, 1e9)
+    for field, high in (("gamma_K_pct", 100), ("gamma_Th_ppm", 1e9)):
+        if entry.get(field) not in (None, ""):
+            result[field] = numeric(entry[field], field, 0, high)
     if entry.get("gamma_depth_m") not in (None, ""):
         depth = numeric(entry["gamma_depth_m"], "Gamma reading depth", 0, 100000)
         if not result["from_m"]-1e-9 <= depth <= result["to_m"]+1e-9:
@@ -162,6 +167,8 @@ def mutate(dataset, operation, *, record=None, record_id=None, records=None, set
                 # A corrected sample interval no longer certifies the original file's gamma pairing.
                 clean.pop("gamma_U_ppm", None)
                 clean.pop("gamma_depth_m", None)
+                clean.pop("gamma_K_pct", None)
+                clean.pop("gamma_Th_ppm", None)
             updated["records"] = [clean if entry["id"] == record_id else entry for entry in updated["records"]]
         else:
             clean.update(id=uuid.uuid4().hex, created_at=now(), updated_at=now(), source_file="Manual entry", source_sha256="")
