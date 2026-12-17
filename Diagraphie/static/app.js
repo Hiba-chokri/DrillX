@@ -1,4 +1,5 @@
-import {initializePhosphate, openPhosphate, phosphateDatasetChanged} from '/phosphate.js';
+import {initializePhosphate, openPhosphate, phosphateDatasetChanged, predictionsCurrent} from '/phosphate.js';
+import {targetTracksSVG, predictionsReady, predictionThreshold, currentPredictionView} from '/target-tracks.js';
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const curves = [
@@ -579,6 +580,16 @@ function renderResult() {
   $('#result-subtitle').textContent=`${state.data.metadata.hole_id} / ${state.data.metadata.run_id} · ${state.data.processed.length} measurements · revision ${state.data.history.length}`;
   $('#result-summary').innerHTML=summaryPairs().map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
   $('[data-export="spectra"]').disabled=!state.data.spectra.some(Boolean);
+  const app=state.data.predictions?.application;
+  const current=predictionsCurrent()??Boolean(app&&app.processing_revision===state.data.history.length);
+  $('[data-export="predictions"]').disabled=!current;
+  $('[data-export="svg"]').disabled=!current||!predictionsReady();
+  $('#prediction-export-note').hidden=current&&predictionsReady();
+  $('#prediction-export-note').textContent=!app?'Predictions are unavailable: no trained model was applied to this log.':!current?'Corrections changed the log: open Visualize to recalculate the predictions before downloading them.':'Open Visualize once to prepare the prediction plot.';
+}
+function predictionSvgExport() {
+  const svg=targetTracksSVG();if(!svg)return toast('Open Visualize to prepare the prediction plot.',true);
+  saveBlob(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),`${state.data.metadata.hole_id.replace(/[^a-z0-9_-]/gi,'_')}_predictions_${currentPredictionView()}.svg`);
 }
 function exportHeatmap() {
   const canvas=document.createElement('canvas');canvas.width=1400;canvas.height=420;
@@ -700,6 +711,8 @@ $('#download-bundle').addEventListener('click',()=>download('zip'));
 $$('[data-export]').forEach(el=>el.addEventListener('click',()=>{
   const kind=el.dataset.export;
   if(kind==='png')return pngExport();
+  if(kind==='svg')return predictionSvgExport();
+  if(kind==='predictions')return download('predictions',predictionsReady()?'?'+new URLSearchParams({threshold:String(predictionThreshold())}):'');
   if(kind==='pdf'){preparePrint();window.print();return;}
   download(kind);
 }));

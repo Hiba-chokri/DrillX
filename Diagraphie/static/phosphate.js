@@ -55,6 +55,9 @@ export async function openPhosphate(force=false){
  }catch(error){if(request===state.request)$('#phosphate-load-status').textContent=error.message;}
 }
 
+// Freshness as Visualize last saw it; null when Visualize has not loaded this dataset.
+export function predictionsCurrent(){return state.data&&!state.reload&&state.id===context.getDataset()?.id?current():null;}
+
 export function phosphateDatasetChanged(){state.reload=true;state.request++;state.loading=false;}
 
 export function initializePhosphate(options){

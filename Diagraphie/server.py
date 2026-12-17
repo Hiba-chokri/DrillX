@@ -213,7 +213,7 @@ class Handler(BaseHTTPRequestHandler):
             if kind == "predictions":
                 threshold=parse_qs(parsed.query).get("threshold",[None])[0]
                 content=prediction.csv_bytes(dataset,active_model(),threshold)
-                return self.send(content, content_type="text/csv; charset=utf-8", filename=name + "_phosphate_" + kind + ".csv")
+                return self.send(content, content_type="text/csv; charset=utf-8", filename=name + "_predictions.csv")
             if kind == "xyz":
                 return self.send(xyz_bytes(dataset, parse_qs(parsed.query)), content_type="text/plain; charset=utf-8", filename=name + ".xyz")
             if kind in ("spectra", "stabilized"):
