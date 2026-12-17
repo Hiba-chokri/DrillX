@@ -1,0 +1,7 @@
+pandas
+openpyxl
+scikit-learn
+fastapi
+uvicorn
+requests
+joblib
