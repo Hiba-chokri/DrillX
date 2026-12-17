@@ -47,7 +47,7 @@ async function predict(){
 export async function openPhosphate(force=false){
  const dataset=context.getDataset();if(!dataset)return;
  if(state.id!==dataset.id){state.id=dataset.id;state.data=null;state.reload=true;state.optionsDirty=false;state.loading=false;$('#prediction-options').reset();}
- // Fetch on each opening so edits in Geological units update the layer view.
+ // Fetch on each opening so applied corrections refresh the predictions.
  const request=++state.request,id=dataset.id;
  render();$('#phosphate-load-status').textContent='Ouverture des prédictions et du modèle entraîné…';
  try{
@@ -63,7 +63,6 @@ export function phosphateDatasetChanged(){state.reload=true;state.request++;stat
 export function initializePhosphate(options){
  context=options;
  initializeTargetTracks({...options,canExport});
- $('#prediction-new-file').addEventListener('click',context.openAcquisition);
  $('#prediction-options').addEventListener('submit',event=>{event.preventDefault();predict();});
  for(const id of ['#prediction-exclude','#prediction-extrapolate'])$(id).addEventListener('change',()=>{state.optionsDirty=true;render();});
  $('#phosphate-export-depth').addEventListener('click',()=>{

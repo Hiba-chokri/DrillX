@@ -1,6 +1,4 @@
 import {initializePhosphate, openPhosphate, phosphateDatasetChanged} from '/phosphate.js';
-import {initializeUnits, openUnits, unitsDatasetChanged} from '/units.js';
-import {initializeLaboratory, openLaboratory, laboratoryDatasetChanged} from '/laboratory.js';
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const curves = [
@@ -9,9 +7,9 @@ const curves = [
   {key:'U_ppm', name:'Uranium', short:'U', unit:'ppm', color:'#5a9269'},
   {key:'Th_ppm', name:'Thorium', short:'Th', unit:'ppm', color:'#c37c64'},
 ];
+const steps=['upload','correct','visualize','export'];
 const state = {data:null, selected:0, tab:'tracks', step:'upload', dirty:false, page:0, sorted:[], actions:[], editingActionIndex:null, preview:null, previewLoading:false, previewSequence:0, previewError:''};
 let correctionPreviewTimer;
-const initialStep=new URLSearchParams(window.location.search).get('view')==='review'?'review':'phosphate';
 const icons = {
   chevron:'<path d="m9 5 7 7-7 7"/>',
   target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/>',
@@ -89,12 +87,10 @@ function switchStep(step, scroll=true) {
   state.step=step;
   expandModule('gamma',true);
   $('#upload-view').hidden=step!=='upload';
-  $('#workspace-view').hidden=!['review','correct'].includes(step);
+  $('#workspace-view').hidden=step!=='correct';
   $('#export-view').hidden=step!=='export';
-  $('#lab-view').hidden=step!=='lab';
-  $('#units-view').hidden=step!=='units';
-  $('#phosphate-view').hidden=step!=='phosphate';
-  const order=['upload','review','correct','export'];
+  $('#phosphate-view').hidden=step!=='visualize';
+  const order=steps;
   $$('.step').forEach(el=>{
     el.classList.toggle('active',el.dataset.step===step);
     el.classList.toggle('done',Boolean(state.data)&&order.includes(step)&&order.includes(el.dataset.step)&&order.indexOf(el.dataset.step)<order.indexOf(step));
@@ -102,9 +98,7 @@ function switchStep(step, scroll=true) {
     if(el.dataset.step===step) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
   });
   if(step==='export') renderResult();
-  if(step==='lab')openLaboratory();
-  if(step==='units')openUnits();
-  if(step==='phosphate')openPhosphate();
+  if(step==='visualize')openPhosphate();
   renderMode();
   const wasOpen=document.body.classList.contains('sidebar-open');
   setSidebar(false);
@@ -114,45 +108,18 @@ function switchStep(step, scroll=true) {
 function renderMode() {
   $$('[data-step-only]').forEach(el=>el.hidden=el.dataset.stepOnly!==state.step);
   $('#workspace-view').dataset.mode=state.step;
-  $('#page-title').textContent={upload:'Upload',review:'Review',correct:'Correct',export:'Generate',lab:'Laboratory data',units:'Geological units',phosphate:'Lithologie & P₂O₅'}[state.step];
-  $('#stage-indicator').textContent=['lab','units','phosphate'].includes(state.step)?`Interpretation · ${state.step==='units'?1:2} of 4`:`Step ${['upload','review','correct','export'].indexOf(state.step)+1} of 4`;
-  $('#step-description').textContent={upload:'Import a TFD or CSV acquisition to begin.',review:'Explore depth curves, spectra, quality flags and candidate intervals.',correct:'Refine individual readings or apply processing to the full log.',export:'Download corrected measurements, plots and interval reports.',lab:'Attach laboratory phosphate results to the corresponding gamma depths.',units:'Step 1 · View K, U and Th profiles and proposed layer intervals.',phosphate:'Step 2 · Predict on the uploaded log using the saved trained model.'}[state.step];
-  if(state.step==='upload'&&initialStep==='phosphate')$('#step-description').textContent='Pour ouvrir la partie 2, chargez S5/S10 ou ouvrez l’exemple S5 ci-dessous.';
+  $('#page-title').textContent={upload:'Upload',correct:'Correct',visualize:'Visualize',export:'Generate'}[state.step];
+  $('#stage-indicator').textContent=`Step ${steps.indexOf(state.step)+1} of 4`;
+  $('#step-description').textContent={upload:'Import a TFD or CSV acquisition to begin.',correct:'Check the log, spectra and quality flags, and correct readings if needed.',visualize:'See the uploaded data with its lithology, P₂O₅ and interval predictions.',export:'Download corrected measurements, predictions, plots and reports.'}[state.step];
   $('#new-file').hidden=state.step==='upload';
   if(!state.data)return;
   renderViewerHeading();
   $('#edit-action-label').textContent='Edit measurement';
   renderTable();renderDirty();renderCharts();renderSelected();
 }
-function renderInterpretation() {
-  const a=state.data.interpretation,c=a.settings;
-  $('#peak-percentile').value=c.percentile;
-  $('#min-thickness').value=c.min_thickness_m;
-  $('#screening-exclude-flagged').checked=c.exclude_flagged;
-  $('#screening-thresholds').innerHTML=`<strong>GR ≥ ${fmt(a.thresholds.GR_API)} API · U ≥ ${fmt(a.thresholds.U_ppm)} ppm</strong><span>Percentile ${fmt(c.percentile,0)} · minimum ${fmt(c.min_thickness_m)} m</span>`;
-  $('#screening-thresholds').title=`${a.method} ${a.eligible_samples} assessed; ${a.unassessed_samples} unassessed. Revision ${a.processing_revision}.`;
-  $('#interval-count').textContent=`${a.intervals.length} candidate interval${a.intervals.length===1?'':'s'}`;
-  $('#interval-list').innerHTML=a.intervals.map(interval=>`<button type="button" class="interval-item" data-sample="${interval.peak_sample}"><span><strong>P? ${interval.id} · ${fmt(interval.top_m)}–${fmt(interval.bottom_m)} m</strong><small>${fmt(interval.thickness_m)} m · ${interval.samples} readings</small></span><small>U ${fmt(interval.peak_U_ppm)} ppm<br>GR ${fmt(interval.peak_GR_API)} API</small></button>`).join('') || '<p class="screening-help">No intervals meet this rule.</p>';
-}
-async function updateInterpretation(event) {
-  event.preventDefault();
-  const result=await busy('Updating the candidate interpretation…',()=>api(`/api/datasets/${state.data.id}/interpret`,{
-    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({settings:{
-      percentile:Number($('#peak-percentile').value),min_thickness_m:Number($('#min-thickness').value),exclude_flagged:$('#screening-exclude-flagged').checked}})
-  }));
-  if(!result)return;
-  // Screening uses the last applied measurements; retain any pending correction draft.
-  state.data.interpretation=result.interpretation;
-  state.data.interpretation_history=result.interpretation_history;
-  state.data.processed=result.processed;
-  renderInterpretation();renderSelected();renderCharts();renderTable();renderDirty();
-  toast('Candidate track updated.');
-}
 function acceptDataset(data, initial=false) {
   const selectedSample=state.data?.raw[state.selected]?.sample;
   state.data=data;
-  laboratoryDatasetChanged();
-  unitsDatasetChanged();
   phosphateDatasetChanged();
   clearTimeout(correctionPreviewTimer);
   state.actions=[];state.preview=null;state.previewLoading=false;state.editingActionIndex=null;state.previewSequence++;state.previewError='';
@@ -176,9 +143,9 @@ function acceptDataset(data, initial=false) {
   $('#dataset-subtitle').textContent=`${data.metadata.hole_id} / ${data.metadata.run_id}`;
   $('#revision-label').textContent=`Revision ${data.history.length}`;
   $('#depth-slider').max=data.raw.length-1;
-  renderStats(); renderSelected(true); renderCharts(); renderTable(); renderDirty(); renderInterpretation(); renderMode();
+  renderStats(); renderSelected(true); renderCharts(); renderTable(); renderDirty(); renderMode();
   $$('.step[data-step]').forEach(el=>el.disabled=false);
-  if(initial) switchStep(initialStep);
+  if(initial) switchStep('correct');
 }
 function renderStats() {
   const data=state.data, depths=data.processed.map(r=>r.depth_m);
@@ -203,9 +170,9 @@ function measurementStatistics(source) {
 }
 function showWorkspaceInfo() {
   const d=state.data;
-  const entries=[['Workspace','Local'],['Current task','02 · Spectral gamma'],['Acquisition',d?d.metadata.filename:'No file selected'],['Hole / run',d?`${d.metadata.hole_id} / ${d.metadata.run_id}`:'—'],['Format',d?d.metadata.format:'TFD or CSV'],['Measurements',d?d.raw.length.toLocaleString():'—'],['Applied revision',d?d.history.length:'—'],['Pending corrections',state.dirty?'Yes':'None']];
+  const entries=[['Workspace','Local'],['Current task','Spectral gamma'],['Acquisition',d?d.metadata.filename:'No file selected'],['Hole / run',d?`${d.metadata.hole_id} / ${d.metadata.run_id}`:'—'],['Format',d?d.metadata.format:'TFD or CSV'],['Measurements',d?d.raw.length.toLocaleString():'—'],['Applied revision',d?d.history.length:'—'],['Pending corrections',state.dirty?'Yes':'None']];
   $('#workspace-info-grid').innerHTML=entries.map(([label,value])=>`<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join('');
-  const notes=d?[...d.metadata.warnings,d.interpretation.limitation]:['Supported inputs: a TFD acquisition or a measurement CSV, with optional matching spectrum CSVs.','Maximum file size: 50 MB.','Phosphate intervals are unconfirmed screening hypotheses.'];
+  const notes=d?d.metadata.warnings:['Supported inputs: a TFD acquisition or a measurement CSV, with optional matching spectrum CSVs.','Maximum file size: 50 MB.','Lithology and P₂O₅ are model estimates, not laboratory measurements.'];
   $('#workspace-source-notes').innerHTML=notes.map(note=>`<li>${esc(note)}</li>`).join('');
   $('#workspace-info-dialog').showModal();
 }
@@ -220,9 +187,6 @@ function renderSelected(seedBuilder=false) {
   $('#sample-detail').textContent=`Live time: ${fmt(row.live_s,3)} s · Counts: ${fmt(row.counts,0)} · Chi²: ${fmt(row.chi2)}${row.manual?' · Manually corrected':''}`;
   const raw=state.data.raw[state.selected];
   $('#selected-comparison').innerHTML=curves.map(c=>`<div><span>${c.short}</span><span>${fmt(raw[c.key])} → <strong>${fmt(row[c.key])}</strong> ${c.unit}</span></div>`).join('');
-  $('#selected-screening').textContent={candidate:'Candidate phosphate · unconfirmed',short_peak:'Short GR/U peak',unassessed:'Unassessed',below_rule:'Below screening rule'}[row.phosphate_screening] || 'Unassessed';
-  $('#selected-screening').title=row.phosphate_reason || '';
-  $('#selected-screening').className='screening-status '+(row.phosphate_screening || 'unassessed');
   if(state.preview&&state.step==='correct'){
     const draft=state.preview.processed[state.selected];
     $('#selected-comparison').innerHTML=curves.map(c=>`<div><span>${c.short}</span><span>${fmt(raw[c.key])} → ${fmt(row[c.key])} → <strong class="preview-value">${fmt(draft[c.key])}</strong></span></div>`).join('');
@@ -251,7 +215,7 @@ function svgTracks(forExport=false) {
   const {width:W,left:L,top:T,bottom:B}=chartLayout;
   const showStatistics=$('#show-track-statistics').checked;
   const H=chartLayout.height+(showStatistics?85:0);
-  const hypothesisWidth=140, tw=(W-L-18-hypothesisWidth)/4;
+  const tw=(W-L-18)/4;
   const bounds=depthBounds(undefined,!forExport),y=d=>T+(d-bounds.min)/(bounds.max-bounds.min)*(B-T);
   let depthDecimals=0;
   while(depthDecimals<8&&Math.abs(bounds.step*10**depthDecimals-Math.round(bounds.step*10**depthDecimals))>1e-8)depthDecimals++;
@@ -301,24 +265,9 @@ function svgTracks(forExport=false) {
     if(!values.length)content+=`<text x="${(left+right)/2}" y="${(T+B)/2}" text-anchor="middle" font-size="12" fill="#a0ab96">No data</text>`;
     if(!forExport && present(selected[curve.key]))content+=`<circle cx="${x(selected[curve.key])}" cy="${y(selected.depth_m)}" r="4" fill="${curve.color}" stroke="white" stroke-width="1.5"/>`;
   });
-  const hx=L+4*tw+10,hw=hypothesisWidth-20;
-  content+=`<rect x="${hx}" y="6" width="${hw}" height="50" rx="3" fill="#fbf0d8"/><text x="${hx+8}" y="24" font-size="11" font-weight="600" fill="#94702e">Phosphate?</text><text x="${hx+8}" y="43" font-size="10" fill="#a18a5b">Candidate only</text><rect x="${hx}" y="${T}" width="${hw}" height="${B-T}" fill="#fafbf8" stroke="#e8ede2"/>`;
-  const analysis=state.data.interpretation;
-  const step=analysis.nominal_step_m || .05;
-  for(const row of processed){
-    if(!['unassessed','short_peak'].includes(row.phosphate_screening))continue;
-    const top=Math.max(T,y(row.depth_m-step/2)),bottom=Math.min(B,y(row.depth_m+step/2));
-    const fill=row.phosphate_screening==='unassessed'?'#e1e5df':'#f5dfab';
-    content+=`<rect x="${hx+1}" y="${top}" width="${hw-2}" height="${Math.max(1,bottom-top)}" fill="${fill}"/>`;
-  }
-  for(const interval of analysis.intervals){
-    const top=y(interval.top_m),bottom=y(interval.bottom_m);
-    content+=`<rect x="${hx+2}" y="${top}" width="${hw-4}" height="${Math.max(2,bottom-top)}" rx="2" fill="#d4a345" opacity=".85"><title>Candidate ${interval.id}: ${fmt(interval.top_m)}–${fmt(interval.bottom_m)} m. Unconfirmed phosphate hypothesis.</title></rect>`;
-    if(bottom-top>13)content+=`<text x="${hx+hw/2}" y="${(top+bottom)/2+4}" font-size="10" text-anchor="middle" fill="#5d461b">P? ${interval.id}</text>`;
-  }
   if(!forExport)content+=`<line x1="${L}" y1="${y(selected.depth_m)}" x2="${W-18}" y2="${y(selected.depth_m)}" stroke="#447859" stroke-dasharray="5 4" opacity=".6"/><rect x="3" y="${y(selected.depth_m)-10}" width="48" height="20" rx="3" fill="#2b6c55"/><text x="27" y="${y(selected.depth_m)+4}" text-anchor="middle" font-size="10" fill="white">${fmt(selected.depth_m)}</text>`;
   if(showStatistics)content+=`<text x="${L}" y="${H-11}" font-size="10" fill="#91a082">Full-log applied statistics · dotted: min/max · dashed: average</text>`;
-  const label='GR, K, U and Th depth tracks with optional full-log statistics and an unconfirmed candidate phosphate interpretation';
+  const label='GR, K, U and Th depth tracks with optional full-log statistics';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Arial, sans-serif" role="img" aria-label="${label}">${content}</svg>`;
 }
 function renderCharts() {
@@ -390,9 +339,8 @@ function renderTable() {
   $('#table-count').textContent=`${rows.length} measurements`;
   $('#table-body').innerHTML=rows.slice(state.page*25,(state.page+1)*25).map(i=>{
     const r=state.data.processed[i];
-    const label={candidate:'Candidate',short_peak:'Short peak',unassessed:'Unassessed',below_rule:'Below rule'}[r.phosphate_screening] || 'Unassessed';
-    return `<tr data-index="${i}" class="${i===state.selected?'selected':''}" tabindex="0" aria-label="Inspect sample ${r.sample}, depth ${fmt(r.depth_m)} metres"><td>#${r.sample}</td><td>${fmt(r.depth_m)}</td>${curves.map(c=>`<td>${fmt(r[c.key])}</td>`).join('')}<td><span class="badge ${r.qc_flags.length?'amber':r.manual?'green':'neutral'}" title="${esc(r.qc_flags.join('; '))}">${r.qc_flags.length?`${r.qc_flags.length} flag${r.qc_flags.length>1?'s':''}`:r.manual?'Edited':'Clear'}</span></td><td title="${esc(r.phosphate_reason)}"><span class="badge ${r.phosphate_screening==='candidate'?'amber':'neutral'}">${label}</span></td>${state.step==='correct'?'<td><button class="text-button row-edit">Edit</button></td>':''}</tr>`;
-  }).join('') || '<tr><td colspan="9">No measurements match this filter.</td></tr>';
+    return `<tr data-index="${i}" class="${i===state.selected?'selected':''}" tabindex="0" aria-label="Inspect sample ${r.sample}, depth ${fmt(r.depth_m)} metres"><td>#${r.sample}</td><td>${fmt(r.depth_m)}</td>${curves.map(c=>`<td>${fmt(r[c.key])}</td>`).join('')}<td><span class="badge ${r.qc_flags.length?'amber':r.manual?'green':'neutral'}" title="${esc(r.qc_flags.join('; '))}">${r.qc_flags.length?`${r.qc_flags.length} flag${r.qc_flags.length>1?'s':''}`:r.manual?'Edited':'Clear'}</span></td><td><button class="text-button row-edit">Edit</button></td></tr>`;
+  }).join('') || '<tr><td colspan="8">No measurements match this filter.</td></tr>';
   $('#page-label').textContent=`Page ${state.page+1} of ${pages}`;
   $('#previous-page').disabled=state.page===0;$('#next-page').disabled=state.page>=pages-1;
 }
@@ -603,7 +551,7 @@ async function uploadFiles(files,attachmentsOnly=false) {
       dataset=await api(`/api/datasets/${dataset.id}/spectra?filename=${encodeURIComponent(file.name)}`,{method:'POST',body:file});
       acceptDataset(dataset,false);
     }
-    if(attachmentsOnly)switchTab('spectrum');else switchStep(initialStep);
+    if(attachmentsOnly)switchTab('spectrum');else switchStep('correct');
     toast(measurement?'File ready.':'Spectra attached.');
   });
   $('#file-input').value='';$('#spectrum-input').value='';
@@ -625,8 +573,7 @@ function summaryPairs() {
   const d=state.data;
   return [['Hole / run',`${d.metadata.hole_id} / ${d.metadata.run_id}`],['Measurements',d.raw.length],['Depth shift',`${fmt(d.options.depth_shift)} m`],
     ['Smoothing',d.options.smooth_m?`${fmt(d.options.smooth_m)} m`:'None'],['Despike',d.options.despike?'Hampel · 7 samples':'Off'],
-    ['Manual corrections',d.edits.length],['Saved revision',d.history.length],['Flagged samples',d.processed.filter(r=>r.qc_flags.length).length],
-    ['Candidate phosphate intervals',d.interpretation.intervals.length],['GR/U peak percentile',d.interpretation.settings.percentile]];
+    ['Manual corrections',d.edits.length],['Saved revision',d.history.length],['Flagged samples',d.processed.filter(r=>r.qc_flags.length).length]];
 }
 function renderResult() {
   $('#result-subtitle').textContent=`${state.data.metadata.hole_id} / ${state.data.metadata.run_id} · ${state.data.processed.length} measurements · revision ${state.data.history.length}`;
@@ -652,8 +599,7 @@ async function pngExport() {
       ctx.drawImage(heat.canvas,120,1630,1600,330);
       ctx.fillStyle='#7c8f74';ctx.font='18px Arial';ctx.fillText('Depth increases downward · channel / bin index → · log intensity',120,2000);
       ctx.fillText('GR and TFD interpretation require validation against acquisition software.',70,2055);
-      ctx.fillText('P? bands are unconfirmed GR/U hypotheses; core logs and phosphate assays are required.',70,2090);
-      ctx.fillText(`GR/U percentile ${state.data.interpretation.settings.percentile}; minimum interval ${state.data.interpretation.settings.min_thickness_m} m. Spectra unchanged.`,70,2125);
+      ctx.fillText('Spectra unchanged.',70,2090);
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
       if(!blob)throw new Error('Image generation failed.');
       saveBlob(blob,`${state.data.metadata.hole_id.replace(/[^a-z0-9_-]/gi,'_')}_log.png`);
@@ -662,16 +608,14 @@ async function pngExport() {
 }
 function preparePrint() {
   const heat=exportHeatmap();
-  $('#print-report').innerHTML=`<div class="eyebrow">DRILLX · SPECTRAL GAMMA</div><h1>${esc(state.data.metadata.hole_id)} / ${esc(state.data.metadata.run_id)}</h1><p>Source: ${esc(state.data.metadata.filename)} · ${state.data.raw.length} measurements · Revision ${state.data.history.length}</p>${svgTracks(true)}<p>Depth increases downward. Solid: processed. Dashed: original. K (%), U (ppm), Th (ppm), GR (API, candidate).</p><p>${esc(state.data.interpretation.limitation)}</p><div class="print-spectrum"><h2>Original ${heat.kind==='spectra'?'raw':'stabilized'} spectrum</h2><p>Depth increases downward. Channel / bin index increases to the right. Log intensity. Spectrum values are unchanged.</p><img src="${heat.canvas.toDataURL()}" alt="Spectrum heat map"><h2>Processing & screening summary</h2><dl>${summaryPairs().map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="print-notes">${state.data.metadata.warnings.map(w=>`<p>${esc(w)}</p>`).join('')}<p>Screening rule: ${esc(state.data.interpretation.method)} Minimum thickness ${fmt(state.data.interpretation.settings.min_thickness_m)} m. GR cutoff ${fmt(state.data.interpretation.thresholds.GR_API)} API; U cutoff ${fmt(state.data.interpretation.thresholds.U_ppm)} ppm.</p></div></div>`;
+  $('#print-report').innerHTML=`<div class="eyebrow">DRILLX · SPECTRAL GAMMA</div><h1>${esc(state.data.metadata.hole_id)} / ${esc(state.data.metadata.run_id)}</h1><p>Source: ${esc(state.data.metadata.filename)} · ${state.data.raw.length} measurements · Revision ${state.data.history.length}</p>${svgTracks(true)}<p>Depth increases downward. Solid: processed. Dashed: original. K (%), U (ppm), Th (ppm), GR (API, candidate).</p><div class="print-spectrum"><h2>Original ${heat.kind==='spectra'?'raw':'stabilized'} spectrum</h2><p>Depth increases downward. Channel / bin index increases to the right. Log intensity. Spectrum values are unchanged.</p><img src="${heat.canvas.toDataURL()}" alt="Spectrum heat map"><h2>Processing summary</h2><dl>${summaryPairs().map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="print-notes">${state.data.metadata.warnings.map(w=>`<p>${esc(w)}</p>`).join('')}</div></div>`;
 }
 renderIcons();
-initializeLaboratory({getDataset:()=>state.data,api,busy,toast,esc,fmt,onLaboratoryChange:phosphateDatasetChanged});
-initializeUnits({getDataset:()=>state.data,api,busy,toast,esc,fmt});
 initializePhosphate({getDataset:()=>state.data,api,busy,toast,esc,fmt,openAcquisition:()=>$('#file-input').click()});
 $$('[data-module-toggle]').forEach(button=>button.addEventListener('click',()=>expandModule(button.dataset.moduleToggle,button.getAttribute('aria-expanded')!=='true')));
 $('#workspace-info-button').addEventListener('click',showWorkspaceInfo);
 $$('[data-step]').forEach(el=>el.addEventListener('click',async()=>{
-  if(el.dataset.step==='export' && state.dirty && !await applyCorrections())return;
+  if(['visualize','export'].includes(el.dataset.step) && state.dirty && !await applyCorrections())return;
   switchStep(el.dataset.step);
 }));
 $$('[data-tab]').forEach(el=>el.addEventListener('click',()=>switchTab(el.dataset.tab)));
@@ -751,9 +695,6 @@ $('#remove-manual-override').addEventListener('click',()=>{
   const action={kind:'remove_manual',scope:'sample',sample:builderRow().sample,field:$('#correction-field').value,reason:'Removed value override'};
   cancelCorrectionEdit();queueCorrection(action);
 });
-$('#interpretation-form').addEventListener('submit',updateInterpretation);
-$('#interval-list').addEventListener('click',e=>{const item=e.target.closest('[data-sample]');if(item)select(state.data.raw.findIndex(r=>r.sample===Number(item.dataset.sample)));});
-$('#download-intervals').addEventListener('click',()=>download('intervals'));
 $('#manual-edit-list').addEventListener('click',e=>{const item=e.target.closest('[data-sample]');if(!item)return;select(state.data.raw.findIndex(r=>r.sample===Number(item.dataset.sample)));openEdit(item.dataset.field);});
 $('#download-bundle').addEventListener('click',()=>download('zip'));
 $$('[data-export]').forEach(el=>el.addEventListener('click',()=>{

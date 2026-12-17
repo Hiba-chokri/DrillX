@@ -3,6 +3,7 @@ import csv
 import io
 import json
 import math
+import re
 from pathlib import Path
 import struct
 import tempfile
@@ -170,6 +171,12 @@ class ApiTests(unittest.TestCase):
         with self.assertRaises(HTTPError) as error:
             self.request(path+'/export/xyz')
         self.assertEqual(error.exception.code, 400)
+
+    def test_index_has_four_steps(self):
+        page = self.request('/').read().decode()
+        self.assertEqual(re.findall(r'data-step="([a-z]+)"', page), ['upload', 'correct', 'visualize', 'export'])
+        for removed in ('units-view', 'lab-view', 'interpretation-form', 'Coming soon', 'Planned'):
+            self.assertNotIn(removed, page)
 
     def test_dynamic_preview_apply_and_stale_drafts(self):
         data = json.load(self.request('/api/upload?filename=preview.csv', b'depth_m,K_pct,U_ppm\n0,1,2\n0.1,3,4\n0.2,5,6\n'))
