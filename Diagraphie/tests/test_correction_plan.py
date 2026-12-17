@@ -1,9 +1,9 @@
 import copy
 import unittest
 
-from drillx.correction_plan import check_revision, preview_plan
-from drillx.parser import DataError, parse_csv
-from drillx.processing import apply
+from Diagraphie.drillx.correction_plan import check_revision, preview_plan
+from Diagraphie.drillx.parser import DataError, parse_csv
+from Diagraphie.drillx.processing import apply
 
 
 class CorrectionPlanTests(unittest.TestCase):

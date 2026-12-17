@@ -12,9 +12,9 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import zipfile
 
-from drillx.parser import DataError, attach_spectra, parse_csv, parse_tfd
-from drillx.processing import process
-import server
+from Diagraphie.drillx.parser import DataError, attach_spectra, parse_csv, parse_tfd
+from Diagraphie.drillx.processing import process
+import Diagraphie.server as server
 
 ROOT = Path(__file__).resolve().parents[1]
 

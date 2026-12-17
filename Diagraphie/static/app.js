@@ -1,3 +1,6 @@
+import {initializePhosphate, openPhosphate, phosphateDatasetChanged} from '/phosphate.js';
+import {initializeUnits, openUnits, unitsDatasetChanged} from '/units.js';
+import {initializeLaboratory, openLaboratory, laboratoryDatasetChanged} from '/laboratory.js';
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const curves = [
@@ -87,14 +90,20 @@ function switchStep(step, scroll=true) {
   $('#upload-view').hidden=step!=='upload';
   $('#workspace-view').hidden=!['review','correct'].includes(step);
   $('#export-view').hidden=step!=='export';
+  $('#lab-view').hidden=step!=='lab';
+  $('#units-view').hidden=step!=='units';
+  $('#phosphate-view').hidden=step!=='phosphate';
   const order=['upload','review','correct','export'];
   $$('.step').forEach(el=>{
     el.classList.toggle('active',el.dataset.step===step);
-    el.classList.toggle('done',Boolean(state.data)&&order.indexOf(el.dataset.step)<order.indexOf(step));
-    el.disabled=el.dataset.step!=='upload' && !state.data;
+    el.classList.toggle('done',Boolean(state.data)&&order.includes(step)&&order.includes(el.dataset.step)&&order.indexOf(el.dataset.step)<order.indexOf(step));
+    el.disabled=!el.dataset.step||(el.dataset.step!=='upload' && !state.data);
     if(el.dataset.step===step) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
   });
   if(step==='export') renderResult();
+  if(step==='lab')openLaboratory();
+  if(step==='units')openUnits();
+  if(step==='phosphate')openPhosphate();
   renderMode();
   const wasOpen=document.body.classList.contains('sidebar-open');
   setSidebar(false);
@@ -104,9 +113,9 @@ function switchStep(step, scroll=true) {
 function renderMode() {
   $$('[data-step-only]').forEach(el=>el.hidden=el.dataset.stepOnly!==state.step);
   $('#workspace-view').dataset.mode=state.step;
-  $('#page-title').textContent={upload:'Upload',review:'Review',correct:'Correct',export:'Generate'}[state.step];
-  $('#stage-indicator').textContent=`Step ${['upload','review','correct','export'].indexOf(state.step)+1} of 4`;
-  $('#step-description').textContent={upload:'Import a TFD or CSV acquisition to begin.',review:'Explore depth curves, spectra, quality flags and candidate intervals.',correct:'Refine individual readings or apply processing to the full log.',export:'Download corrected measurements, plots and interval reports.'}[state.step];
+  $('#page-title').textContent={upload:'Upload',review:'Review',correct:'Correct',export:'Generate',lab:'Laboratory data',units:'Geological units',phosphate:'U–P₂O₅'}[state.step];
+  $('#stage-indicator').textContent=['lab','units','phosphate'].includes(state.step)?`Interpretation · ${state.step==='units'?1:2} of 4`:`Step ${['upload','review','correct','export'].indexOf(state.step)+1} of 4`;
+  $('#step-description').textContent={upload:'Import a TFD or CSV acquisition to begin.',review:'Explore depth curves, spectra, quality flags and candidate intervals.',correct:'Refine individual readings or apply processing to the full log.',export:'Download corrected measurements, plots and interval reports.',lab:'Attach laboratory phosphate results to the corresponding gamma depths.',units:'Step 1 · Propose, adjust and review boundaries using K, U and Th.',phosphate:'Step 2 · Fit and test an exploratory uranium–phosphate relation.'}[state.step];
   $('#new-file').hidden=state.step==='upload';
   if(!state.data)return;
   renderViewerHeading();
@@ -140,6 +149,9 @@ async function updateInterpretation(event) {
 function acceptDataset(data, initial=false) {
   const selectedSample=state.data?.raw[state.selected]?.sample;
   state.data=data;
+  laboratoryDatasetChanged();
+  unitsDatasetChanged();
+  phosphateDatasetChanged();
   clearTimeout(correctionPreviewTimer);
   state.actions=[];state.preview=null;state.previewLoading=false;state.editingActionIndex=null;state.previewSequence++;state.previewError='';
   state.dirty=false;
@@ -163,7 +175,7 @@ function acceptDataset(data, initial=false) {
   $('#revision-label').textContent=`Revision ${data.history.length}`;
   $('#depth-slider').max=data.raw.length-1;
   renderStats(); renderSelected(true); renderCharts(); renderTable(); renderDirty(); renderInterpretation(); renderMode();
-  $$('.step').forEach(el=>el.disabled=false);
+  $$('.step[data-step]').forEach(el=>el.disabled=false);
   if(initial) switchStep('review');
 }
 function renderStats() {
@@ -651,6 +663,9 @@ function preparePrint() {
   $('#print-report').innerHTML=`<div class="eyebrow">DRILLX · SPECTRAL GAMMA</div><h1>${esc(state.data.metadata.hole_id)} / ${esc(state.data.metadata.run_id)}</h1><p>Source: ${esc(state.data.metadata.filename)} · ${state.data.raw.length} measurements · Revision ${state.data.history.length}</p>${svgTracks(true)}<p>Depth increases downward. Solid: processed. Dashed: original. K (%), U (ppm), Th (ppm), GR (API, candidate).</p><p>${esc(state.data.interpretation.limitation)}</p><div class="print-spectrum"><h2>Original ${heat.kind==='spectra'?'raw':'stabilized'} spectrum</h2><p>Depth increases downward. Channel / bin index increases to the right. Log intensity. Spectrum values are unchanged.</p><img src="${heat.canvas.toDataURL()}" alt="Spectrum heat map"><h2>Processing & screening summary</h2><dl>${summaryPairs().map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="print-notes">${state.data.metadata.warnings.map(w=>`<p>${esc(w)}</p>`).join('')}<p>Screening rule: ${esc(state.data.interpretation.method)} Minimum thickness ${fmt(state.data.interpretation.settings.min_thickness_m)} m. GR cutoff ${fmt(state.data.interpretation.thresholds.GR_API)} API; U cutoff ${fmt(state.data.interpretation.thresholds.U_ppm)} ppm.</p></div></div>`;
 }
 renderIcons();
+initializeLaboratory({getDataset:()=>state.data,api,busy,toast,esc,fmt,onLaboratoryChange:phosphateDatasetChanged});
+initializeUnits({getDataset:()=>state.data,api,busy,toast,esc,fmt});
+initializePhosphate({getDataset:()=>state.data,api,busy,toast,esc,fmt,openLaboratory:()=>switchStep('lab')});
 $$('[data-module-toggle]').forEach(button=>button.addEventListener('click',()=>expandModule(button.dataset.moduleToggle,button.getAttribute('aria-expanded')!=='true')));
 $('#workspace-info-button').addEventListener('click',showWorkspaceInfo);
 $$('[data-step]').forEach(el=>el.addEventListener('click',async()=>{

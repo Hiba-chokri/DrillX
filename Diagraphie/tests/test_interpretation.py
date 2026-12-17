@@ -1,9 +1,9 @@
 import copy
 import unittest
 
-from drillx.interpretation import analyse, configure
-from drillx.parser import DataError, parse_csv
-from drillx.processing import apply
+from Diagraphie.drillx.interpretation import analyse, configure
+from Diagraphie.drillx.parser import DataError, parse_csv
+from Diagraphie.drillx.processing import apply
 
 
 def row(sample, depth, gr=10, uranium=1, flags=None):

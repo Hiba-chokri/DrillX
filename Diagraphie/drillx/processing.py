@@ -5,6 +5,7 @@ import statistics
 from datetime import datetime, timezone
 
 from .parser import CURVES, DataError
+from .interpretation import refresh
 
 DEFAULTS = {"depth_shift": 0, "despike": False, "smooth_m": 0,
             "chi2_limit": 5, "speed_limit": 5}
@@ -40,7 +41,7 @@ def process(dataset, options=None, edits=None):
         if not isinstance(edit, dict):
             raise DataError("Each correction must specify sample, field, value and a reason.")
         sample, field = edit.get("sample"), edit.get("field")
-        if not isinstance(sample, int) or sample not in lookup or field not in CURVES:
+        if isinstance(sample, bool) or not isinstance(sample, int) or sample not in lookup or field not in CURVES:
             raise DataError("Correction refers to an unknown sample or curve.")
         if (sample, field) in seen:
             raise DataError("Only one correction per sample and curve is allowed.")
@@ -49,9 +50,13 @@ def process(dataset, options=None, edits=None):
         if not reason or len(reason) > 500:
             raise DataError("Add a correction reason (up to 500 characters).")
         value = finite(edit.get("value"), "Corrected value", -1e9, 1e9)
+        preserve_value = edit.get("preserve_value", True)
+        if not isinstance(preserve_value, bool):
+            raise DataError("preserve_value must be true or false.")
         validated.append({"sample": sample, "field": field, "value": value, "reason": reason,
-                          "original": lookup[sample][field]})
+                          "original": lookup[sample][field], "preserve_value": preserve_value})
         lookup[sample][field] = value
+    manual_cells = {(edit["sample"], edit["field"]) for edit in validated if edit["preserve_value"]}
     order = sorted(range(len(rows)), key=lambda i: (rows[i]["depth_m"], i))
     despiked = set()
     # Hampel on the nearest seven depth-ordered readings, using a 3-MAD threshold.
@@ -59,7 +64,7 @@ def process(dataset, options=None, edits=None):
         for field in CURVES:
             values = [rows[i][field] for i in order]
             for p, index in enumerate(order):
-                if values[p] is None:
+                if values[p] is None or (rows[index]["sample"], field) in manual_cells:
                     continue
                 neighbours = [v for v in values[max(0, p-3):p+4] if v is not None]
                 if len(neighbours) < 3:
@@ -101,7 +106,7 @@ def process(dataset, options=None, edits=None):
                 left += 1
             for field in CURVES:
                 # Preserve gaps: smoothing must not invent a missing acquisition.
-                if source[index][field] is not None:
+                if source[index][field] is not None and (rows[index]["sample"], field) not in manual_cells:
                     # Subtraction in a sliding sum can leave tiny negative residuals.
                     # An all-zero or nonnegative window cannot have a negative mean.
                     value = totals[field] / counts[field] if nonzero[field] else 0.0
@@ -135,4 +140,4 @@ def apply(dataset, options=None, edits=None):
     dataset["processed"], dataset["options"], dataset["edits"] = rows, options, edits
     dataset.setdefault("history", []).append({"at": datetime.now(timezone.utc).isoformat(),
         "options": options, "edits": edits, "revision": len(dataset.get("history", [])) + 1})
-    return dataset
+    return refresh(dataset)

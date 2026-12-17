@@ -13,10 +13,16 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from drillx.parser import CURVES, DataError, attach_spectra, parse_csv, parse_tfd
-from drillx.processing import apply, finite
-from drillx.interpretation import configure, refresh
-from drillx.correction_plan import check_revision, preview_plan
+# Support both `python3 -m Diagraphie.server` and running inside Diagraphie/.
+if __package__ in (None, ""):
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from Diagraphie.drillx.parser import CURVES, DataError, attach_spectra, parse_csv, parse_tfd
+from Diagraphie.drillx.processing import apply, finite
+from Diagraphie.drillx.interpretation import configure, refresh
+from Diagraphie.drillx.correction_plan import check_revision, preview_plan
+from Diagraphie.drillx import laboratory, units, phosphate
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / ".drillx" / "datasets"
@@ -127,11 +133,28 @@ def bundle(dataset):
         archive.writestr("original_measurements.csv", table_csv(dataset["raw"]))
         archive.writestr("processing_history.json", json.dumps(audit(dataset), indent=2))
         archive.writestr("candidate_phosphate_intervals.csv", intervals_csv(dataset))
+        if "phosphate" in dataset:
+            model_view = phosphate.view(dataset)
+            archive.writestr("phosphate_model_history.json", json.dumps({**dataset["phosphate"], "model_stale": model_view["model_stale"], "application_stale": model_view["application_stale"], "limitation": phosphate.LIMITATION}, indent=2))
+            archive.writestr("phosphate_calibration.csv", laboratory.records_csv(dataset["phosphate"]["calibration"]["records"]))
+            if model_view["model"] and not model_view["model_stale"]:
+                archive.writestr("phosphate_evaluation.csv", phosphate.evaluation_csv(dataset))
+            if model_view["application"] and not model_view["application_stale"]:
+                archive.writestr("phosphate_estimates.csv", phosphate.prediction_csv(dataset))
+        if "geological_units" in dataset:
+            archive.writestr("geological_units_history.json", json.dumps({**dataset["geological_units"], "stale": units.view(dataset)["stale"]}, indent=2))
+            if not units.view(dataset)["stale"]:
+                archive.writestr("geological_units.csv", units.export_csv(dataset))
+        lab = laboratory.state_for(dataset)
+        if lab["records"] or lab["history"]:
+            archive.writestr("laboratory_assays.csv", laboratory.records_csv(lab["records"]))
+            archive.writestr("laboratory_gamma_pairs.csv", laboratory.pairs_csv(dataset))
+            archive.writestr("laboratory_history.json", json.dumps(lab, ensure_ascii=False, indent=2))
         for kind, filename in (("spectra", "raw_spectra.csv"), ("stabilized", "stabilized_spectra.csv")):
             if any(row is not None for row in dataset[kind]):
                 archive.writestr(filename, spectrum_csv(dataset, kind))
         for file in dataset_path(dataset["id"]).iterdir():
-            if file.name.startswith(("original.", "attachment_")):
+            if file.name.startswith(("original.", "attachment_", "laboratory_", "phosphate_")):
                 archive.write(file, "source/" + file.name)
         archive.writestr("README.txt", "DrillX spectral gamma first track\n"
             "Corrected curves are derived from original readings. Spectrum values are unchanged.\n"
@@ -189,6 +212,21 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/api/health":
             return self.send({"status": "ok"})
+        if parsed.path == "/api/phosphate-example":
+            path = ROOT / "source" / "examples" / "F1_UP_paired_gamma_P2O5_synthetic.csv"
+            return self.send(path.read_bytes(), content_type="text/csv; charset=utf-8", filename=path.name)
+        model_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/phosphate", parsed.path)
+        if model_match:
+            with LOCK:
+                return self.send(phosphate.view(load(model_match[1])))
+        unit_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/units", parsed.path)
+        if unit_match:
+            with LOCK:
+                return self.send(units.view(load(unit_match[1])))
+        lab_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/laboratory", parsed.path)
+        if lab_match:
+            with LOCK:
+                return self.send(laboratory.laboratory_view(load(lab_match[1])))
         match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})(?:/export/([a-z]+))?", parsed.path)
         if match:
             with LOCK:
@@ -199,6 +237,17 @@ class Handler(BaseHTTPRequestHandler):
             name = re.sub(r"[^a-zA-Z0-9_-]", "_", dataset["metadata"]["hole_id"])[:60] or "drillx"
             if kind == "csv":
                 return self.send(table_csv(dataset["processed"]), content_type="text/csv; charset=utf-8", filename=name + "_corrected.csv")
+            if kind == "units":
+                return self.send(units.export_csv(dataset), content_type="text/csv; charset=utf-8", filename=name + "_geological_units.csv")
+            if kind == "model":
+                model_view = phosphate.view(dataset)
+                return self.send(json.dumps({**phosphate.current(dataset), "model_stale": model_view["model_stale"], "application_stale": model_view["application_stale"], "limitation": phosphate.LIMITATION}, indent=2).encode(), filename=name + "_phosphate_model.json")
+            if kind in ("evaluation", "predictions"):
+                content = phosphate.evaluation_csv(dataset) if kind == "evaluation" else phosphate.prediction_csv(dataset)
+                return self.send(content, content_type="text/csv; charset=utf-8", filename=name + "_phosphate_" + kind + ".csv")
+            if kind in ("assays", "pairs", "labtemplate"):
+                content = laboratory.records_csv(laboratory.state_for(dataset)["records"]) if kind == "assays" else laboratory.pairs_csv(dataset) if kind == "pairs" else laboratory.template_csv(dataset)
+                return self.send(content, content_type="text/csv; charset=utf-8", filename=name + "_" + kind + ".csv")
             if kind == "intervals":
                 return self.send(intervals_csv(dataset), content_type="text/csv; charset=utf-8", filename=name + "_candidate_intervals.csv")
             if kind == "xyz":
@@ -210,7 +259,7 @@ class Handler(BaseHTTPRequestHandler):
             if kind == "zip":
                 return self.send(bundle(dataset), content_type="application/zip", filename=name + "_results.zip")
             raise DataError("Unknown export format.")
-        paths = {"/": "index.html", "/app.js": "app.js", "/styles.css": "styles.css", "/favicon.svg": "favicon.svg"}
+        paths = {"/": "index.html", "/app.js": "app.js", "/laboratory.js": "laboratory.js", "/units.js": "units.js", "/phosphate.js": "phosphate.js", "/styles.css": "styles.css", "/favicon.svg": "favicon.svg"}
         filename = paths.get(parsed.path)
         if not filename:
             return self.send({"error": "Not found"}, 404)
@@ -246,6 +295,70 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path == "/api/upload":
             filename = query.get("filename", ["upload"])[0]
             return self.send(create(self.body(), filename), 201)
+        model_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/phosphate(?:/(import))?", parsed.path)
+        if model_match:
+            dataset = load(model_match[1])
+            if model_match[2]:
+                filename = query.get("filename", [""])[0]
+                content = self.body(laboratory.MAX_FILE)
+                default_log = dataset["metadata"]["hole_id"] if query.get("use_current_log", ["false"])[0] == "true" else ""
+                rows, source = phosphate.import_calibration(content, filename, query.get("origin", [""])[0], default_log)
+                if query.get("commit", ["false"])[0] != "true":
+                    return self.send(phosphate.calibration_preview(rows, source))
+                try:
+                    expected = int(query.get("expected_revision", [""])[0])
+                    expected_processing = int(query.get("expected_processing_revision", [""])[0])
+                except ValueError as exc:
+                    raise DataError("Reload the phosphate model view before importing.") from exc
+                phosphate.check_revision(dataset, {"expected_revision": expected, "expected_processing_revision": expected_processing})
+                storage = "phosphate_" + uuid.uuid4().hex + Path(filename).suffix.lower()
+                source["stored_as"] = storage
+                result = phosphate.commit(dataset, "import", records=rows, source=source)
+                (dataset_path(dataset["id"]) / storage).write_bytes(content)
+            else:
+                result = phosphate.update(dataset, json.loads(self.body(2 * 1024 * 1024)))
+            save(dataset)
+            return self.send(result)
+        unit_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/units", parsed.path)
+        if unit_match:
+            dataset = load(unit_match[1])
+            result = units.update(dataset, json.loads(self.body(2 * 1024 * 1024)))
+            save(dataset)
+            return self.send(result)
+        lab_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/laboratory(?:/(import))?", parsed.path)
+        if lab_match:
+            dataset = load(lab_match[1])
+            if lab_match[2]:
+                filename = query.get("filename", [""])[0]
+                content = self.body(laboratory.MAX_FILE)
+                default_log = dataset["metadata"]["hole_id"] if query.get("use_current_log", ["false"])[0] == "true" else ""
+                rows, source = laboratory.import_records(content, filename, query.get("origin", [""])[0], default_log)
+                # Validate the complete import on a copy before previewing or saving.
+                candidate = {**dataset, "laboratory": laboratory.state_for(dataset)}
+                laboratory.mutate(candidate, "import", records=rows, source=source)
+                if query.get("commit", ["false"])[0] != "true":
+                    preview = laboratory.laboratory_view(dataset, records=rows)
+                    preview["source"] = source
+                    return self.send(preview)
+                try:
+                    expected = int(query.get("expected_revision", [""])[0])
+                except ValueError as exc:
+                    raise DataError("Reload laboratory data before importing.") from exc
+                laboratory.check_revision(dataset, expected)
+                lab = laboratory.mutate(dataset, "import", records=rows, source=source)
+                # Preserve the exact original, using a server-generated storage name.
+                storage_name = "laboratory_" + uuid.uuid4().hex + Path(filename).suffix.lower()
+                (dataset_path(dataset["id"]) / storage_name).write_bytes(content)
+                lab["history"][-1]["source"] = {**source, "stored_as": storage_name}
+            else:
+                request = json.loads(self.body(2 * 1024 * 1024))
+                if not isinstance(request, dict):
+                    raise DataError("Laboratory request must be a JSON object.")
+                laboratory.check_revision(dataset, request.get("expected_revision"))
+                laboratory.mutate(dataset, request.get("operation"), record=request.get("record"),
+                                  record_id=request.get("record_id"), settings=request.get("settings"))
+            save(dataset)
+            return self.send(laboratory.laboratory_view(dataset))
         match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/(process|spectra|interpret|preview)", parsed.path)
         if not match:
             return self.send({"error": "Not found"}, 404)
