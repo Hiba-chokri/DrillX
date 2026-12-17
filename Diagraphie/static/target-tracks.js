@@ -172,6 +172,9 @@ export function renderTargetTracks(value,fittedModel,message='Application du mod
  render();
 }
 
+// Forget the previous dataset's predictions so nothing can export them under a new name.
+export function resetTargetTracks(){application=null;stamp=null;}
+
 export function predictionsReady(){return Boolean(application&&!application.preview&&validThreshold());}
 export function predictionThreshold(){return threshold();}
 

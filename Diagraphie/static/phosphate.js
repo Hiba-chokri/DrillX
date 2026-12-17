@@ -1,4 +1,4 @@
-import {initializeTargetTracks,renderTargetTracks} from '/target-tracks.js';
+import {initializeTargetTracks,renderTargetTracks,resetTargetTracks} from '/target-tracks.js';
 const $=selector=>document.querySelector(selector);
 let context;
 const state={id:null,data:null,reload:true,request:0,loading:false,optionsDirty:false};
@@ -58,7 +58,7 @@ export async function openPhosphate(force=false){
 // Freshness as Visualize last saw it; null when Visualize has not loaded this dataset.
 export function predictionsCurrent(){return state.data&&!state.reload&&state.id===context.getDataset()?.id?current():null;}
 
-export function phosphateDatasetChanged(){state.reload=true;state.request++;state.loading=false;}
+export function phosphateDatasetChanged(){state.reload=true;state.request++;state.loading=false;resetTargetTracks();}
 
 export function initializePhosphate(options){
  context=options;
