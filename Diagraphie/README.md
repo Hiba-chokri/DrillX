@@ -1,17 +1,16 @@
 # DrillX · Diagraphie (spectral gamma)
 
-A local interface for **Upload → Correct → Visualize → Generate**, built around the supplied spectral gamma acquisition. Python's standard library serves a plain HTML/CSS/JavaScript interface. No package installation, API key, or external service is required.
+A local interface for **Upload → Correct & visualize → Generate**, built around the supplied spectral gamma acquisition. Python's standard library serves a plain HTML/CSS/JavaScript interface. No package installation, API key, or external service is required.
 
 ## Workflow
 
 ```mermaid
 flowchart TD
     A["01 Upload<br/>TFD or measurement CSV, optional spectrum CSVs"]
-    B["02 Correct<br/>Log tracks, spectra, data table, correction builder"]
-    C["03 Visualize<br/>K · U · Th + one prediction:<br/>Lithologie | P₂O₅ | Intervalles"]
-    D["04 Generate<br/>All downloads: ZIP, CSVs, plots, report, XYZ"]
-    A --> B --> C --> D
-    B -->|Applied corrections recalculate predictions| C
+    B["02 Correct & visualize<br/>Tabs: Log tracks · Spectrum · Data table · Prédictions<br/>Correction builder beside every tab"]
+    C["03 Generate<br/>All downloads: ZIP, CSVs, plots, report, XYZ"]
+    A --> B --> C
+    B -->|Apply a correction: predictions recalculate| B
 ```
 
 Original files, readings and spectrum values remain unchanged. Corrections create a separate processed dataset with a saved history.
@@ -29,9 +28,9 @@ Open **http://localhost:8000**. To choose another port, run `python3 -m Diagraph
 ## Use the workflow
 
 1. **Upload**: choose **Open sample**, upload `source/S5_UP.tfd`, or upload a measurement CSV (optionally with its spectrum CSVs). The limit is 50 MB per file. Predictions run automatically with the saved model, and the app opens **Correct**.
-2. **Correct**: inspect the log tracks, spectrum heat map, individual spectra and paginated data table. Click a depth or table row, or move the depth slider, to inspect a measurement. Choose a correction in the **Correction builder**, **Add to preview**, check the purple preview curves and changed values, then **Apply draft** to save a revision. **Reset to original readings** clears corrections while keeping the history.
-3. **Visualize**: K, U and Th tracks from the applied data, plus one prediction column chosen with the **Lithologie | P₂O₅ | Intervalles** switch. The table under the plot follows the switch: lithology bands, P₂O₅ estimate status counts, or the potential phosphate intervals at the chosen threshold. **Recalculer les prédictions** changes inference options (flagged readings, extrapolation) without retraining. Pending corrections are applied before Visualize opens; predictions recalculate automatically when the applied data changed.
-4. **Generate**: the only place with downloads: result ZIP, corrected measurements CSV, predictions CSV (lithology, P₂O₅ and interval flag per reading), prediction plot SVG (the view selected in Visualize), log & spectrum PNG, printable PDF report, original raw spectra, processing history JSON, and a vertical-hole XYZ file from collar X, Y and elevation. Prediction downloads are disabled while predictions are stale.
+2. **Correct & visualize**: one screen with four tabs (**Log tracks**, **Spectrum**, **Data table**, **Prédictions**) and the **Correction builder** beside them. Click a depth or table row, or move the depth slider, to inspect a measurement. Choose a correction, **Add to preview**, check the purple preview curves and changed values, then **Apply draft** to save a revision. **Reset to original readings** clears corrections while keeping the history.
+   The **Prédictions** tab shows K, U and Th from the applied data plus one prediction column chosen with the **Lithologie | P₂O₅ | Intervalles** switch; the table under the plot follows the switch. Predictions recalculate automatically when you apply a correction. **Recalculer les prédictions** changes inference options (flagged readings, extrapolation) without retraining.
+3. **Generate**: the only place with downloads: result ZIP, corrected measurements CSV, predictions CSV (lithology, P₂O₅ and interval flag per reading), prediction plot SVG (the view selected in the Prédictions tab), log & spectrum PNG, printable PDF report, original raw spectra, processing history JSON, and a vertical-hole XYZ file from collar X, Y and elevation. Prediction downloads are disabled while predictions are stale.
 
 Applied changes are saved in `.drillx/datasets/` and restored on refresh and server restart. The app binds only to `127.0.0.1` and does not transmit data to an external service.
 
@@ -119,9 +118,9 @@ drillx/laboratory.py      workbook/CSV reading used by model training
 drillx/model_store.py     train once and persist compact reusable predictor
 drillx/prediction.py      versioned prediction runs on new acquisitions
 scripts/train_model.py    prepare or replace the trained predictor from the workbook
-static/app.js             upload, correct and generate workflow
-static/phosphate.js       Visualize: loads and recalculates predictions
-static/target-tracks.js   Visualize: K/U/Th tracks, prediction switch and table
+static/app.js             upload, correct & visualize tabs, generate
+static/phosphate.js       Prédictions tab: loads and recalculates predictions
+static/target-tracks.js   Prédictions tab: K/U/Th tracks, prediction switch and table
 tests/                    data, workflow, prediction and export checks
 source/                   supplied reference data (unchanged)
 ```

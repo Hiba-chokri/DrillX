@@ -8,7 +8,7 @@ const curves = [
   {key:'U_ppm', name:'Uranium', short:'U', unit:'ppm', color:'#5a9269'},
   {key:'Th_ppm', name:'Thorium', short:'Th', unit:'ppm', color:'#c37c64'},
 ];
-const steps=['upload','correct','visualize','export'];
+const steps=['upload','correct','export'];
 const state = {data:null, selected:0, tab:'tracks', step:'upload', dirty:false, page:0, sorted:[], actions:[], editingActionIndex:null, preview:null, previewLoading:false, previewSequence:0, previewError:''};
 let correctionPreviewTimer;
 const icons = {
@@ -90,7 +90,6 @@ function switchStep(step, scroll=true) {
   $('#upload-view').hidden=step!=='upload';
   $('#workspace-view').hidden=step!=='correct';
   $('#export-view').hidden=step!=='export';
-  $('#phosphate-view').hidden=step!=='visualize';
   const order=steps;
   $$('.step').forEach(el=>{
     el.classList.toggle('active',el.dataset.step===step);
@@ -99,7 +98,6 @@ function switchStep(step, scroll=true) {
     if(el.dataset.step===step) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
   });
   if(step==='export') renderResult();
-  if(step==='visualize')openPhosphate();
   renderMode();
   const wasOpen=document.body.classList.contains('sidebar-open');
   setSidebar(false);
@@ -109,9 +107,9 @@ function switchStep(step, scroll=true) {
 function renderMode() {
   $$('[data-step-only]').forEach(el=>el.hidden=el.dataset.stepOnly!==state.step);
   $('#workspace-view').dataset.mode=state.step;
-  $('#page-title').textContent={upload:'Upload',correct:'Correct',visualize:'Visualize',export:'Generate'}[state.step];
-  $('#stage-indicator').textContent=`Step ${steps.indexOf(state.step)+1} of 4`;
-  $('#step-description').textContent={upload:'Import a TFD or CSV acquisition to begin.',correct:'Check the log, spectra and quality flags, and correct readings if needed.',visualize:'See the uploaded data with its lithology, P₂O₅ and interval predictions.',export:'Download corrected measurements, predictions, plots and reports.'}[state.step];
+  $('#page-title').textContent={upload:'Upload',correct:'Correct & visualize',export:'Generate'}[state.step];
+  $('#stage-indicator').textContent=`Step ${steps.indexOf(state.step)+1} of 3`;
+  $('#step-description').textContent={upload:'Import a TFD or CSV acquisition to begin.',correct:'Check and correct the log, then see its lithology, P₂O₅ and interval predictions in the Prédictions tab.',export:'Download corrected measurements, predictions, plots and reports.'}[state.step];
   $('#new-file').hidden=state.step==='upload';
   if(!state.data)return;
   renderViewerHeading();
@@ -147,6 +145,7 @@ function acceptDataset(data, initial=false) {
   renderStats(); renderSelected(true); renderCharts(); renderTable(); renderDirty(); renderMode();
   $$('.step[data-step]').forEach(el=>el.disabled=false);
   if(initial) switchStep('correct');
+  else if(state.tab==='predictions') openPhosphate();
 }
 function renderStats() {
   const data=state.data, depths=data.processed.map(r=>r.depth_m);
@@ -522,15 +521,16 @@ function openEdit(field) {
 function switchTab(tab) {
   state.tab=tab;
   $$('[data-tab]').forEach(el=>{el.classList.toggle('selected',el.dataset.tab===tab);el.setAttribute('aria-selected',String(el.dataset.tab===tab));});
-  ['tracks','spectrum','table'].forEach(t=>$(`#${t}-panel`).hidden=t!==tab);
+  ['tracks','spectrum','table','predictions'].forEach(t=>$(`#${t}-panel`).hidden=t!==tab);
   $('#show-errors').closest('label').hidden=tab!=='tracks';
   renderViewerHeading();
   if(tab==='spectrum')renderSpectrum();
   if(tab==='table')renderTable();
+  if(tab==='predictions')openPhosphate();
   if(state.data)renderCharts();
 }
 function renderViewerHeading() {
-  $('#viewer-title').textContent=state.tab==='tracks'?(state.step==='correct'?'Original & applied log':'Log tracks'):state.tab==='spectrum'?'Spectra':'Measurements';
+  $('#viewer-title').textContent=state.tab==='tracks'?(state.step==='correct'?'Original & applied log':'Log tracks'):state.tab==='spectrum'?'Spectra':state.tab==='predictions'?'Prédictions':'Measurements';
   $('.viewer-legend').hidden=state.tab!=='tracks';
 }
 async function uploadFiles(files,attachmentsOnly=false) {
@@ -585,10 +585,10 @@ function renderResult() {
   $('[data-export="predictions"]').disabled=!current;
   $('[data-export="svg"]').disabled=!current||!predictionsReady();
   $('#prediction-export-note').hidden=current&&predictionsReady();
-  $('#prediction-export-note').textContent=!app?'Predictions are unavailable: no trained model was applied to this log.':!current?'Corrections changed the log: open Visualize to recalculate the predictions before downloading them.':'Open Visualize once to prepare the prediction plot.';
+  $('#prediction-export-note').textContent=!app?'Predictions are unavailable: no trained model was applied to this log.':!current?'Corrections changed the log: open the Prédictions tab to recalculate the predictions before downloading them.':'Open the Prédictions tab once to prepare the prediction plot.';
 }
 function predictionSvgExport() {
-  const svg=targetTracksSVG();if(!svg)return toast('Open Visualize to prepare the prediction plot.',true);
+  const svg=targetTracksSVG();if(!svg)return toast('Open the Prédictions tab to prepare the prediction plot.',true);
   saveBlob(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),`${state.data.metadata.hole_id.replace(/[^a-z0-9_-]/gi,'_')}_predictions_${currentPredictionView()}.svg`);
 }
 function exportHeatmap() {
@@ -626,7 +626,7 @@ initializePhosphate({getDataset:()=>state.data,api,busy,toast,esc,fmt,openAcquis
 $$('[data-module-toggle]').forEach(button=>button.addEventListener('click',()=>expandModule(button.dataset.moduleToggle,button.getAttribute('aria-expanded')!=='true')));
 $('#workspace-info-button').addEventListener('click',showWorkspaceInfo);
 $$('[data-step]').forEach(el=>el.addEventListener('click',async()=>{
-  if(['visualize','export'].includes(el.dataset.step) && state.dirty && !await applyCorrections())return;
+  if(el.dataset.step==='export' && state.dirty && !await applyCorrections())return;
   switchStep(el.dataset.step);
 }));
 $$('[data-tab]').forEach(el=>el.addEventListener('click',()=>switchTab(el.dataset.tab)));

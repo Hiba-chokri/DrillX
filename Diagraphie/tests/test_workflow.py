@@ -172,10 +172,13 @@ class ApiTests(unittest.TestCase):
             self.request(path+'/export/xyz')
         self.assertEqual(error.exception.code, 400)
 
-    def test_index_has_four_steps(self):
+    def test_index_has_three_steps_and_predictions_tab(self):
         page = self.request('/').read().decode()
-        self.assertEqual(re.findall(r'data-step="([a-z]+)"', page), ['upload', 'correct', 'visualize', 'export'])
-        for removed in ('units-view', 'lab-view', 'interpretation-form', 'Coming soon', 'Planned'):
+        self.assertEqual(re.findall(r'data-step="([a-z]+)"', page), ['upload', 'correct', 'export'])
+        self.assertEqual(re.findall(r'data-tab="([a-z]+)"', page), ['tracks', 'spectrum', 'table', 'predictions'])
+        workspace = page[page.index('id="workspace-view"'):page.index('id="export-view"')]
+        self.assertIn('id="prediction-switch"', workspace)
+        for removed in ('units-view', 'lab-view', 'phosphate-view', 'interpretation-form', 'Coming soon', 'Planned'):
             self.assertNotIn(removed, page)
 
     def test_generate_is_the_only_download_place(self):

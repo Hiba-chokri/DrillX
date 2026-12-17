@@ -9,7 +9,6 @@ const format=value=>value==null?'—':Number(value).toLocaleString('fr-FR',{maxi
 function render(){
  const dataset=context.getDataset();if(!dataset)return;
  const data=state.data,model=data?.trained_model,application=current()?data.application:null;
- $('#phosphate-context').textContent=`${dataset.metadata.filename} · ${dataset.raw.length} mesures · levé ${dataset.metadata.hole_id}`;
  const test=model?.test_metrics,rock=model?.lithology_model?.test_metrics;
  $('#prediction-model-info').textContent=model?`Modèle ${model.id.slice(0,8)} (${model.source_log_ids.join(', ')}) · K/U/Th → lithologie${rock?.accuracy!=null?' ('+format(rock.accuracy*100)+' % au test)':''} ; U → P₂O₅ (MAE ${format(test.mae)} points, R² ${format(test.r2)}).${model.origin==='synthetic'?' Modèle entraîné sur des données simulées.':''}`:'Modèle indisponible : préparez le modèle entraîné sur le serveur pour afficher les prédictions.';
  const guidance=state.loading?'Calcul des prédictions avec le modèle déjà entraîné…':!model?'Le modèle de référence est indisponible.':data?.stale?'Les mesures ont changé : les prédictions doivent être actualisées.':'Le nouveau levé utilise directement le modèle entraîné, sans réimporter le classeur.';
@@ -55,7 +54,7 @@ export async function openPhosphate(force=false){
  }catch(error){if(request===state.request)$('#phosphate-load-status').textContent=error.message;}
 }
 
-// Freshness as Visualize last saw it; null when Visualize has not loaded this dataset.
+// Freshness as the Prédictions tab last saw it; null when it has not loaded this dataset.
 export function predictionsCurrent(){return state.data&&!state.reload&&state.id===context.getDataset()?.id?current():null;}
 
 export function phosphateDatasetChanged(){state.reload=true;state.request++;state.loading=false;resetTargetTracks();}
