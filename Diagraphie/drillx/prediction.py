@@ -1,7 +1,7 @@
 """Apply a saved predictor to new acquisitions, independently of training records."""
 import copy
 
-from . import phosphate, layer_view
+from . import phosphate
 from .parser import DataError
 
 
@@ -14,8 +14,7 @@ def view(dataset,active_model):
                        or not active_model or model['id']!=active_model['id']))
     return {key:data[key] for key in ('revision','model','application')}|{
         'processing_revision':len(dataset.get('history',[])), 'stale':stale,'trained_model':active_model,
-        'model_available':active_model is not None,
-        'layers':layer_view.summarize(dataset,app) if app and not stale else None}
+        'model_available':active_model is not None}
 
 
 def run(dataset,model,options=None):

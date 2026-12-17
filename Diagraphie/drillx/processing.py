@@ -5,7 +5,6 @@ import statistics
 from datetime import datetime, timezone
 
 from .parser import CURVES, DataError
-from .interpretation import refresh
 
 DEFAULTS = {"depth_shift": 0, "despike": False, "smooth_m": 0,
             "chi2_limit": 5, "speed_limit": 5}
@@ -140,4 +139,4 @@ def apply(dataset, options=None, edits=None):
     dataset["processed"], dataset["options"], dataset["edits"] = rows, options, edits
     dataset.setdefault("history", []).append({"at": datetime.now(timezone.utc).isoformat(),
         "options": options, "edits": edits, "revision": len(dataset.get("history", [])) + 1})
-    return refresh(dataset)
+    return dataset

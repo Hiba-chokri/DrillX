@@ -106,5 +106,36 @@ class SharedPredictorApiTests(unittest.TestCase):
             with self.assertRaises(HTTPError):self.call(path)
         self.assertNotIn('points',json.load(self.call(route+'/export/model'))['model'])
 
+    def upload(self):
+        data=json.load(self.call('/api/upload?filename=R_UP.csv',GAMMA));return data,'/api/datasets/'+data['id']
+
+    def test_removed_routes(self):
+        _,route=self.upload()
+        for path in (route+'/units',route+'/laboratory',route+'/phosphate','/units.js','/laboratory.js','/calibration-tracks.js'):
+            with self.subTest(path=path),self.assertRaises(HTTPError) as caught:self.call(path)
+            self.assertIn(caught.exception.code,(400,404))
+        with self.assertRaises(HTTPError) as caught:self.call(route+'/interpret',b'{"settings":{}}')
+        self.assertIn(caught.exception.code,(400,404))
+
+    def test_bundle_contents(self):
+        _,route=self.upload()
+        with ZipFile(io.BytesIO(self.call(route+'/export/zip').read())) as archive:names=archive.namelist()
+        for name in ('corrected_measurements.csv','phosphate_estimates.csv','prediction_model.json'):self.assertIn(name,names)
+        for name in ('candidate_phosphate_intervals.csv','geological_units.csv','laboratory_assays.csv','INTERPRETATION.txt'):self.assertNotIn(name,names)
+
+    def test_legacy_dataset_bundle(self):
+        data,route=self.upload()
+        path=server.dataset_path(data['id'])/'dataset.json';saved=json.loads(path.read_text())
+        saved['interpretation']={'intervals':[],'settings':{}};saved['geological_units']={'units':[]}
+        path.write_text(json.dumps(saved))
+        for kind in ('zip','json'):self.assertEqual(self.call(route+'/export/'+kind).status,200)
+
+    def test_bundle_without_model(self):
+        old=server.active_model;server.active_model=lambda:None
+        try:
+            _,route=self.upload()
+            with ZipFile(io.BytesIO(self.call(route+'/export/zip').read())) as archive:self.assertNotIn('phosphate_estimates.csv',archive.namelist())
+        finally:server.active_model=old
+
 
 if __name__=='__main__':unittest.main()

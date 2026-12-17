@@ -20,9 +20,8 @@ if __package__ in (None, ""):
 
 from Diagraphie.drillx.parser import CURVES, DataError, attach_spectra, parse_csv, parse_tfd
 from Diagraphie.drillx.processing import apply, finite
-from Diagraphie.drillx.interpretation import configure, refresh
 from Diagraphie.drillx.correction_plan import check_revision, preview_plan
-from Diagraphie.drillx import laboratory, units, phosphate, model_store, prediction
+from Diagraphie.drillx import model_store, prediction
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / ".drillx" / "datasets"
@@ -51,7 +50,7 @@ def load(dataset_id):
     path = dataset_path(dataset_id) / "dataset.json"
     if not path.is_file():
         raise DataError("This dataset was not found. Upload the file again or open the sample.")
-    return refresh(json.loads(path.read_text(encoding="utf-8")))
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def create(data, filename):
@@ -74,8 +73,7 @@ def create(data, filename):
 def table_csv(rows):
     columns = ["sample", "depth_m", "raw_depth_m", "timestamp", *CURVES,
                "K_pct_err", "U_ppm_err", "Th_ppm_err", "counts", "live_s", "dead_s",
-               "chi2", "speed_m_min", "voltage_V", "current_mA", "qc_flags", "manual", "despiked",
-               "phosphate_screening", "phosphate_interval", "phosphate_reason"]
+               "chi2", "speed_m_min", "voltage_V", "current_mA", "qc_flags", "manual", "despiked"]
     stream = io.StringIO(newline="")
     writer = csv.writer(stream)
     writer.writerow(columns)
@@ -111,24 +109,10 @@ def xyz_bytes(dataset, query):
 
 
 def audit(dataset):
-    return {k: dataset[k] for k in ("metadata", "options", "edits", "history", "interpretation", "interpretation_history")}
-
-
-def intervals_csv(dataset):
-    stream = io.StringIO(newline="")
-    columns = ["id", "top_m", "bottom_m", "thickness_m", "samples", "peak_GR_API", "peak_U_ppm",
-               "peak_sample", "classification", "confirmed", "screening_percentile", "GR_cutoff_API",
-               "U_cutoff_ppm", "minimum_thickness_m", "exclude_QC_flagged", "processing_revision"]
-    writer = csv.DictWriter(stream, fieldnames=columns)
-    writer.writeheader()
-    screening = dataset["interpretation"]
-    for interval in screening["intervals"]:
-        writer.writerow({**interval, "screening_percentile": screening["settings"]["percentile"],
-            "GR_cutoff_API": screening["thresholds"]["GR_API"], "U_cutoff_ppm": screening["thresholds"]["U_ppm"],
-            "minimum_thickness_m": screening["settings"]["min_thickness_m"],
-            "exclude_QC_flagged": screening["settings"]["exclude_flagged"],
-            "processing_revision": screening["processing_revision"]})
-    return stream.getvalue().encode("utf-8")
+    result = {k: dataset[k] for k in ("metadata", "options", "edits", "history")}
+    if "predictions" in dataset:
+        result["predictions_history"] = dataset["predictions"]["history"]
+    return result
 
 
 def bundle(dataset):
@@ -137,41 +121,24 @@ def bundle(dataset):
         archive.writestr("corrected_measurements.csv", table_csv(dataset["processed"]))
         archive.writestr("original_measurements.csv", table_csv(dataset["raw"]))
         archive.writestr("processing_history.json", json.dumps(audit(dataset), indent=2))
-        archive.writestr("candidate_phosphate_intervals.csv", intervals_csv(dataset))
         if "predictions" in dataset:
             result=prediction.view(dataset,active_model())
             archive.writestr("prediction_model.json",json.dumps(model_store.compact(result['model']),ensure_ascii=False,indent=2))
             if result['application'] and not result['stale']:
                 archive.writestr("phosphate_estimates.csv",prediction.csv_bytes(dataset,active_model()))
-        elif "phosphate" in dataset:
-            model_view = phosphate.view(dataset)
-            if model_view['model']:
-                archive.writestr("prediction_model.json",json.dumps(model_store.compact(model_view['model']),ensure_ascii=False,indent=2))
-            if model_view["application"] and not model_view["application_stale"]:
-                archive.writestr("phosphate_estimates.csv", phosphate.prediction_csv(dataset))
-        if "geological_units" in dataset:
-            archive.writestr("geological_units_history.json", json.dumps({**dataset["geological_units"], "stale": units.view(dataset)["stale"]}, indent=2))
-            if not units.view(dataset)["stale"]:
-                archive.writestr("geological_units.csv", units.export_csv(dataset))
-        lab = laboratory.state_for(dataset)
-        if lab["records"] or lab["history"]:
-            archive.writestr("laboratory_assays.csv", laboratory.records_csv(lab["records"]))
-            archive.writestr("laboratory_gamma_pairs.csv", laboratory.pairs_csv(dataset))
-            archive.writestr("laboratory_history.json", json.dumps(lab, ensure_ascii=False, indent=2))
         for kind, filename in (("spectra", "raw_spectra.csv"), ("stabilized", "stabilized_spectra.csv")):
             if any(row is not None for row in dataset[kind]):
                 archive.writestr(filename, spectrum_csv(dataset, kind))
         for file in dataset_path(dataset["id"]).iterdir():
-            if file.name.startswith(("original.", "attachment_", "laboratory_")):
+            if file.name.startswith(("original.", "attachment_")):
                 archive.write(file, "source/" + file.name)
         archive.writestr("README.txt", "DrillX spectral gamma first track\n"
             "Corrected curves are derived from original readings. Spectrum values are unchanged.\n"
             "Measurement uncertainty columns describe original acquisition uncertainties, not processed uncertainty.\n"
             "GR and speed from TFD are prototype interpretations; validate with the acquisition software.\n"
             "XYZ coordinates use the user's coordinate reference system and vertical-hole assumption.\n"
-            "This bundle contains measurements, spectra, processing history and original input files.\n")
-        archive.writestr("INTERPRETATION.txt", dataset["interpretation"]["limitation"] + "\n"
-                         + dataset["interpretation"]["method"] + "\nSource: " + dataset["interpretation"]["source"] + "\n")
+            "This bundle contains measurements, spectra, predictions, processing history and original input files.\n"
+            "Lithology and P2O5 are model estimates, not laboratory measurements.\n")
     return stream.getvalue()
 
 
@@ -227,18 +194,6 @@ class Handler(BaseHTTPRequestHandler):
         prediction_match=re.fullmatch(r"/api/datasets/([a-f0-9]{32})/prediction",parsed.path)
         if prediction_match:
             with LOCK:return self.send(prediction.view(load(prediction_match[1]),active_model()))
-        model_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/phosphate", parsed.path)
-        if model_match:
-            with LOCK:
-                return self.send(phosphate.view(load(model_match[1])))
-        unit_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/units", parsed.path)
-        if unit_match:
-            with LOCK:
-                return self.send(units.view(load(unit_match[1])))
-        lab_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/laboratory", parsed.path)
-        if lab_match:
-            with LOCK:
-                return self.send(laboratory.laboratory_view(load(lab_match[1])))
         match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})(?:/export/([a-z]+))?", parsed.path)
         if match:
             with LOCK:
@@ -249,23 +204,16 @@ class Handler(BaseHTTPRequestHandler):
             name = re.sub(r"[^a-zA-Z0-9_-]", "_", dataset["metadata"]["hole_id"])[:60] or "drillx"
             if kind == "csv":
                 return self.send(table_csv(dataset["processed"]), content_type="text/csv; charset=utf-8", filename=name + "_corrected.csv")
-            if kind == "units":
-                return self.send(units.export_csv(dataset), content_type="text/csv; charset=utf-8", filename=name + "_geological_units.csv")
             if kind == "model":
-                model=prediction.state(dataset)['model'] if 'predictions' in dataset else phosphate.current(dataset)['model']
+                model=prediction.state(dataset)['model']
                 if not model:raise DataError('No fitted model is available.')
                 return self.send(json.dumps({'model':model_store.compact(model)},ensure_ascii=False,indent=2).encode(),filename=name+'_prediction_model.json')
             if kind in ("sourceprofile","evaluation"):
                 raise DataError('Training rows are not exported. Download the target predictions instead.')
             if kind == "predictions":
                 threshold=parse_qs(parsed.query).get("threshold",[None])[0]
-                content=prediction.csv_bytes(dataset,active_model(),threshold) if 'predictions' in dataset else phosphate.prediction_csv(dataset,threshold)
+                content=prediction.csv_bytes(dataset,active_model(),threshold)
                 return self.send(content, content_type="text/csv; charset=utf-8", filename=name + "_phosphate_" + kind + ".csv")
-            if kind in ("assays", "pairs", "labtemplate"):
-                content = laboratory.records_csv(laboratory.state_for(dataset)["records"]) if kind == "assays" else laboratory.pairs_csv(dataset) if kind == "pairs" else laboratory.template_csv(dataset)
-                return self.send(content, content_type="text/csv; charset=utf-8", filename=name + "_" + kind + ".csv")
-            if kind == "intervals":
-                return self.send(intervals_csv(dataset), content_type="text/csv; charset=utf-8", filename=name + "_candidate_intervals.csv")
             if kind == "xyz":
                 return self.send(xyz_bytes(dataset, parse_qs(parsed.query)), content_type="text/plain; charset=utf-8", filename=name + ".xyz")
             if kind in ("spectra", "stabilized"):
@@ -275,7 +223,7 @@ class Handler(BaseHTTPRequestHandler):
             if kind == "zip":
                 return self.send(bundle(dataset), content_type="application/zip", filename=name + "_results.zip")
             raise DataError("Unknown export format.")
-        paths = {"/": "index.html", "/app.js": "app.js", "/laboratory.js": "laboratory.js", "/units.js": "units.js", "/phosphate.js": "phosphate.js", "/calibration-tracks.js": "calibration-tracks.js", "/target-tracks.js": "target-tracks.js", "/styles.css": "styles.css", "/favicon.svg": "favicon.svg"}
+        paths = {"/": "index.html", "/app.js": "app.js", "/phosphate.js": "phosphate.js", "/target-tracks.js": "target-tracks.js", "/styles.css": "styles.css", "/favicon.svg": "favicon.svg"}
         filename = paths.get(parsed.path)
         if not filename:
             return self.send({"error": "Not found"}, 404)
@@ -317,71 +265,7 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path == "/api/upload":
             filename = query.get("filename", ["upload"])[0]
             return self.send(create(self.body(), filename), 201)
-        model_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/phosphate(?:/(import))?", parsed.path)
-        if model_match:
-            dataset = load(model_match[1])
-            if model_match[2]:
-                filename = query.get("filename", [""])[0]
-                content = self.body(laboratory.MAX_FILE)
-                default_log = dataset["metadata"]["hole_id"] if query.get("use_current_log", ["false"])[0] == "true" else ""
-                rows, source = phosphate.import_calibration(content, filename, query.get("origin", [""])[0], default_log)
-                if query.get("commit", ["false"])[0] != "true":
-                    return self.send(phosphate.calibration_preview(rows, source))
-                try:
-                    expected = int(query.get("expected_revision", [""])[0])
-                    expected_processing = int(query.get("expected_processing_revision", [""])[0])
-                except ValueError as exc:
-                    raise DataError("Reload the phosphate model view before importing.") from exc
-                phosphate.check_revision(dataset, {"expected_revision": expected, "expected_processing_revision": expected_processing})
-                storage = "phosphate_" + uuid.uuid4().hex + Path(filename).suffix.lower()
-                source["stored_as"] = storage
-                result = phosphate.commit(dataset, "import", records=rows, source=source)
-                (dataset_path(dataset["id"]) / storage).write_bytes(content)
-            else:
-                result = phosphate.update(dataset, json.loads(self.body(2 * 1024 * 1024)))
-            save(dataset)
-            return self.send(result)
-        unit_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/units", parsed.path)
-        if unit_match:
-            dataset = load(unit_match[1])
-            result = units.update(dataset, json.loads(self.body(2 * 1024 * 1024)))
-            save(dataset)
-            return self.send(result)
-        lab_match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/laboratory(?:/(import))?", parsed.path)
-        if lab_match:
-            dataset = load(lab_match[1])
-            if lab_match[2]:
-                filename = query.get("filename", [""])[0]
-                content = self.body(laboratory.MAX_FILE)
-                default_log = dataset["metadata"]["hole_id"] if query.get("use_current_log", ["false"])[0] == "true" else ""
-                rows, source = laboratory.import_records(content, filename, query.get("origin", [""])[0], default_log)
-                # Validate the complete import on a copy before previewing or saving.
-                candidate = {**dataset, "laboratory": laboratory.state_for(dataset)}
-                laboratory.mutate(candidate, "import", records=rows, source=source)
-                if query.get("commit", ["false"])[0] != "true":
-                    preview = laboratory.laboratory_view(dataset, records=rows)
-                    preview["source"] = source
-                    return self.send(preview)
-                try:
-                    expected = int(query.get("expected_revision", [""])[0])
-                except ValueError as exc:
-                    raise DataError("Reload laboratory data before importing.") from exc
-                laboratory.check_revision(dataset, expected)
-                lab = laboratory.mutate(dataset, "import", records=rows, source=source)
-                # Preserve the exact original, using a server-generated storage name.
-                storage_name = "laboratory_" + uuid.uuid4().hex + Path(filename).suffix.lower()
-                (dataset_path(dataset["id"]) / storage_name).write_bytes(content)
-                lab["history"][-1]["source"] = {**source, "stored_as": storage_name}
-            else:
-                request = json.loads(self.body(2 * 1024 * 1024))
-                if not isinstance(request, dict):
-                    raise DataError("Laboratory request must be a JSON object.")
-                laboratory.check_revision(dataset, request.get("expected_revision"))
-                laboratory.mutate(dataset, request.get("operation"), record=request.get("record"),
-                                  record_id=request.get("record_id"), settings=request.get("settings"))
-            save(dataset)
-            return self.send(laboratory.laboratory_view(dataset))
-        match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/(process|spectra|interpret|preview)", parsed.path)
+        match = re.fullmatch(r"/api/datasets/([a-f0-9]{32})/(process|spectra|preview)", parsed.path)
         if not match:
             return self.send({"error": "Not found"}, 404)
         dataset = load(match[1])
@@ -396,11 +280,6 @@ class Handler(BaseHTTPRequestHandler):
             data = self.body()
             attach_spectra(dataset, data, filename)
             (dataset_path(dataset["id"]) / ("attachment_" + uuid.uuid4().hex[:8] + ".csv")).write_bytes(data)
-        elif match[2] == "interpret":
-            request = json.loads(self.body(2 * 1024 * 1024))
-            if not isinstance(request, dict):
-                raise DataError("Interpretation request must be a JSON object.")
-            configure(dataset, request.get("settings"))
         else:
             request = json.loads(self.body(2 * 1024 * 1024))
             if not isinstance(request, dict):
