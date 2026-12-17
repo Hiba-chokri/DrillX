@@ -1,13 +1,23 @@
 const $=selector=>document.querySelector(selector);
 const palette=['#c9ac7a','#9db56c','#83b3c1','#d89b78','#ac8bc5','#83b59c','#d6b566','#93aed0'];
-const layerColors=['#eee0c5','#dce8cc','#cedfe0','#ecd0c0','#dfd5e9','#d6e2bd','#d3e4ef','#f1dfb6'];
+const grey='#e6e9e3';
 const fields=[{key:'K_pct',label:'Potassium K (%)',color:'#578bad'},{key:'U_ppm',label:'Uranium U (ppm)',color:'#5a9269'},{key:'Th_ppm',label:'Thorium Th (ppm)',color:'#c37c64'}];
-const format=value=>Number(value).toLocaleString('fr-FR',{maximumFractionDigits:3});
-let context,application,model,stamp,layers;
-const hasUnits=()=>Boolean(layers?.units.length);
+const views={lithology:'Lithologie prédite',p2o5:'P₂O₅ estimé (%)',intervals:'Intervalles potentiels'};
+const pReasons={estimated:'Estimées',extrapolation:'Extrapolées',quality_excluded:'Exclues par le contrôle qualité',outside_training_range:'Hors plage U apprise',outside_physical_range:'Hors plage physique 0–100 %',invalid_uranium:'U manquant ou invalide'};
+const rockReasons={missing_K_U_Th:'K/U/Th manquant',outside_training_range:'hors plage apprise',ambiguous:'ambiguë',quality_excluded:'exclue par le contrôle qualité',model_unavailable:'modèle indisponible'};
+const format=value=>value==null?'—':Number(value).toLocaleString('fr-FR',{maximumFractionDigits:3});
+let context,application,model,stamp,view='lithology';
 const threshold=()=>Number($('#target-tracks-threshold').value);
-const valid=()=>Boolean(application&&$('#target-tracks-threshold').checkValidity());
+const validThreshold=()=>$('#target-tracks-threshold').checkValidity();
+const needsThreshold=()=>view!=='lithology';
+const valid=()=>Boolean(application)&&(!needsThreshold()||validThreshold());
+const classes=()=>model.lithology_model?.classes||[];
+const classColor=name=>palette[Math.max(0,classes().indexOf(name))%palette.length];
 const rows=()=>application.rows.slice().sort((a,b)=>a.depth_m-b.depth_m||a.sample-b.sample);
+const rock=row=>row.lithology_status==='predicted'&&row.predicted_lithology?row.predicted_lithology:null;
+const reached=row=>row.estimated_P2O5_pct==null?null:row.estimated_P2O5_pct>=threshold();
+
+// Merge consecutive readings that share the same value into depth bands.
 function bands(points,key){
  const result=[];
  for(const row of points){
@@ -17,23 +27,33 @@ function bands(points,key){
  }
  return result;
 }
-function candidates(points){return bands(points,r=>r.estimated_P2O5_pct==null?null:r.estimated_P2O5_pct>=threshold()).filter(b=>b.value===true);}
+
+export function currentPredictionView(){return view;}
+export function setPredictionView(next){
+ if(!views[next])return;
+ view=next;
+ for(const button of document.querySelectorAll('[data-prediction]')){
+  const selected=button.dataset.prediction===view;
+  button.classList.toggle('selected',selected);button.setAttribute('aria-selected',String(selected));
+ }
+ render();
+}
+
 export function targetTracksSVG(){
  if(!valid())return '';
- const points=rows(),W=1500,H=hasUnits()?Math.max(1000,Math.min(1800,layers.units.length*48+220)):900,L=70,R=1450,T=115,B=H-95,tw=(R-L)/6;
+ const points=rows(),W=1200,H=900,L=70,R=1160,T=115,B=H-95,tw=(R-L)/4,esc=context.esc;
  let low=Math.min(...points.map(r=>r.depth_m)),high=Math.max(...points.map(r=>r.depth_m));if(low===high)high=low+1;
- const y=depth=>T+(depth-low)/(high-low)*(B-T),esc=context.esc;
+ const y=depth=>T+(depth-low)/(high-low)*(B-T);
  const origin=application.preview?'APERÇU · À CALCULER':application.origin==='synthetic'?'SIMULATION':'EXPLORATOIRE';
- const subtitle=application.preview?application.message:`Unités proposées à partir de K/U/Th · P₂O₅ estimé avec le modèle ${model.source_log_ids.join(', ')} · seuil ≥ ${format(threshold())} %`;
- let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="K U Th, unités proposées, P2O5 estimé et intervalles potentiellement phosphatés sur le levé actif" style="font-family:Inter,Arial,sans-serif"><rect width="${W}" height="${H}" fill="white"/><text x="${L}" y="27" font-size="16" fill="#355c48">${origin} · levé cible ${esc(application.log_id)} · ${esc(context.getDataset().metadata.filename)}</text><text x="${L}" y="49" font-size="11" fill="#839477">${esc(subtitle)}</text>`;
+ const subtitle=application.preview?application.message:`${views[view]} · modèle ${model.source_log_ids.join(', ')}${needsThreshold()?` · seuil ≥ ${format(threshold())} %`:''}`;
+ let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="K, U, Th et ${views[view]}" data-prediction-view="${view}" style="font-family:Inter,Arial,sans-serif"><rect width="${W}" height="${H}" fill="white"/><text x="${L}" y="27" font-size="16" fill="#355c48">${origin} · levé ${esc(application.log_id)} · ${esc(context.getDataset().metadata.filename)}</text><text x="${L}" y="49" font-size="11" fill="#839477">${esc(subtitle)}</text>`;
  for(let i=0;i<=10;i++){
   const depth=low+(high-low)*i/10;
   svg+=`<line x1="${L}" y1="${y(depth)}" x2="${R}" y2="${y(depth)}" stroke="#e7ede2"/><text x="${L-10}" y="${y(depth)+4}" text-anchor="end" font-size="11" fill="#839477">${format(depth)}</text>`;
  }
- const names=[...fields.map(f=>f.label),'Unités proposées','P₂O₅ estimé (%)','Intervalles potentiels'];
- names.forEach((name,i)=>{
+ [...fields.map(f=>f.label),views[view]].forEach((name,i)=>{
   const left=L+i*tw+7;
-  svg+=`<g data-target-track="${[...fields.map(f=>f.key),'units','estimated_P2O5_pct','candidates'][i]}"><rect x="${left}" y="66" width="${tw-17}" height="36" rx="3" fill="#edf3e7"/><text x="${left+9}" y="88" font-size="12" fill="${fields[i]?.color||'#55774e'}">${name}</text></g>`;
+  svg+=`<g data-target-track="${fields[i]?.key||view}"><rect x="${left}" y="66" width="${tw-17}" height="36" rx="3" fill="#edf3e7"/><text x="${left+9}" y="88" font-size="12" fill="${fields[i]?.color||'#55774e'}">${name}</text></g>`;
  });
  function curve(key,index,color){
   const left=L+index*tw+9,right=L+(index+1)*tw-14;
@@ -53,74 +73,91 @@ export function targetTracksSVG(){
   }
  }
  fields.forEach((field,i)=>curve(field.key,i,field.color));
+ const left=L+3*tw+7,width=tw-17;
+ const footer=text=>`<text transform="translate(17 ${(T+B)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#7a906c">Profondeur appliquée (m) ↓</text><text x="${L}" y="${H-50}" font-size="11" fill="#839477">${text}</text><text x="${L}" y="${H-28}" font-size="11" fill="#839477">Prédictions du modèle à vérifier par le géologue ; aucune mesure de laboratoire sur ce graphique.</text></svg>`;
  if(application.preview){
-  for(let i=3;i<6;i++){
-   const left=L+i*tw+7;
-   svg+=`<g data-target-placeholder="${i}"><rect x="${left}" y="${T}" width="${tw-17}" height="${B-T}" fill="#f0f3ec"/><text x="${left+(tw-17)/2}" y="${(T+B)/2}" text-anchor="middle" font-size="13" fill="#839477">À calculer</text></g>`;
+  svg+=`<g data-target-placeholder="prediction"><rect x="${left}" y="${T}" width="${width}" height="${B-T}" fill="#f0f3ec"/><text x="${left+width/2}" y="${(T+B)/2}" text-anchor="middle" font-size="13" fill="#839477">À calculer</text></g>`;
+  return svg+footer('K, U et Th : mesures du levé · la prédiction attend le calcul du modèle.');
+ }
+ if(view==='p2o5'){curve('estimated_P2O5_pct',3,'#9672aa');return svg+footer('Courbe : P₂O₅ estimé · pointillés : seuil · points orange : extrapolations · vide : non estimé');}
+ svg+=`<rect x="${left}" y="${T}" width="${width}" height="${B-T}" fill="#fafbf8"/>`;
+ if(view==='lithology'){
+  for(const band of bands(points,rock)){
+   const top=y(band.top_m),height=Math.max(1,y(band.bottom_m)-top),label=band.value||'Non classée';
+   svg+=`<rect data-target-lithology="${esc(label)}" x="${left}" y="${top}" width="${width}" height="${height}" fill="${band.value?classColor(band.value):grey}"><title>${esc(label)} · ${format(band.top_m)}–${format(band.bottom_m)} m · ${band.readings} mesures</title></rect>`;
+   if(band.value&&height>18)svg+=`<text x="${left+width/2}" y="${top+height/2+4}" text-anchor="middle" font-size="11" fill="#355742">${esc(band.value)}</text>`;
   }
-  return svg+`<text transform="translate(17 ${(T+B)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#7a906c">Profondeur appliquée du levé cible (m) ↓</text><text x="${L}" y="${H-57}" font-size="11" fill="#839477">K, U et Th : mesures du levé · les trois autres colonnes attendent l’application des modèles.</text></svg>`;
+  return svg+footer('Couleurs : lithologie prédite à partir de K, U et Th · gris : non classée');
  }
- const rockLeft=L+3*tw+7;
- svg+=`<rect x="${rockLeft}" y="${T}" width="${tw-17}" height="${B-T}" fill="#f4f5f1"/>`;
- const unitWidth=tw-17;
- if(hasUnits())for(const layer of layers.units){
-  const top=y(layer.top_m),height=y(layer.bottom_m)-top,center=rockLeft+unitWidth/2;
-  const label=`Unité ${layer.number} · ${format(layer.top_m)}–${format(layer.bottom_m)} m · ${layer.reading_count} mesures`;
-  svg+=`<g data-target-layer="${layer.number}"><title>${esc(label)}</title><rect x="${rockLeft}" y="${top}" width="${unitWidth}" height="${height}" fill="${layerColors[(layer.number-1)%layerColors.length]}" stroke="white" stroke-width="1.5"/>`;
-  if(height>18)svg+=`<text x="${center}" y="${top+height/2+4}" text-anchor="middle" font-size="${height>35?14:11}" font-weight="600" fill="#355742">Unité ${layer.number}</text>`;
-  svg+='</g>';
- }
- else svg+=`<text x="${rockLeft+unitWidth/2}" y="${(T+B)/2}" text-anchor="middle" font-size="12" fill="#839477">Unités indisponibles</text>`;
- curve('estimated_P2O5_pct',4,'#9672aa');
- const zoneLeft=L+5*tw+7;
- svg+=`<rect x="${zoneLeft}" y="${T}" width="${tw-17}" height="${B-T}" fill="#fafbf8"/>`;
- for(const band of bands(points,r=>r.estimated_P2O5_pct==null?null:r.estimated_P2O5_pct>=threshold())){
+ for(const band of bands(points,reached)){
   if(band.value===false)continue;
   const height=Math.max(1,y(band.bottom_m)-y(band.top_m));
-  svg+=`<rect data-target-zone="${band.value===true?'candidate':'unestimated'}" x="${zoneLeft}" y="${y(band.top_m)}" width="${tw-17}" height="${height}" fill="${band.value?'#e5c783':'#e3e7df'}"><title>${band.value?'Seuil atteint':'P₂O₅ non estimé'} · ${format(band.top_m)}–${format(band.bottom_m)} m</title></rect>`;
-  if(band.value&&height>25)svg+=`<text x="${zoneLeft+7}" y="${y((band.top_m+band.bottom_m)/2)+4}" font-size="10" fill="#886c35">${format(band.top_m)}–${format(band.bottom_m)} m</text>`;
+  svg+=`<rect data-target-zone="${band.value===true?'candidate':'unestimated'}" x="${left}" y="${y(band.top_m)}" width="${width}" height="${height}" fill="${band.value?'#e5c783':grey}"><title>${band.value?'Seuil atteint':'P₂O₅ non estimé'} · ${format(band.top_m)}–${format(band.bottom_m)} m</title></rect>`;
+  if(band.value&&height>25)svg+=`<text x="${left+7}" y="${y((band.top_m+band.bottom_m)/2)+4}" font-size="10" fill="#886c35">${format(band.top_m)}–${format(band.bottom_m)} m</text>`;
  }
- if(hasUnits()){
-  const edges=[...new Set(layers.units.flatMap(layer=>[layer.top_m,layer.bottom_m]))].sort((a,b)=>a-b);
-  for(const depth of edges){
-   const yy=y(depth),labelY=depth===edges.at(-1)?yy-5:yy+12;
-   svg+=`<g data-target-layer-boundary="${depth}"><line x1="${L}" y1="${yy}" x2="${rockLeft+tw-17}" y2="${yy}" stroke="#53745c" stroke-width="1" stroke-dasharray="6 4"/><text x="${rockLeft+unitWidth-3}" y="${labelY}" text-anchor="end" font-size="9" fill="#355742" stroke="white" stroke-width="3" paint-order="stroke">${format(depth)} m</text></g>`;
-  }
- }
- svg+=`<text transform="translate(17 ${(T+B)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#7a906c">Profondeur appliquée du levé cible (m) ↓</text><text x="${L}" y="${H-57}" font-size="11" fill="#839477">Couleurs : unités distinctes · pointillés : limites proposées · gris : P₂O₅ non estimé · or : seuil atteint</text><text x="${L}" y="${H-33}" font-size="11" fill="#839477">Unités à vérifier par le géologue ; P₂O₅ estimé par le modèle, sans mesure de laboratoire sur ce graphique.</text></svg>`;
- return svg;
+ return svg+footer('Or : P₂O₅ estimé au-dessus du seuil · gris : non estimé · blanc : sous le seuil');
 }
+
+function table(head,body,empty){
+ $('#prediction-table thead').innerHTML=`<tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>`;
+ $('#prediction-table tbody').innerHTML=body.join('')||`<tr><td colspan="${head.length}" class="lab-empty">${empty}</td></tr>`;
+}
+
 function render(){
- const layerRows=layers?.units||[];
- $('#target-layer-note').textContent=layerRows.length?`${layerRows.length} unités · ${layers.source==='saved'?'limites enregistrées dans Geological units':'proposition automatique avec les réglages de Geological units'}. Un bloc numéroté par unité ; les pointillés reportent ses limites sur K/U/Th.`:'Les unités seront affichées lorsque les données K/U/Th permettront de proposer des limites.';
- const classes=model.lithology_model?.classes||[];
- const classList=counts=>Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([name,count])=>`<span class="target-class-count"><i style="background:${palette[Math.max(0,classes.indexOf(name))%palette.length]}"></i>${context.esc(name)} : ${count}</span>`).join('');
- $('#target-layer-rows').innerHTML=layerRows.map(layer=>`<tr><td><i class="target-layer-swatch" style="background:${layerColors[(layer.number-1)%layerColors.length]}"></i>Unité ${layer.number}</td><td>${format(layer.top_m)}</td><td>${format(layer.bottom_m)}</td><td>${format(layer.thickness_m)}</td><td>${classList(layer.class_counts)||'Aucune mesure classée'}</td><td>${layer.predicted_count} / ${layer.reading_count} (${format(layer.coverage*100)} %)</td></tr>`).join('')||'<tr><td colspan="6" class="lab-empty">Pas de couches disponibles pour les mesures actuelles.</td></tr>';
- const enabled=valid()&&!application?.preview&&context.canExport?.()!==false;$('#phosphate-export-predictions').disabled=!enabled;$('#phosphate-export-depth').disabled=!enabled;
- $('#target-tracks-threshold').disabled=Boolean(application?.preview);
- if(application?.preview){
+ $('#threshold-field').hidden=!needsThreshold();
+ const disabled=!application||Boolean(application.preview);
+ for(const button of document.querySelectorAll('[data-prediction]'))button.disabled=disabled;
+ $('#target-tracks-threshold').disabled=disabled;
+ if(!application)return;
+ if(application.preview){
   $('#phosphate-application-origin').textContent='À calculer';
   $('#phosphate-application-summary').textContent=application.message;
   $('#phosphate-depth-plot').innerHTML=targetTracksSVG();
   $('#target-tracks-legend').innerHTML='';
-  $('#target-tracks-help').textContent='Les courbes K/U/Th sont déjà visibles. Les prédictions seront affichées dans les trois colonnes de droite après le calcul.';
-  $('#target-tracks-intervals').innerHTML='<tr><td colspan="6" class="lab-empty">Les intervalles apparaîtront après application des modèles au levé.</td></tr>';
+  $('#target-tracks-help').textContent='Les courbes K/U/Th sont visibles. La prédiction apparaîtra dans la colonne de droite après le calcul.';
+  table(['Prédiction'],[],'Les prédictions apparaîtront après le calcul du modèle.');
   return;
  }
- if(!valid()){ $('#phosphate-depth-plot').innerHTML='';$('#target-tracks-intervals').innerHTML='';$('#phosphate-application-summary').textContent='Choisissez un seuil P₂O₅ entre 0 et 100 %.';return;}
- const points=rows(),intervals=candidates(points);
  $('#phosphate-application-origin').textContent=application.origin==='synthetic'?'SIMULATION':'EXPLORATOIRE';
- $('#phosphate-application-summary').textContent=`${application.log_id} · ${points.length} mesures · ${layerRows.length} unités proposées · ${application.counts.estimated||0} valeurs P₂O₅ estimées · ${application.counts.extrapolation||0} extrapolations · ${intervals.length} intervalle(s) au seuil de ${format(threshold())} %.`;
+ if(!valid()){
+  $('#phosphate-depth-plot').innerHTML='';$('#target-tracks-legend').innerHTML='';$('#target-tracks-help').textContent='';
+  $('#phosphate-application-summary').textContent='Choisissez un seuil P₂O₅ entre 0 et 100 %.';
+  table(['Prédiction'],[],'Choisissez un seuil P₂O₅ valide.');
+  return;
+ }
+ const points=rows();
  $('#phosphate-depth-plot').innerHTML=targetTracksSVG();
- $('#target-tracks-legend').innerHTML='<span><i style="background:#dce8cc"></i>Couleurs : unités proposées</span><span><i style="background:#e3e7df"></i>P₂O₅ non estimé</span><span><i style="background:#e5c783"></i>Seuil atteint</span>';
- $('#target-tracks-intervals').innerHTML=intervals.map((band,i)=>`<tr><td>${i+1}</td><td>${format(band.top_m)}</td><td>${format(band.bottom_m)}</td><td>${format(band.bottom_m-band.top_m)}</td><td>${format(band.peak)}</td><td>${band.readings}</td></tr>`).join('')||'<tr><td colspan="6" class="lab-empty">Aucun intervalle estimé n’atteint le seuil choisi.</td></tr>';
- const pReasons={quality_excluded:'exclues par le contrôle qualité',outside_training_range:'hors plage U apprise',outside_physical_range:'hors plage physique 0–100 %',invalid_uranium:'U manquant ou invalide'};
- const missingP=Object.entries(application.counts).filter(([key])=>pReasons[key]).map(([key,count])=>`${count} ${pReasons[key]}`);
- $('#target-tracks-help').textContent=`P₂O₅ non estimé : ${missingP.join(' · ')||'aucun'}. Les courbes K/U/Th gardent les mesures affichables, même si leurs prédictions sont exclues. Les couleurs des unités distinguent les intervalles proposés, sans identifier la roche. Dans la colonne des intervalles phosphatés, le blanc signifie seuil non atteint ou absence de mesures ; le gris indique une valeur non estimée. Ces zones ne prouvent pas l’absence de phosphate. Les intervalles sont des supports de mesures, pas des épaisseurs géologiques confirmées.`;
+ if(view==='lithology'){
+  const found=bands(points,rock).filter(b=>b.value);
+  const counts=application.lithology_counts||{};
+  const unclassified=Object.entries(counts).filter(([key])=>key!=='predicted').map(([key,count])=>`${count} ${rockReasons[key]||key}`);
+  $('#phosphate-application-summary').textContent=`${application.log_id} · ${points.length} mesures · ${counts.predicted||0} classées · ${found.length} intervalle(s) lithologique(s).`;
+  $('#target-tracks-legend').innerHTML=classes().map(name=>`<span><i style="background:${classColor(name)}"></i>${context.esc(name)}</span>`).join('')+`<span><i style="background:${grey}"></i>Non classée</span>`;
+  $('#target-tracks-help').textContent=`Mesures non classées : ${unclassified.join(' · ')||'aucune'}. Une lithologie prédite n’est pas une description de carotte.`;
+  table(['Lithologie','Début (m)','Fin (m)','Épaisseur (m)','Mesures'],
+   found.map(b=>`<tr><td><span class="target-class-count"><i style="background:${classColor(b.value)}"></i>${context.esc(b.value)}</span></td><td>${format(b.top_m)}</td><td>${format(b.bottom_m)}</td><td>${format(b.bottom_m-b.top_m)}</td><td>${b.readings}</td></tr>`),
+   'Aucune lithologie prédite.');
+  return;
+ }
+ if(view==='p2o5'){
+  const counts=application.counts||{};
+  $('#phosphate-application-summary').textContent=`${application.log_id} · ${points.length} mesures · ${counts.estimated||0} valeurs P₂O₅ estimées · ${counts.extrapolation||0} extrapolations.`;
+  $('#target-tracks-legend').innerHTML='<span><i style="background:#9672aa"></i>P₂O₅ estimé</span><span><i style="background:#c69b49"></i>Seuil</span><span><i style="background:#cf8c39"></i>Extrapolation</span>';
+  $('#target-tracks-help').textContent='Les valeurs non estimées restent vides sur la courbe : elles ne valent pas zéro.';
+  table(['Statut','Mesures'],Object.entries(counts).filter(([,count])=>count).map(([key,count])=>`<tr><td>${pReasons[key]||context.esc(key)}</td><td>${count}</td></tr>`),'Aucune valeur P₂O₅.');
+  return;
+ }
+ const intervals=bands(points,reached).filter(b=>b.value===true);
+ $('#phosphate-application-summary').textContent=`${application.log_id} · ${intervals.length} intervalle(s) avec P₂O₅ estimé ≥ ${format(threshold())} %.`;
+ $('#target-tracks-legend').innerHTML=`<span><i style="background:#e5c783"></i>Seuil atteint</span><span><i style="background:${grey}"></i>P₂O₅ non estimé</span>`;
+ $('#target-tracks-help').textContent='Les intervalles sont des supports de mesures, pas des épaisseurs géologiques confirmées. Les zones blanches ne prouvent pas l’absence de phosphate.';
+ table(['Intervalle','Début (m)','Fin (m)','Épaisseur apparente (m)','P₂O₅ estimé maximal (%)','Mesures'],
+  intervals.map((b,i)=>`<tr><td>${i+1}</td><td>${format(b.top_m)}</td><td>${format(b.bottom_m)}</td><td>${format(b.bottom_m-b.top_m)}</td><td>${format(b.peak)}</td><td>${b.readings}</td></tr>`),
+  'Aucun intervalle estimé n’atteint le seuil choisi.');
 }
-export function renderTargetTracks(value,fittedModel,message='Application du modèle entraîné au levé…',savedThreshold=5,layerView=null){
+
+export function renderTargetTracks(value,fittedModel,message='Application du modèle entraîné au levé…',savedThreshold=5){
  model=fittedModel||{source_log_ids:[]};
- layers=value?layerView:null;
  const dataset=context.getDataset();
  if(value)application=value;
  else{
@@ -130,16 +167,16 @@ export function renderTargetTracks(value,fittedModel,message='Application du mod
   application={preview:true,message,at:`preview-${dataset.history.length}`,log_id:dataset.metadata.hole_id,options:{threshold_pct:savedThreshold},
                nominal_step_m:step,rows:dataset.processed,counts:{}};
  }
- const key=`${context.getDataset().id}:${application.at}`;
+ const key=`${dataset.id}:${application.at}`;
  if(stamp!==key){stamp=key;$('#target-tracks-threshold').value=application.options.threshold_pct??5;}
  render();
 }
+
+export function predictionsReady(){return Boolean(application&&!application.preview&&validThreshold());}
+export function predictionThreshold(){return threshold();}
+
 export function initializeTargetTracks(options){
  context=options;
  $('#target-tracks-threshold').addEventListener('input',render);
- $('#phosphate-export-predictions').addEventListener('click',()=>{
-  if(!valid()||application.preview||context.canExport?.()===false)return;
-  const query=new URLSearchParams({threshold:String(threshold())});
-  const a=document.createElement('a');a.href=`/api/datasets/${context.getDataset().id}/export/predictions?${query}`;a.download='';a.click();
- });
+ for(const button of document.querySelectorAll('[data-prediction]'))button.addEventListener('click',()=>setPredictionView(button.dataset.prediction));
 }

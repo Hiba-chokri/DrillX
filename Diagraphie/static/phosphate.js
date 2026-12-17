@@ -1,25 +1,22 @@
-import {initializeTargetTracks,renderTargetTracks,targetTracksSVG} from '/target-tracks.js';
+import {initializeTargetTracks,renderTargetTracks} from '/target-tracks.js';
 const $=selector=>document.querySelector(selector);
 let context;
 const state={id:null,data:null,reload:true,request:0,loading:false,optionsDirty:false};
 const endpoint=id=>`/api/datasets/${id}/prediction`;
 const current=()=>Boolean(state.data?.application&&!state.data.stale&&state.data.processing_revision===context.getDataset().history.length);
-const canExport=()=>current()&&!state.loading&&!state.optionsDirty;
 const format=value=>value==null?'—':Number(value).toLocaleString('fr-FR',{maximumFractionDigits:3});
 
 function render(){
  const dataset=context.getDataset();if(!dataset)return;
  const data=state.data,model=data?.trained_model,application=current()?data.application:null;
  $('#phosphate-context').textContent=`${dataset.metadata.filename} · ${dataset.raw.length} mesures · levé ${dataset.metadata.hole_id}`;
- $('#prediction-model-origin').textContent=model?(model.origin==='synthetic'?'SIMULATION':'EXPLORATOIRE'):'Indisponible';
- $('#prediction-model-info').textContent=model?`Modèle ${model.id.slice(0,8)} · entraîné sur ${model.training_record_count} intervalles de référence (${model.source_log_ids.join(', ')}). K/U/Th → lithologie ; U → P₂O₅. Le classeur reste réservé à l’entraînement et ne fait pas partie des exports.`:'Le modèle entraîné doit être préparé sur le serveur avant de prédire de nouveaux levés.';
  const test=model?.test_metrics,rock=model?.lithology_model?.test_metrics;
- $('#prediction-model-metrics').textContent=model?`Test réservé : ${test.n} échantillons · MAE P₂O₅ ${format(test.mae)} points · R² ${format(test.r2)}. Lithologie : ${rock?.n||0} références testées${rock?.accuracy!=null?' · '+format(rock.accuracy*100)+' % correctement classées':''}. ${model.origin==='synthetic'?'Ces scores sur données simulées ne valident pas une prédiction réelle sur S5/S10.':'Une évaluation sur le nouveau site reste nécessaire.'}`:'';
+ $('#prediction-model-info').textContent=model?`Modèle ${model.id.slice(0,8)} (${model.source_log_ids.join(', ')}) · K/U/Th → lithologie${rock?.accuracy!=null?' ('+format(rock.accuracy*100)+' % au test)':''} ; U → P₂O₅ (MAE ${format(test.mae)} points, R² ${format(test.r2)}).${model.origin==='synthetic'?' Modèle entraîné sur des données simulées.':''}`:'Modèle indisponible : préparez le modèle entraîné sur le serveur pour afficher les prédictions.';
  const guidance=state.loading?'Calcul des prédictions avec le modèle déjà entraîné…':!model?'Le modèle de référence est indisponible.':data?.stale?'Les mesures ont changé : les prédictions doivent être actualisées.':'Le nouveau levé utilise directement le modèle entraîné, sans réimporter le classeur.';
- renderTargetTracks(application,model,guidance,data?.application?.options.threshold_pct??5,data?.layers);
+ renderTargetTracks(application,model,guidance,data?.application?.options.threshold_pct??5);
  $('#prediction-run').disabled=state.loading||!model||!data;
  $('#prediction-run').textContent=state.loading?'Calcul en cours…':'Recalculer les prédictions';
- $('#prediction-options-note').textContent=state.optionsDirty?'Options modifiées : recalculez pour les appliquer aux prédictions.':'Le seuil ajuste les bandes affichées et le CSV. Recalculer permet de sauvegarder tous les réglages.';
+ $('#prediction-options-note').textContent=state.optionsDirty?'Options modifiées : recalculez pour les appliquer aux prédictions.':'';
  $('#prediction-exclude').disabled=state.loading;$('#prediction-extrapolate').disabled=state.loading;
 }
 
@@ -62,12 +59,8 @@ export function phosphateDatasetChanged(){state.reload=true;state.request++;stat
 
 export function initializePhosphate(options){
  context=options;
- initializeTargetTracks({...options,canExport});
+ initializeTargetTracks(options);
  $('#prediction-options').addEventListener('submit',event=>{event.preventDefault();predict();});
  for(const id of ['#prediction-exclude','#prediction-extrapolate'])$(id).addEventListener('change',()=>{state.optionsDirty=true;render();});
- $('#phosphate-export-depth').addEventListener('click',()=>{
-  if(!canExport())return;
-  const url=URL.createObjectURL(new Blob([targetTracksSVG()],{type:'image/svg+xml;charset=utf-8'})),a=document.createElement('a');
-  a.href=url;a.download=`${context.getDataset().metadata.hole_id}_K_U_Th_predictions.svg`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
- });
+
 }
